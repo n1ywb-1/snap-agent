@@ -1,1 +1,216 @@
-Snap! agent placeholder
+# Snap! Agent
+
+Snap! Agent is an experimental local tool for generating [Snap!](https://snap.berkeley.edu/)
+projects from natural-language prompts. It sends prompts to an Ollama-hosted model, asks
+for a single Snap! XML project, validates each candidate, and gives the model the
+validation diagnostics for another attempt when necessary.
+
+Only a candidate that passes both schema and semantic validation is written to the output
+file.
+
+## How it works
+
+1. `scripts/snap-agent.ts` starts an interactive prompt and sends the conversation to
+   Ollama's `/api/generate` endpoint.
+2. The system prompt includes the Snap! RELAX NG schema, selector manifest, and a minimal
+   Snap! XML template.
+3. The model's response is reduced to the `<project>...</project>` document.
+4. `scripts/snap-gate.ts` runs two validation passes:
+   - Jing validates the XML against `snap.rnc`.
+   - The semantic validator checks selector names, scope, block kinds, input arity,
+     variables, custom blocks, boolean values, and media references against
+     `snap-10.manifest.json`.
+5. Failed candidates are followed by repair prompts. The agent stops after the configured
+   number of retries and preserves the last accepted output file.
+
+Ollama context is retained for the interactive session, so follow-up prompts can refer to
+the project generated earlier.
+
+## Prerequisites
+
+- Node.js 26 (the checked-in `.node_version` selects 26.15.1)
+- npm
+- [Ollama](https://ollama.com/) running locally or at another configured URL
+- Jing available on `PATH` for RELAX NG Compact Syntax validation
+- The `qwen2.5-coder:1.5b` Ollama model, or another model supplied with `--model`
+- Optional: Trang, only when regenerating `snap.rnc` from XML examples
+
+Run commands from the `snap-agent` directory because several defaults use relative paths.
+
+Install the Node dependencies:
+
+```sh
+npm install
+```
+
+Download and run the default model:
+
+```sh
+ollama pull qwen2.5-coder:1.5b
+ollama serve
+```
+
+Keep Ollama running in a separate terminal while using the agent.
+
+## Generate a project
+
+Start the interactive agent with the package defaults:
+
+```sh
+npm run snap-agent
+```
+
+At the prompt, describe the project to create:
+
+```text
+snap> Draw a square and return the sprite to its starting position.
+```
+
+The generated model stream is shown on standard error while validation runs. A successful
+candidate is written to `generated-project.xml` and can be imported into Snap!.
+
+Interactive commands:
+
+| Command | Effect |
+| --- | --- |
+| `/show` | Print the last accepted output file. |
+| `/reset` | Clear the Ollama conversation context. |
+| `/quit` or `/exit` | Leave the interactive agent. |
+
+## Agent options
+
+You can run the script directly to override the defaults:
+
+```sh
+node scripts/snap-agent.ts \
+  --model qwen2.5-coder:1.5b \
+  --ollama http://127.0.0.1:11434 \
+  --schema snap.rnc \
+  --template template.xml \
+  --manifest snap-10.manifest.json \
+  --jing jing \
+  --retries 3 \
+  --out generated-project.xml
+```
+
+Available options:
+
+| Option | Default | Purpose |
+| --- | --- | --- |
+| `--ollama <url>` | `http://127.0.0.1:11434` | Ollama base URL. |
+| `--model <name>` | `qwen2.5-coder:1.5b` | Ollama model to use. |
+| `--think` / `--nothink` | Disabled | Toggle the model's Ollama `think` request field. |
+| `--schema <path>` | `snap.rnc` | RELAX NG Compact Syntax schema. |
+| `--template <path>` | `template.xml` | XML skeleton included in the model prompt. |
+| `--manifest <path>` | `snap-10.manifest.json` | Selector metadata used by prompting and semantic checks. |
+| `--jing <bin>` | `jing` | Jing executable or path. |
+| `--gate <path>` | `scripts/snap-gate.ts` | Gate script invoked for each candidate. |
+| `--retries <n>` | `3` | Number of repair attempts after the initial generation. |
+| `--out <path>` | `generated-project.xml` | Destination for an accepted project. |
+
+`--retries 0` performs one generation attempt with no repair.
+
+## Validate a project separately
+
+Validate a file and print human-readable diagnostics:
+
+```sh
+node scripts/snap-gate.ts \
+  --schema snap.rnc \
+  --manifest snap-10.manifest.json \
+  generated-project.xml
+```
+
+Validate XML from standard input:
+
+```sh
+node scripts/snap-gate.ts \
+  --schema snap.rnc \
+  --manifest snap-10.manifest.json
+```
+
+Without a file argument, the gate reads XML from standard input.
+
+Use `--json` to emit structured diagnostics:
+
+```sh
+node scripts/snap-gate.ts \
+  --schema snap.rnc \
+  --manifest snap-10.manifest.json \
+  --json \
+  generated-project.xml
+```
+
+Semantic warnings do not fail the gate by default. Add `--strict-warnings` when every
+warning should be treated as a failure.
+
+The gate uses these exit codes:
+
+| Code | Meaning |
+| --- | --- |
+| `0` | Syntax and semantic validation passed. |
+| `1` | Argument or gate runtime error. |
+| `2` | Jing/schema validation failed. |
+| `3` | XML parsing, semantic validation, or strict warning validation failed. |
+| `4` | Both syntax and semantic validation failed. |
+
+## Regenerate project metadata
+
+Extract selector metadata from Snap! JavaScript and/or saved Snap! XML:
+
+```sh
+node scripts/extract-snap-manifest.ts \
+  --version 10.x \
+  --out snap-10.manifest.json \
+  --provenance \
+  ../Snap/src/objects.js \
+  ../Snap/src/blocks.js \
+  examples/
+```
+
+The extractor recursively accepts `.js` and `.xml` files or directories. It records
+selectors, observed scopes, inferred kinds, and input arity ranges with a conservative
+upper bound. `--provenance` adds source observations to each selector.
+
+Rebuild the RELAX NG schema from the checked-in XML examples:
+
+```sh
+npm run distill-xml-schema
+```
+
+This command requires Trang and replaces `snap.rnc`.
+
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `scripts/snap-agent.ts` | Interactive Ollama client, XML extraction, repair loop, and output writer. |
+| `scripts/snap-gate.ts` | Jing schema validation, XML parsing, and semantic diagnostics. |
+| `scripts/extract-snap-manifest.ts` | Manifest generator for Snap! selectors. |
+| `snap.rnc` | RELAX NG Compact Syntax schema. |
+| `snap-10.manifest.json` | Checked-in selector manifest used by the gate and agent. |
+| `template.xml` | Minimal project included in the model's system prompt. |
+| `examples/` | Snap! XML examples used for schema and manifest work. |
+| `corpus/` | Additional saved Snap! projects for local experiments. |
+| `generated-project.xml` | Last accepted generated project; overwritten only on success. |
+
+## Troubleshooting
+
+- **Ollama cannot be reached:** confirm `ollama serve` is running and that `--ollama`
+  includes its actual base URL.
+- **The model does not exist:** run `ollama pull <model>` with the value supplied to
+  `--model`.
+- **Jing is not found:** install Jing or pass its executable path with `--jing`.
+- **Input paths cannot be read:** run from the `snap-agent` directory, or pass absolute paths.
+- **Generation repeatedly fails:** inspect the gate diagnostics printed for each attempt,
+  then adjust the prompt, selector manifest, schema, or template.
+- **A failed run did not replace the output:** this is intentional. `generated-project.xml`
+  represents the last accepted project rather than the latest invalid candidate.
+
+## Development status
+
+This is an experimental prototype. The semantic gate provides useful checks but is not a
+complete specification of Snap! project behavior. Always import and inspect generated XML
+in Snap! before relying on a project.
+
+<!-- Co-authored by GitHub Copilot. Model: MAI Code 2; reasoning-effort setting unavailable. Scope: README expansion. Elapsed wall-clock time: 1m 37s (current task). Energy (kWh) and CO2: unavailable; no measured data or defensible estimation inputs available. -->
