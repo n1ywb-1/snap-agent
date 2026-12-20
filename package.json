@@ -12,18 +12,24 @@
   },
   "license": "AGPL-3.0-or-later",
   "author": "Jeffrey M. Laughlin",
-  "type": "typescript",
+  "type": "module",
   "main": "index.ts",
   "directories": {
     "example": "examples"
   },
   "scripts": {
-    "test": "test.ts"
+    "test": "test.ts",
+    "snap-gate": "node scripts/snap-gate.ts",
+    "distill-xml-schema": "trang -I xml -O rnc examples/*.xml snap.rnc",
+    "extract-snap-manifest": "node scripts/extract-snap-manifest.ts -- --version 10.x --out snap-10.manifest.json ../Snap/src/objects.js   ../Snap/src/blocks.js examples/",
+    "snap-agent": "node scripts/snap-agent.ts --model qwen2.5-coder:1.5b --schema snap.rnc --manifest snap-10.manifest.json --retries 3 --out generated-project.xml"
   },
   "devDependencies": {
     "@types/node": "^26.6.12"
   },
   "dependencies": {
-    "@xmldom/xmldom": "^0.9.12"
+    "@xmldom/xmldom": "^0.9.12",
+    "typescript": "^7.1.2",
+    "undici": "^8.14.1"
   }
 }
