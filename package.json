@@ -1,0 +1,29 @@
+{
+  "name": "snap-agent",
+  "version": "1.0.0",
+  "description": "Snap! AI Tutoring Agent",
+  "homepage": "https://github.com/n1ywb-1/snap-agent#readme",
+  "bugs": {
+    "url": "https://github.com/n1ywb-1/snap-agent/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/n1ywb-1/snap-agent.git"
+  },
+  "license": "AGPL-3.0-or-later",
+  "author": "Jeffrey M. Laughlin",
+  "type": "typescript",
+  "main": "index.ts",
+  "directories": {
+    "example": "examples"
+  },
+  "scripts": {
+    "test": "test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.12"
+  }
+}

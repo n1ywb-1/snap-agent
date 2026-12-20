@@ -1,0 +1,231 @@
+default namespace = ""
+
+start =
+  project
+  | element snapdata {
+      attribute remixID { xsd:integer },
+      project,
+      element media {
+        attribute app { text },
+        attribute name { text },
+        attribute version { xsd:integer },
+        (costume
+         | element sound {
+             attribute mediaID { text },
+             attribute name { text },
+             attribute sound { xsd:anyURI }
+           })*
+      }
+    }
+project =
+  element project {
+    attribute app { text },
+    attribute name { text },
+    attribute version { xsd:integer },
+    notes,
+    element thumbnail { xsd:anyURI },
+    element scenes {
+      attribute select { xsd:integer },
+      element scene {
+        attribute name { text },
+        notes,
+        element hidden { empty },
+        element headers { empty },
+        code,
+        blocks,
+        element primitives { block-definition? }?,
+        element stage {
+          attribute codify { xsd:boolean },
+          attribute color { text },
+          attribute costume { xsd:integer },
+          attribute height { xsd:integer },
+          attribute hyperops { xsd:boolean },
+          attribute id { xsd:integer },
+          attribute inheritance { xsd:boolean },
+          attribute lines { xsd:NCName },
+          attribute name { xsd:NCName },
+          attribute pan { xsd:integer },
+          attribute penlog { xsd:boolean },
+          attribute sublistIDs { xsd:boolean },
+          attribute tempo { xsd:integer },
+          attribute ternary { xsd:boolean },
+          attribute threadsafe { xsd:boolean },
+          attribute volume { xsd:integer },
+          attribute width { xsd:integer },
+          element pentrails { xsd:anyURI },
+          costumes,
+          sounds,
+          variables,
+          blocks,
+          scripts,
+          element sprites {
+            attribute select { xsd:integer },
+            (element sprite {
+               attribute color { text },
+               attribute costume { xsd:integer },
+               attribute draggable { xsd:boolean },
+               attribute heading { xsd:decimal },
+               attribute hidden { xsd:boolean }?,
+               attribute id { xsd:integer },
+               attribute idx { xsd:integer },
+               attribute name { text },
+               attribute pan { xsd:integer },
+               attribute pen { xsd:NCName },
+               attribute rotation { xsd:integer },
+               attribute scale { xsd:decimal },
+               attribute volume { xsd:integer },
+               attribute x { xsd:double },
+               attribute y { xsd:double },
+               element inherit {
+                 attribute exemplar { text },
+                 \list
+               }?,
+               costumes,
+               sounds?,
+               blocks,
+               variables,
+               element dispatches { empty }?,
+               scripts
+             }
+             | element watcher {
+                 attribute color { text },
+                 attribute extX { xsd:integer }?,
+                 attribute extY { xsd:integer }?,
+                 attribute hidden { xsd:boolean }?,
+                 attribute max { xsd:integer }?,
+                 attribute min { xsd:integer }?,
+                 attribute s { xsd:NCName }?,
+                 attribute scope { text }?,
+                 attribute style { xsd:NCName },
+                 attribute var { text }?,
+                 attribute x { xsd:decimal },
+                 attribute y { xsd:decimal }
+               })+
+          }
+        },
+        variables
+      }
+    }
+  }
+costume =
+  element costume {
+    attribute center-x { xsd:decimal },
+    attribute center-y { xsd:decimal },
+    attribute id { xsd:integer }?,
+    attribute image { xsd:anyURI },
+    attribute mediaID { text }?,
+    attribute name { text }
+  }
+notes = element notes { text }
+code = element code { empty }
+blocks = element blocks { block-definition* }
+block-definition =
+  element block-definition {
+    attribute category { xsd:NCName },
+    attribute primitive { xsd:NCName }?,
+    attribute reports { xsd:NCName }?,
+    attribute s { text },
+    attribute selector { xsd:NCName }?,
+    attribute type { xsd:NCName },
+    comment?,
+    element header { empty },
+    code,
+    element translations { text },
+    inputs,
+    script?,
+    scripts?
+  }
+costumes = element costumes { \list }
+sounds = element sounds { \list }
+variables =
+  element variables {
+    element variable {
+      attribute name { text },
+      (bool | context | l | \list | ref)
+    }*
+  }
+scripts = element scripts { script*, comment? }
+\list =
+  element list {
+    attribute id { xsd:integer }?,
+    attribute struct { xsd:NCName }?,
+    (text
+     | block
+     | custom-block
+     | l
+     | script
+     | element item { color | costume | ref | \list* })+
+  }
+comment =
+  element comment {
+    attribute collapsed { xsd:boolean },
+    attribute w { xsd:decimal },
+    attribute x { xsd:integer }?,
+    attribute y { xsd:decimal }?,
+    text
+  }
+inputs =
+  element inputs {
+    element input {
+      attribute initial { xsd:integer }?,
+      attribute type { text },
+      text
+    }*
+  }
+script =
+  element script {
+    attribute x { xsd:decimal }?,
+    attribute y { xsd:decimal }?,
+    (block | custom-block)*
+  }
+context =
+  element context {
+    attribute id { xsd:integer },
+    (context
+     | inputs
+     | script
+     | variables
+     | element origin { ref }
+     | element receiver { ref })*
+  }
+ref =
+  element ref {
+    attribute id { xsd:integer }?,
+    attribute mediaID { text }?
+  }
+bool = element bool { xsd:boolean }
+l =
+  element l {
+    (text
+     | bool
+     | element option { text })+
+  }
+color = element color { text }
+arg =
+  block
+  | custom-block
+  | l
+  | \list
+  | script
+  | color
+  | comment
+  | context
+  | ref
+  | bool
+
+  | element autolambda { block | custom-block }
+
+custom-block =
+  element custom-block {
+    attribute s { text },
+    attribute scope { text }?,
+    arg*
+  }
+
+block =
+  element block {
+    attribute s { xsd:NCName }?,
+    attribute var { text }?,
+    arg*
+  }
+
