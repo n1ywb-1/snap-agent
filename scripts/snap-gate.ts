@@ -1,4 +1,14 @@
 #!/usr/bin/env node
+
+// # File input
+// npx tsx snap-gate.ts --schema snap.rnc --manifest snap-10.manifest.json project.xml
+
+// # Stdin pipe (agent output -> gate)
+// emit-snap-xml | npx tsx snap-gate.ts --schema snap.rnc --json -
+
+// # Treat semantic warnings (like orphan reporter stacks) as failures
+// npx tsx snap-gate.ts --schema snap.rnc --strict-warnings project.xml
+
 import { execFile } from "node:child_process";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -81,7 +91,7 @@ interface XmlNodeLike {
   textContent?: string | null;
 }
 
-interface XmlElementLike {
+interface XmlElementLike extends XmlNodeLike {
   tagName: string;
   childNodes: ArrayLike<XmlNodeLike>;
   getAttribute(name: string): string | null;
@@ -185,14 +195,18 @@ function parseJingOutput(stderr: string, stdout: string, xmlText: string): JingD
     if (!match) continue;
     const [, file, lineStr, colStr, rawMessage] = match;
     const lineNum = Number.parseInt(lineStr ?? "0", 10);
-    diagnostics.push({
+    const snippet = extractSnippet(xmlText, lineNum);
+    const diag: JingDiagnostic = {
       file: file ?? "<unknown>",
       line: lineNum,
       column: Number.parseInt(colStr ?? "0", 10),
       rawMessage: rawMessage ?? line,
       mechanicalHint: inferMechanicalHint(rawMessage ?? line),
-      snippet: extractSnippet(xmlText, lineNum),
-    });
+    };
+    if (snippet !== undefined) {
+      diag.snippet = snippet;
+    }
+    diagnostics.push(diag);
   }
   return diagnostics;
 }
@@ -253,7 +267,9 @@ function elementChildren(el: XmlElementLike): XmlElementLike[] {
   const out: XmlElementLike[] = [];
   for (let i = 0; i < el.childNodes.length; i += 1) {
     const n = el.childNodes[i];
-    if (n && n.nodeType === 1) out.push(n as XmlElementLike);
+    if (n && n.nodeType === 1 && "tagName" in n) {
+      out.push(n as unknown as XmlElementLike);
+    }
   }
   return out;
 }
@@ -367,9 +383,18 @@ function validateSnapSemantics(doc: XmlDocumentLike, manifest: SnapManifest): Se
       return;
     }
     if (inp.tagName === "list") {
-      elementChildren(inp).forEach((child, i) =>
-        validateInput(child, scope, vars, customBlocks, `${path}/list[${i}]`, "any")
-      );
+      elementChildren(inp).forEach((child, i) => {
+        if (child.tagName === "item") {
+          elementChildren(child).forEach((itemChild, j) =>
+            validateInput(itemChild, scope, vars, customBlocks, `${path}/list[${i}]/item[${j}]`, "any")
+          );
+          return;
+        }
+        if (child.tagName === "block" && !(child.getAttribute("s") ?? "").trim()) {
+          return;
+        }
+        validateInput(child, scope, vars, customBlocks, `${path}/list[${i}]`, "any");
+      });
     }
   };
 
@@ -401,8 +426,10 @@ function validateSnapSemantics(doc: XmlDocumentLike, manifest: SnapManifest): Se
 
     if (el.tagName !== "block") return;
 
-    const selector = el.getAttribute("s");
-    const meta = selector ? manifest.selectors[selector] : undefined;
+    const selector = (el.getAttribute("s") ?? "").trim();
+    if (!selector) {
+      return;
+    } const meta = selector ? manifest.selectors[selector] : undefined;
     if (!meta) {
       pushDiag(
         "error",
@@ -612,10 +639,10 @@ async function main(): Promise<void> {
 
   const parserErrors: string[] = [];
   const doc = new DOMParser({
-    errorHandler: {
-      warning: () => undefined,
-      error: (msg: string) => parserErrors.push(msg),
-      fatalError: (msg: string) => parserErrors.push(msg),
+    onError: (level: string, msg: string) => {
+      if (level === "error" || level === "fatalError") {
+        parserErrors.push(msg);
+      }
     },
   }).parseFromString(xmlText, "text/xml") as unknown as XmlDocumentLike;
 
