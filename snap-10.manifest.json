@@ -1,0 +1,977 @@
+{
+  "snapVersion": "10.x",
+  "generatedFrom": [
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/4B_FoodOrderingApp_JustinZhou.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/ASMR game.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/assign 13.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/CreatePerformanceTask-Hangman.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/dress code yay.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/El oráculo.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/estrelles.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/fibonacci (1).xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/fibonacci.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/final black.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/final procet.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/Get the Lemons 2.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/L’arbre de Fibonacci.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/mario game.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/MarkMetric GPA Calculator-Aiden M..xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/Maze Game.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/Minecraft.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/number 6.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/Paulsen-Jake-Capstone.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/Practice CPT.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/Projecte Nadal.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/Recursive Tree Lab Shaurya.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/sephora project.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/Spider Pong Offical.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/The Melting Snowman..xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/U7 - Recursive Tree.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/Use Your Head (Horror Finale).xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/Vacío.xml",
+    "/home/jeff/ucblogo-copilot/snap-agent/examples/Writing Out Googolplex_!_!.xml",
+    "/home/jeff/ucblogo-copilot/Snap/src/blocks.js",
+    "/home/jeff/ucblogo-copilot/Snap/src/objects.js"
+  ],
+  "xmlFilesScanned": 29,
+  "selectors": {
+    "bounceOffEdge": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "bubble": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "changeBackgroundColorDimension": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "changeEffect": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "changePenColorDimension": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "changeScale": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "changeXPosition": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "changeYPosition": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "clear": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "clearEffects": {
+      "scope": "stage",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "createClone": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "direction": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doAddToList": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doAsk": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doBroadcast": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doBroadcastAndWait": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doChangeVar": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doDeclareVariables": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doDeleteFromList": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doFaceTowards": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doFor": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 4,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doForEach": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 3,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doForever": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doGlide": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 3,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doGotoObject": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doHideVar": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doIf": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 3,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doIfElse": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 3,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doMapValueCode": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doPauseAll": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doPlaySoundUntilDone": {
+      "scope": "stage",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doPrimitive": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doRepeat": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doReplaceInList": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 3,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doReport": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doRun": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doSayFor": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doSetGlobalFlag": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doSetVar": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doShowVar": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doStamp": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doStopThis": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doSwitchToCostume": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doTellTo": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 3,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doThinkFor": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doUntil": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doWait": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doWaitUntil": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doWarp": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "doWearNextCostume": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "down": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "evaluate": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "forward": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "getLastAnswer": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "getScale": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "goToLayer": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "gotoXY": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "hide": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "playSound": {
+      "scope": "stage",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "receiveCondition": {
+      "scope": "sprite",
+      "kind": "hat",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "receiveConditionEvent": {
+      "scope": "sprite",
+      "kind": "hat",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "receiveGo": {
+      "scope": "both",
+      "kind": "hat",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "receiveInteraction": {
+      "scope": "sprite",
+      "kind": "hat",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "receiveKey": {
+      "scope": "sprite",
+      "kind": "hat",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "receiveMessage": {
+      "scope": "both",
+      "kind": "hat",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "receiveOnClone": {
+      "scope": "sprite",
+      "kind": "hat",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reifyPredicate": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reifyReporter": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reifyScript": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "removeClone": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportAttributeOf": {
+      "scope": "stage",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportBoolean": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportColor": {
+      "scope": "stage",
+      "kind": "reporter",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportCombine": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportDifference": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportEnvironment": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportGet": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportGlobalFlag": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportJoinWords": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportKeep": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportKeyPressed": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportLastAnswer": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportLetter": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportListAttribute": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportListContainsItem": {
+      "scope": "stage",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportListIndex": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportListItem": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportModulus": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportMouseDown": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportMouseX": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportMouseY": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportNewList": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportNot": {
+      "scope": "both",
+      "kind": "predicate",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportNumbers": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportPower": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportQuotient": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportRandom": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportRelationTo": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportReshape": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportRound": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportTextAttribute": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportTextSplit": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportTouchingColor": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportTouchingObject": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportVariadicAnd": {
+      "scope": "both",
+      "kind": "predicate",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportVariadicEquals": {
+      "scope": "both",
+      "kind": "predicate",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportVariadicGreaterThan": {
+      "scope": "both",
+      "kind": "predicate",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportVariadicGreaterThanOrEquals": {
+      "scope": "both",
+      "kind": "predicate",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportVariadicIsIdentical": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportVariadicLessThan": {
+      "scope": "sprite",
+      "kind": "predicate",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportVariadicLessThanOrEquals": {
+      "scope": "sprite",
+      "kind": "predicate",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportVariadicMax": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportVariadicMin": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportVariadicNotEquals": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportVariadicOr": {
+      "scope": "both",
+      "kind": "predicate",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportVariadicProduct": {
+      "scope": "sprite",
+      "kind": "reporter",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "reportVariadicSum": {
+      "scope": "both",
+      "kind": "reporter",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "setBackgroundColor": {
+      "scope": "stage",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "setBackgroundColorDimension": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "setColor": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "setEffect": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "setHeading": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "setPenColorDimension": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "setScale": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "setSize": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "setXPosition": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "setYPosition": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "show": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "turn": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "turnLeft": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 1,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "up": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "write": {
+      "scope": "both",
+      "kind": "command",
+      "minInputs": 2,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "xPosition": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    },
+    "yPosition": {
+      "scope": "sprite",
+      "kind": "command",
+      "minInputs": 0,
+      "maxInputs": 16,
+      "slots": []
+    }
+  }
+}
