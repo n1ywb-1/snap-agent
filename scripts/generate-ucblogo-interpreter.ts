@@ -147,6 +147,83 @@ function compileAstAction(code: string): string | null {
       continue;
     }
 
+    const renamed = field.match(
+      /^([A-Za-z][A-Za-z0-9]*)\s*:\s*([A-Za-z][A-Za-z0-9]*)$/,
+    );
+    if (renamed?.[1] !== undefined && renamed[2] !== undefined) {
+      compiledFields.push(
+        `[FIELD ${renamed[1]} LABEL ${renamed[2]}]`,
+      );
+      continue;
+    }
+
+    const present = field.match(
+      /^([A-Za-z][A-Za-z0-9]*)\s*:\s*([A-Za-z][A-Za-z0-9]*)\s*!==\s*null$/,
+    );
+    if (present?.[1] !== undefined && present[2] !== undefined) {
+      compiledFields.push(
+        `[FIELD ${present[1]} PRESENT ${present[2]}]`,
+      );
+      continue;
+    }
+
+    const optional = field.match(
+      /^([A-Za-z][A-Za-z0-9]*)\s*:\s*([A-Za-z][A-Za-z0-9]*)\s*===\s*null\s*\?\s*\[\]\s*:\s*([A-Za-z][A-Za-z0-9]*)$/,
+    );
+    if (
+      optional?.[1] !== undefined
+      && optional[2] !== undefined
+      && optional[3] !== undefined
+      && optional[2] === optional[3]
+    ) {
+      compiledFields.push(
+        `[FIELD ${optional[1]} OPTIONAL ${optional[2]}]`,
+      );
+      continue;
+    }
+
+    const member = field.match(
+      /^([A-Za-z][A-Za-z0-9]*)\s*:\s*([A-Za-z][A-Za-z0-9]*)\.([A-Za-z][A-Za-z0-9]*)$/,
+    );
+    if (
+      member?.[1] !== undefined
+      && member[2] !== undefined
+      && member[3] !== undefined
+    ) {
+      compiledFields.push(
+        `[FIELD ${member[1]} MEMBER ${member[2]} ${member[3]}]`,
+      );
+      continue;
+    }
+
+    const trimmed = field.match(
+      /^([A-Za-z][A-Za-z0-9]*)\s*:\s*([A-Za-z][A-Za-z0-9]*)\.trimEnd\(\)$/,
+    );
+    if (trimmed?.[1] !== undefined && trimmed[2] !== undefined) {
+      compiledFields.push(
+        `[FIELD ${trimmed[1]} TRIM ${trimmed[2]}]`,
+      );
+      continue;
+    }
+
+    const scope = field.match(
+      /^([A-Za-z][A-Za-z0-9]*)\s*:\s*([A-Za-z][A-Za-z0-9]*)\s*===\s*null\s*\?\s*"([^"]*)"\s*:\s*([A-Za-z][A-Za-z0-9]*)$/,
+    );
+    if (
+      scope?.[1] !== undefined
+      && scope[2] !== undefined
+      && scope[3] !== undefined
+      && scope[4] !== undefined
+      && scope[2] === scope[4]
+    ) {
+      compiledFields.push(
+        `[FIELD ${scope[1]} OPTIONALCONST ${scope[2]} ${
+          logoWord(scope[3])
+        }]`,
+      );
+      continue;
+    }
+
     return null;
   }
 
@@ -188,6 +265,32 @@ function compileAction(code: string): string {
   const pair = normalized.match(/^return \[(\w+),\s*(\w+)\];$/);
   if (pair?.[1] !== undefined && pair[2] !== undefined) {
     return `[PAIR ${pair[1]} ${pair[2]}]`;
+  }
+
+  const constantPair = normalized.match(
+    /^return \["([^"]+)",\s*(\w+)\];$/,
+  );
+  if (constantPair?.[1] !== undefined && constantPair[2] !== undefined) {
+    return `[CONSTPAIR ${logoWord(constantPair[1])} ${constantPair[2]}]`;
+  }
+
+  const prepend = normalized.match(
+    /^return \[(\w+),\s*\.\.\.(\w+)\];$/,
+  );
+  if (prepend?.[1] !== undefined && prepend[2] !== undefined) {
+    return `[PREPEND ${prepend[1]} ${prepend[2]}]`;
+  }
+
+  if (
+    normalized === 'return slots === null ? [] : slots;'
+  ) {
+    return "[OPTIONAL slots]";
+  }
+
+  if (
+    normalized === 'return [first, ...rest].join(" ");'
+  ) {
+    return "[JOINWORDS first rest]";
   }
 
   if (
@@ -568,6 +671,17 @@ to peg.binary :operator :left :right
       (list "right :right)))
 end
 
+to peg.trim.right :value
+  if emptyp :value [output :value]
+  if equalp last :value char 32 [
+    output peg.trim.right butlast :value
+  ]
+  if equalp last :value char 9 [
+    output peg.trim.right butlast :value
+  ]
+  output :value
+end
+
 to peg.build.node :kind :fields :value
   localmake "built.fields []
   localmake "remaining :fields
@@ -579,6 +693,26 @@ to peg.build.node :kind :fields :value
     ]
     if equalp item 3 :field "CONST [
       make "field.value item 4 :field
+    ]
+    if equalp item 3 :field "PRESENT [
+      make "field.value ~
+        not emptyp peg.capture.value item 4 :field :value
+    ]
+    if equalp item 3 :field "OPTIONAL [
+      make "field.value peg.capture.value item 4 :field :value
+    ]
+    if equalp item 3 :field "MEMBER [
+      localmake "member.node peg.capture.value item 4 :field :value
+      make "field.value peg.node.field :member.node item 5 :field
+    ]
+    if equalp item 3 :field "TRIM [
+      make "field.value peg.trim.right ~
+        peg.capture.value item 4 :field :value
+    ]
+    if equalp item 3 :field "OPTIONALCONST [
+      localmake "optional.value peg.capture.value item 4 :field :value
+      make "field.value ifelse emptyp :optional.value ~
+        [item 5 :field] [:optional.value]
     ]
     make "built.fields lput (list item 2 :field :field.value) :built.fields
     make "remaining butfirst :remaining
@@ -592,6 +726,23 @@ to peg.action :action :value
   if equalp :tag "RET [output peg.capture.value item 2 :action :value]
   if equalp :tag "CONST [output item 2 :action]
   if equalp :tag "NUMBER [output peg.capture.value item 2 :action :value]
+  if equalp :tag "OPTIONAL [
+    output peg.capture.value item 2 :action :value
+  ]
+  if equalp :tag "PREPEND [
+    output fput
+      peg.capture.value item 2 :action :value
+      peg.capture.value item 3 :action :value
+  ]
+  if equalp :tag "CONSTPAIR [
+    output (list item 2 :action
+      peg.capture.value item 3 :action :value)
+  ]
+  if equalp :tag "JOINWORDS [
+    output peg.words.join fput
+      peg.capture.value item 2 :action :value
+      peg.capture.value item 3 :action :value
+  ]
   if equalp :tag "PAIR [
     output (list
       peg.capture.value item 2 :action :value
@@ -641,92 +792,373 @@ to peg.node.field :node :name
   output []
 end
 
-to peg.eval.expression :expression
-  if numberp :expression [output :expression]
-  if not listp :expression [throw "error [Unsupported expression.]]
-  if not equalp item 2 :expression "binary [
-    throw "error [Unsupported expression node.]
+to peg.safe.name :name
+  localmake "result (word)
+  localmake "index 1
+  while [:index <= count :name] [
+    localmake "character item :index :name
+    if equalp ascii :character 32 [
+      make "character ".
+    ]
+    make "result (word :result :character)
+    make "index :index + 1
   ]
-  localmake "operator peg.node.field :expression "operator
-  localmake "left peg.eval.expression peg.node.field :expression "left
-  localmake "right peg.eval.expression peg.node.field :expression "right
-  if equalp :operator "plus [output :left + :right]
-  if equalp :operator "minus [output :left - :right]
-  if equalp :operator "times [output :left * :right]
-  if equalp :operator "|divided by| [output :left / :right]
-  if equalp :operator "mod [output remainder :left :right]
-  throw "error [Unsupported expression operator.]
+  output :result
 end
 
-to peg.angle.degrees :angle
-  localmake "amount peg.eval.expression peg.node.field :angle "amount
-  if equalp peg.node.field :angle "unit "turn [output :amount * 360]
+to peg.procedure.name :name
+  output (word "peg.user. peg.safe.name :name)
+end
+
+to peg.variable.name :name
+  output peg.safe.name :name
+end
+
+to peg.variable.reference :name
+  output (word ": peg.variable.name :name)
+end
+
+to peg.definition.find :name
+  localmake "remaining :peg.definitions
+  while [not emptyp :remaining] [
+    localmake "candidate first :remaining
+    if equalp item 2 :candidate "definition [
+      if equalp peg.node.field :candidate "name :name [
+        output :candidate
+      ]
+    ]
+    make "remaining butfirst :remaining
+  ]
+  output []
+end
+
+to peg.compile.arguments :arguments
+  localmake "compiled []
+  localmake "remaining :arguments
+  while [not emptyp :remaining] [
+    make "compiled sentence :compiled ~
+      peg.compile.expression first :remaining
+    make "remaining butfirst :remaining
+  ]
+  output :compiled
+end
+
+to peg.compile.call :call
+  localmake "name peg.node.field :call "name
+  localmake "arguments peg.node.field :call "inputs
+  output sentence (list peg.procedure.name :name) ~
+    peg.compile.arguments :arguments
+end
+
+to peg.compile.binary :expression
+  localmake "operator peg.node.field :expression "operator
+  localmake "left peg.compile.expression ~
+    peg.node.field :expression "left
+  localmake "right peg.compile.expression ~
+    peg.node.field :expression "right
+  if equalp :operator "plus [
+    output (sentence [sum] :left :right)
+  ]
+  if equalp :operator "minus [
+    output (sentence [difference] :left :right)
+  ]
+  if equalp :operator "times [
+    output (sentence [product] :left :right)
+  ]
+  if equalp :operator "|divided by| [
+    output (sentence [quotient] :left :right)
+  ]
+  if equalp :operator "mod [
+    output (sentence [remainder] :left :right)
+  ]
+  if equalp :operator "equals [
+    output (sentence [equalp] :left :right)
+  ]
+  if equalp :operator "|less than| [
+    output (sentence [lessp] :left :right)
+  ]
+  if equalp :operator "|greater than| [
+    output (sentence [greaterp] :left :right)
+  ]
+  if equalp :operator "|not equal to| [
+    output (sentence [not equalp] :left :right)
+  ]
+  if equalp :operator "and [
+    output (sentence [and] :left :right)
+  ]
+  if equalp :operator "or [
+    output (sentence [or] :left :right)
+  ]
+  throw "error (sentence "UNSUPPORTED.OPERATOR :operator)
+end
+
+to peg.compile.expression :expression
+  if numberp :expression [output (list :expression)]
+  if not listp :expression [
+    throw "error [Unsupported expression.]
+  ]
+  localmake "kind item 2 :expression
+  if equalp :kind "binary [
+    output peg.compile.binary :expression
+  ]
+  if equalp :kind "variable [
+    output (list peg.variable.reference ~
+      peg.node.field :expression "name)
+  ]
+  if equalp :kind "text [
+    localmake "value peg.node.field :expression "value
+    output (list word "" :value)
+  ]
+  if equalp :kind "call [
+    localmake "definition peg.definition.find ~
+      peg.node.field :expression "name
+    if emptyp peg.node.field :expression "inputs [
+      if emptyp :definition [
+        output (list peg.variable.reference ~
+          peg.node.field :expression "name)
+      ]
+    ]
+    output peg.compile.call :expression
+  ]
+  throw "error (sentence "UNSUPPORTED.EXPRESSION :kind)
+end
+
+to peg.compile.angle :angle
+  localmake "amount peg.compile.expression ~
+    peg.node.field :angle "amount
+  if equalp peg.node.field :angle "unit "turn [
+    output (sentence [product] :amount [360])
+  ]
   output :amount
 end
 
-to peg.execute.move :statement
-  localmake "distance peg.eval.expression ~
-    peg.node.field :statement "distance
-  make "peg.x round (:peg.x + :distance * sin :peg.heading)
-  make "peg.y round (:peg.y + :distance * cos :peg.heading)
-  print (sentence "MOVE :distance "|state:| ~
-    (list :peg.x :peg.y :peg.heading))
-  wait 0
-end
-
-to peg.execute.turn :statement
-  localmake "angle peg.angle.degrees peg.node.field :statement "angle
-  if equalp peg.node.field :statement "direction "left [
-    make "angle 0 - :angle
+to peg.compile.block :statements
+  localmake "compiled []
+  localmake "remaining :statements
+  while [not emptyp :remaining] [
+    make "compiled lput ~
+      (peg.compile.statement first :remaining) :compiled
+    make "remaining butfirst :remaining
   ]
-  make "peg.heading :peg.heading + :angle
-  while [:peg.heading < 0] [make "peg.heading :peg.heading + 360]
-  while [:peg.heading >= 360] [make "peg.heading :peg.heading - 360]
-  print (sentence "TURN :angle "|state:| ~
-    (list :peg.x :peg.y :peg.heading))
-  wait 0
+  output :compiled
 end
 
-to peg.execute.repeat :statement
-  localmake "count peg.eval.expression peg.node.field :statement "count
-  localmake "body peg.node.field :statement "body
-  localmake "iteration 0
-  while [:iteration < :count] [
-    peg.execute.statements :body
-    make "iteration :iteration + 1
+to peg.compile.instructions :statements
+  localmake "result []
+  localmake "remaining peg.compile.block :statements
+  while [not emptyp :remaining] [
+    make "result sentence :result first :remaining
+    make "remaining butfirst :remaining
   ]
+  output :result
 end
 
-to peg.execute.statement :statement
+to peg.compile.elseifs :branches :fallback
+  if emptyp :branches [
+    output peg.compile.instructions :fallback
+  ]
+  localmake "branch first :branches
+  localmake "condition.node peg.node.field :branch "condition
+  localmake "body peg.node.field :branch "body
+  localmake "nested peg.compile.elseifs ~
+    (butfirst :branches) :fallback
+  output (sentence
+    [ifelse]
+    peg.compile.expression :condition.node
+    (list peg.compile.instructions :body)
+    (list :nested))
+end
+
+to peg.compile.if :statement
+  localmake "condition.node peg.node.field :statement "condition
+  localmake "then.node peg.node.field :statement "thenBody
+  localmake "condition peg.compile.expression :condition.node
+  localmake "then.body peg.compile.instructions :then.node
+  localmake "branches peg.node.field :statement "elseIfs
+  localmake "fallback peg.node.field :statement "elseBody
+  if and emptyp :branches emptyp :fallback [
+    output (sentence [if] :condition (list :then.body))
+  ]
+  output (sentence
+    [ifelse]
+    :condition
+    (list :then.body)
+    (list peg.compile.elseifs :branches :fallback))
+end
+
+to peg.compile.statement :statement
   localmake "kind item 2 :statement
-  if equalp :kind "move [peg.execute.move :statement stop]
-  if equalp :kind "turn [peg.execute.turn :statement stop]
-  if equalp :kind "repeat [peg.execute.repeat :statement stop]
+  if equalp :kind "move [
+    localmake "distance peg.node.field :statement "distance
+    output (sentence [peg.runtime.move] peg.compile.expression :distance)
+  ]
+  if equalp :kind "turn [
+    localmake "direction peg.node.field :statement "direction
+    localmake "angle peg.node.field :statement "angle
+    localmake "command "peg.runtime.turnright
+    if equalp :direction "left [
+      make "command "peg.runtime.turnleft
+    ]
+    output (sentence (list :command) peg.compile.angle :angle)
+  ]
+  if equalp :kind "repeat [
+    localmake "count.node peg.node.field :statement "count
+    localmake "count peg.compile.expression :count.node
+    localmake "body peg.node.field :statement "body
+    localmake "instructions peg.compile.instructions :body
+    output (sentence [repeat] :count (list :instructions))
+  ]
+  if equalp :kind "for [
+    localmake "variable peg.node.field :statement "variable
+    localmake "start.node peg.node.field :statement "start
+    localmake "end.node peg.node.field :statement "end
+    localmake "start peg.compile.expression :start.node
+    localmake "end peg.compile.expression :end.node
+    localmake "body peg.node.field :statement "body
+    output (list
+      "for
+      (list
+        peg.variable.name :variable
+        first :start
+        first :end)
+      peg.compile.instructions :body)
+  ]
+  if equalp :kind "if [output peg.compile.if :statement]
+  if equalp :kind "set [
+    localmake "name peg.node.field :statement "name
+    localmake "value peg.node.field :statement "value
+    output (sentence (list
+      "make
+      (word "" peg.variable.name :name))
+      peg.compile.expression :value)
+  ]
+  if equalp :kind "change [
+    localmake "name peg.node.field :statement "name
+    localmake "value peg.node.field :statement "value
+    output (sentence
+      (list "make (word "" peg.variable.name :name)
+        "sum peg.variable.reference :name)
+      peg.compile.expression :value)
+  ]
+  if equalp :kind "report [
+    localmake "value peg.node.field :statement "value
+    output (sentence [output] peg.compile.expression :value)
+  ]
+  if equalp :kind "stop [output [stop]]
+  if equalp :kind "say [
+    localmake "value peg.node.field :statement "value
+    output (sentence [print] peg.compile.expression :value)
+  ]
+  if equalp :kind "call [output peg.compile.call :statement]
   throw "error (sentence "UNSUPPORTED.STATEMENT :kind)
 end
 
-to peg.execute.statements :statements
+to peg.collect.locals :statements
+  localmake "locals []
   localmake "remaining :statements
   while [not emptyp :remaining] [
-    peg.execute.statement first :remaining
+    localmake "statement first :remaining
+    localmake "kind item 2 :statement
+    if or equalp :kind "set equalp :kind "change [
+      localmake "name peg.variable.name peg.node.field :statement "name
+      if not memberp :name :locals [make "locals lput :name :locals]
+    ]
+    if or equalp :kind "repeat equalp :kind "for [
+      make "locals sentence :locals ~
+        peg.collect.locals peg.node.field :statement "body
+    ]
+    if equalp :kind "if [
+      make "locals sentence :locals ~
+        peg.collect.locals peg.node.field :statement "thenBody
+      make "locals sentence :locals ~
+        peg.collect.locals peg.node.field :statement "elseBody
+      localmake "branch.remaining peg.node.field :statement "elseIfs
+      while [not emptyp :branch.remaining] [
+        make "locals sentence :locals ~
+          peg.collect.locals peg.node.field ~
+            (first :branch.remaining) "body
+        make "branch.remaining butfirst :branch.remaining
+      ]
+    ]
     make "remaining butfirst :remaining
   ]
+  output remdup :locals
+end
+
+to peg.compile.definition :definition
+  localmake "name peg.node.field :definition "name
+  localmake "inputs peg.node.field :definition "inputs
+  localmake "safe.inputs []
+  localmake "remaining.inputs :inputs
+  while [not emptyp :remaining.inputs] [
+    make "safe.inputs lput ~
+      peg.variable.name first :remaining.inputs :safe.inputs
+    make "remaining.inputs butfirst :remaining.inputs
+  ]
+  localmake "body peg.node.field :definition "body
+  localmake "compiled []
+  localmake "remaining.locals peg.collect.locals :body
+  while [not emptyp :remaining.locals] [
+    localmake "local first :remaining.locals
+    if not memberp :local :safe.inputs [
+      make "compiled lput (list "local (word "" :local)) :compiled
+    ]
+    make "remaining.locals butfirst :remaining.locals
+  ]
+  make "compiled sentence :compiled peg.compile.block :body
+  define (peg.procedure.name :name) fput :safe.inputs :compiled
+end
+
+to peg.runtime.move :distance
+  forward :distance
+  make "peg.x round (:peg.x + :distance * sin :peg.heading)
+  make "peg.y round (:peg.y + :distance * cos :peg.heading)
+  print (sentence "MOVE :distance [state:] ~
+    (list :peg.x :peg.y :peg.heading))
+  wait 0
+end
+
+to peg.runtime.turnright :angle
+  right :angle
+  make "peg.heading modulo (round (:peg.heading + :angle)) 360
+  print (sentence "TURN :angle [state:] ~
+    (list :peg.x :peg.y :peg.heading))
+  wait 0
+end
+
+to peg.runtime.turnleft :angle
+  left :angle
+  make "peg.heading modulo (round (:peg.heading - :angle)) 360
+  print (sentence "TURN (0 - :angle) [state:] ~
+    (list :peg.x :peg.y :peg.heading))
+  wait 0
 end
 
 to peg.execute.program :program
+  localmake "peg.definitions :program
+  localmake "remaining :program
+  while [not emptyp :remaining] [
+    localmake "item first :remaining
+    if equalp item 2 :item "definition [
+      peg.compile.definition :item
+    ]
+    make "remaining butfirst :remaining
+  ]
+  clearscreen
+  pendown
   make "peg.x 0
   make "peg.y 0
   make "peg.heading 0
-  localmake "remaining :program
+  make "remaining :program
   while [not emptyp :remaining] [
-    localmake "script first :remaining
-    if not equalp item 2 :script "hatScript [
-      throw "error [Expected a hat script.]
+    localmake "item first :remaining
+    if equalp item 2 :item "hatScript [
+      run peg.compile.instructions peg.node.field :item "body
     ]
-    peg.execute.statements peg.node.field :script "body
     make "remaining butfirst :remaining
   ]
-  print (sentence "FINAL.STATE (list :peg.x :peg.y :peg.heading))
+  print (sentence "FINAL.STATE ~
+    (list :peg.x :peg.y :peg.heading))
   output (list :peg.x :peg.y :peg.heading)
 end
 

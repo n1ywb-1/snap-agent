@@ -1,0 +1,11 @@
+to report countdown of n
+    if n less than 1
+        report n
+    end
+    set new n to n minus 1
+    report countdown of the new n
+end
+
+when green flag clicked
+    say countdown of 50000
+end

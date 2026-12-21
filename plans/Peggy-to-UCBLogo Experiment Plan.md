@@ -1,6 +1,6 @@
 # **Peggy-to-UCBLogo Experiment Plan**
 
-- **Status:** Deferred Experiment
+- **Status:** Runnable Experimental POC
 - **Date:** December 20, 2026
 
 ## Purpose
@@ -44,14 +44,14 @@ grammar separate from generated Logo data.
 
 ## First vertical slice
 
-1. Lower `Program`, `HatScript`, `Block`, `MoveStatement`, `TurnStatement`,
-   `SpokenFraction`, `RepeatStatement`, and `Number`.
-2. Produce a golden AST for a green-flag/repeat/turtle script.
-3. Implement `MOVE`, `TURN`, and `REPEAT`, including fraction-to-angle conversion
-   and the UCBLogo yield tick.
-4. Compare TypeScript and Logo parse results.
-5. Add custom definitions, calls, rings, and higher-order expressions only after
-   the first slice is stable.
+1. Lower all Peggy rules into generated `peg.rule.*` Logo procedures.
+2. Produce the PEG VM AST for green-flag, definition, control, expression, and
+   turtle constructs.
+3. Compile ASV definitions into native UCBLogo procedures so recursion and proper
+   tail calls use the host evaluator.
+4. Use native turtle primitives and mirror headless position and heading in text.
+5. Add rings and higher-order expressions only after the current examples remain
+   stable.
 
 ## Risks to settle before implementation
 

@@ -147,8 +147,9 @@ npm run generate:ucblogo
 This writes `generated/accessible-script-ucblogo.lg`. The file contains one
 generated `peg.rule.*` procedure per Peggy rule and a compact pure-Logo PEG
 matcher and evaluator.
-The first executable slice supports green-flag scripts with numeric `move`,
-`turn`, and `repeat` statements, including spoken turn fractions.
+The executable POC supports green-flag scripts, custom definitions and calls,
+conditions, local variables, arithmetic, `for`, `repeat`, text output, `stop`,
+`report`, `move`, `turn`, and spoken turn fractions.
 
 Load the generated file in UCBLogo and run the sample:
 
@@ -183,9 +184,34 @@ Editor changes remain in the live Logo workspace. Save the resulting workspace
 when you want to keep it; regenerating with `npm run generate:ucblogo` replaces
 those generated definitions from the Peggy source.
 
-The result is text-only: parsing status, each move and turn, and final simulated
-turtle state are printed to the terminal. For the checked-in sample, the final
-state is `[0 0 0]`.
+In the terminal build, parsing status, each move and turn, and final simulated
+turtle state are printed. For the checked-in sample, the final state is
+`[0 0 0]`. Graphical UCBLogo sessions also draw the native turtle motion.
+
+The generated compiler lowers ASV custom definitions to native UCBLogo
+procedures. That gives recursive calls, conditionals, variables, arithmetic,
+`for`, `say`, `stop`, and proper tail calls without adding a second Lisp-style
+runtime.
+
+Runnable examples:
+
+| Example | Demonstrates |
+| --- | --- |
+| `examples/fibonacci.asv` | Recursive reporter; prints `55` for Fibonacci 10. |
+| `examples/fizzbuzz.asv` | Definitions, loops, `if`/`else if`, text, and arithmetic. |
+| `examples/fractal-tree.asv` | Recursive binary tree, real turtle motion, and state restoration. |
+| `examples/proper-tail-calls.asv` | 50,000 tail-recursive calls; prints `0`. |
+
+Run one with:
+
+```logo
+peg.runfile "examples/fibonacci.asv
+```
+
+Turtle commands compile to native UCBLogo `forward`, `left`, and `right`.
+In a graphical UCBLogo session, the drawing appears normally. The non-graphical
+terminal build still calls those primitives and additionally mirrors position
+and heading as text so the same programs remain testable.
 
 To test the generated interpreter from this workspace:
 

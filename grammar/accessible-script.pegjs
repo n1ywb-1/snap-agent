@@ -32,11 +32,33 @@ HatEvent
   { return ast("spriteClicked"); }
 
 CustomDefinition
-  = TO REPORT? CustomHeader EOL Block END
+  = TO reporter:REPORT? header:CustomHeader EOL body:Block END
+  {
+    return ast("definition", {
+      name: header.name,
+      reporter: reporter !== null,
+      inputs: header.inputs,
+      body,
+    });
+  }
 
-CustomHeader = CustomName (FirstDefinitionSlot WithDefinitionSlot*)?
-FirstDefinitionSlot = (OF / IN / UPTO) Identifier _
-WithDefinitionSlot = WITH Identifier _
+CustomHeader
+  = name:CustomName
+    slots:(first:FirstDefinitionSlot rest:WithDefinitionSlot* {
+      return [first, ...rest];
+    })?
+  {
+    return ast("header", {
+      name,
+      inputs: slots === null ? [] : slots,
+    });
+  }
+FirstDefinitionSlot
+  = (OF / IN / UPTO) name:Identifier _
+  { return name; }
+WithDefinitionSlot
+  = WITH name:Identifier _
+  { return name; }
 
 Block
   = statements:(statement:Statement EOL+ { return statement; })*
@@ -62,10 +84,23 @@ ControlStatement
   / RepeatUntilStatement
 
 IfStatement
-  = IF Expression EOL Block
-    (ELSE IF Expression EOL Block)*
-    (ELSE EOL Block)?
+  = IF condition:Expression EOL thenBody:Block
+    elseIfs:(ELSE IF branchCondition:Expression EOL branchBody:Block {
+      return ast("ifBranch", {
+        condition: branchCondition,
+        body: branchBody,
+      });
+    })*
+    elseBody:(ELSE EOL body:Block { return body; })?
     END
+  {
+    return ast("if", {
+      condition,
+      thenBody,
+      elseIfs,
+      elseBody: elseBody === null ? [] : elseBody,
+    });
+  }
 
 RepeatStatement
   = REPEAT count:Expression EOL body:Block END
@@ -79,12 +114,18 @@ ForeverStatement = FOREVER EOL Block END
 RepeatUntilStatement = REPEAT UNTIL Expression EOL Block END
 
 VariableStatement
-  = SET Name TO Expression
-  / CHANGE Name BY Expression
+  = SET name:Name TO value:Expression
+  { return ast("set", { name, value }); }
+  / CHANGE name:Name BY value:Expression
+  { return ast("change", { name, value }); }
 
-ReportStatement = REPORT Expression
+ReportStatement
+  = REPORT value:Expression
+  { return ast("report", { value }); }
 
-StopStatement = STOP (THIS SCRIPT / ALL)?
+StopStatement
+  = STOP scope:(THIS SCRIPT / ALL)?
+  { return ast("stop", { scope: scope === null ? "script" : scope }); }
 
 MoveStatement
   = MOVE distance:Expression STEPS
@@ -113,19 +154,39 @@ SpokenFraction
   / THREE QUARTERS
   { return 0.75; }
 
-SayStatement = SAY Expression (FOR Expression SECONDS)?
+SayStatement
+  = SAY value:Expression
+    duration:(FOR seconds:Expression SECONDS { return seconds; })?
+  {
+    return ast("say", {
+      value,
+      duration: duration === null ? [] : duration,
+    });
+  }
 
-CustomCommand = CustomName CallInputs
+CustomCommand = call:CustomCall { return call; }
 
-CustomCall = CustomName FirstCallSlot WithCallSlot*
+CustomCall
+  = name:CustomName inputs:CallInputs
+  { return ast("call", { name, inputs }); }
 
-CallInputs = (FirstCallSlot WithCallSlot*)?
-FirstCallSlot = (OF / IN / UPTO) CallSlotValue
-WithCallSlot = WITH CallSlotValue
+CallInputs
+  = slots:(first:FirstCallSlot rest:WithCallSlot* {
+    return [first, ...rest];
+  })?
+  { return slots === null ? [] : slots; }
+FirstCallSlot
+  = (OF / IN / UPTO) value:CallSlotValue
+  { return value; }
+WithCallSlot
+  = WITH value:CallSlotValue
+  { return value; }
 CallSlotValue
   = NamedCallSlot
   / Primary
-NamedCallSlot = Identifier _ Primary
+NamedCallSlot
+  = Identifier _ value:Primary
+  { return value; }
 
 Expression = LogicExpression
 

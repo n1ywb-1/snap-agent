@@ -1,0 +1,18 @@
+to draw tree of size with depth
+    if depth less than 1
+        stop this script
+    end
+    move size steps
+    left 25 degrees
+    set new size to size times 2 divided by 3
+    set new depth to depth minus 1
+    draw tree of the new size with the new depth
+    right 50 degrees
+    draw tree of the new size with the new depth
+    left 25 degrees
+    move 0 minus size steps
+end
+
+when green flag clicked
+    draw tree of 60 with 4
+end

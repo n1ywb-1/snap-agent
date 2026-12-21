@@ -19,6 +19,10 @@ Passing a lower level does not imply passing a higher level.
 | `grammar-invalid-text-end.asv` | Text lacking `end text` is rejected. |
 | `grammar-invalid-block-end.asv` | A nested control block lacking `end` is rejected. |
 | `asv-to-xml-valid.asv` | One green-flag script containing repeat, move, and turn lowers to validated Snap! XML. |
+| `examples/fibonacci.asv` | Recursive Fibonacci reporter executes through generated native UCBLogo procedures. |
+| `examples/fizzbuzz.asv` | Loops, chained conditionals, arithmetic, and text execute in the Logo POC. |
+| `examples/fractal-tree.asv` | Recursive turtle branches draw and return to the origin. |
+| `examples/proper-tail-calls.asv` | A 50,000-deep tail call completes without stack growth failure. |
 
 ## Current commands
 

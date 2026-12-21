@@ -1,0 +1,12 @@
+to report fibonacci of n
+    if n less than 2
+        report n
+    end
+    set first to n minus 1
+    set second to n minus 2
+    report fibonacci of first plus fibonacci of second
+end
+
+when green flag clicked
+    say fibonacci of 10
+end

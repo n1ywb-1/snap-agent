@@ -1,0 +1,17 @@
+to fizzbuzz up to limit
+    for i from 1 to limit
+        if i mod 15 equals 0
+            say text fizzbuzz end text for 1 seconds
+        else if i mod 3 equals 0
+            say text fizz end text for 1 seconds
+        else if i mod 5 equals 0
+            say text buzz end text for 1 seconds
+        else
+            say i for 1 seconds
+        end
+    end
+end
+
+when green flag clicked
+    fizzbuzz up to 15
+end

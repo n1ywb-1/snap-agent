@@ -36,28 +36,14 @@ await copyFile(
 );
 const originalAsv = await readFile(editableFixturePath, "utf8");
 
-const commands = [
-  `peg.runfile "${fixturePath}`,
-  `peg.editasv "${editableFixturePath}`,
-  'po "peg.asv.program',
-  "peg.editgrammar",
-  "edall",
-  `print (sentence "PEG.SOURCE.GLOBAL? namep "peg.source)`,
-  `print (sentence "PEG.FURTHEST.GLOBAL? namep "peg.furthest)`,
-  `peg.runfile "${fixturePath}`,
-  "bye",
-  "",
-].join("\n");
-let stdout = "";
-let stderr = "";
-let exitCode: number | null = null;
-let editedAsv = "";
-try {
-  ({ stdout, stderr, exitCode } = await new Promise<{
-    stdout: string;
-    stderr: string;
-    exitCode: number | null;
-  }>((resolveResult, reject) => {
+interface LogoRun {
+  stdout: string;
+  stderr: string;
+  exitCode: number | null;
+}
+
+async function runLogo(commands: string[], timeoutMs = 15_000): Promise<LogoRun> {
+  return await new Promise<LogoRun>((resolveResult, reject) => {
     const child = spawn(logoExecutable, [interpreterPath], {
       cwd: repositoryRoot,
       env: {
@@ -71,7 +57,7 @@ try {
     let errorOutput = "";
     const timeout = setTimeout(() => {
       child.kill("SIGTERM");
-    }, 15_000);
+    }, timeoutMs);
 
     child.stdout.setEncoding("utf8");
     child.stderr.setEncoding("utf8");
@@ -86,8 +72,26 @@ try {
       clearTimeout(timeout);
       resolveResult({ stdout: output, stderr: errorOutput, exitCode: code });
     });
-    child.stdin.end(commands);
-  }));
+    child.stdin.end([...commands, "bye", ""].join("\n"));
+  });
+}
+
+const commands = [
+  `peg.runfile "${fixturePath}`,
+  `peg.editasv "${editableFixturePath}`,
+  'po "peg.asv.program',
+  "peg.editgrammar",
+  "edall",
+  `print (sentence "PEG.SOURCE.GLOBAL? namep "peg.source)`,
+  `print (sentence "PEG.FURTHEST.GLOBAL? namep "peg.furthest)`,
+  `peg.runfile "${fixturePath}`,
+];
+let stdout = "";
+let stderr = "";
+let exitCode: number | null = null;
+let editedAsv = "";
+try {
+  ({ stdout, stderr, exitCode } = await runLogo(commands));
   editedAsv = await readFile(editableFixturePath, "utf8");
 } finally {
   await rm(temporaryDirectory, { recursive: true, force: true });
@@ -119,3 +123,34 @@ await assert.rejects(
   access(resolve(repositoryRoot, "peg.asv.edit.lg")),
   { code: "ENOENT" },
 );
+
+async function runExample(path: string, timeoutMs = 15_000): Promise<string> {
+  const result = await runLogo([`peg.runfile "${path}`], timeoutMs);
+  assert.equal(result.exitCode, 0);
+  assert.equal(result.stderr, "");
+  assert.match(result.stdout, /PARSE\.OK/);
+  assert.doesNotMatch(result.stdout, /doesn't like/);
+  assert.doesNotMatch(result.stdout, /don't say what to do with/);
+  assert.doesNotMatch(result.stdout, /I don't know how/);
+  return result.stdout;
+}
+
+const fibonacci = await runExample("examples/fibonacci.asv");
+assert.match(fibonacci, /\n55\nFINAL\.STATE 0 0 0\n/);
+
+const fizzbuzz = await runExample("examples/fizzbuzz.asv");
+assert.match(
+  fizzbuzz,
+  /\n1\n2\nfizz\n4\nbuzz\nfizz\n7\n8\nfizz\nbuzz\n11\nfizz\n13\n14\nfizzbuzz\n/,
+);
+
+const tree = await runExample("examples/fractal-tree.asv");
+assert.match(tree, /\bMOVE 60 state:/);
+assert.match(tree, /\bMOVE -60 state: 0 0 0/);
+assert.match(tree, /FINAL\.STATE 0 0 0/);
+
+const tailCalls = await runExample(
+  "examples/proper-tail-calls.asv",
+  60_000,
+);
+assert.match(tailCalls, /\n0\nFINAL\.STATE 0 0 0\n/);
