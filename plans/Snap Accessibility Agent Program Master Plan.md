@@ -178,7 +178,7 @@ Each assumption is a schedule risk. If staffing, participant access, topology,
 or review authority is unavailable, the stage gate remains fixed and the
 calendar moves.
 
-## Indicative timeline
+## Timeline
 
 | Window from authorization | Program work | Expected result |
 | --- | --- | --- |
