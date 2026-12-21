@@ -26,6 +26,16 @@ file.
 Ollama context is retained for the interactive session, so follow-up prompts can refer to
 the project generated earlier.
 
+## Program planning
+
+The
+[Snap Accessibility Agent Program Master Plan](./plans/Snap%20Accessibility%20Agent%20Program%20Master%20Plan.md)
+is the top-level entry point for the research, Accessible Script View, codec,
+accessibility evaluation, Snap! integration, and tutoring-agent work. The
+[Human-Centered Evaluation Plan](./plans/Snap%20Accessibility%20Human-Centered%20Evaluation%20Plan.md)
+defines participant involvement and the evidence required before agent
+integration.
+
 ## Prerequisites
 
 - Node.js 26 (the checked-in `.node_version` selects 26.15.1)
