@@ -231,6 +231,15 @@ gantt
     Full project-authoring scope               :full_authoring, after mvp_gate, 36w
 ```
 
+| Visual | Meaning |
+| --- | --- |
+| 🟥 Red bar | Critical-path or gate-dependent work tagged `crit` |
+| ⬛ Dark bar | Standard workstream work that may proceed in parallel |
+| ◆ Diamond | Decision or evidence milestone; no implementation duration |
+
+Colors follow the active Mermaid theme, but the semantic distinction is
+controlled by the task tags above.
+
 The chart uses an illustrative January 2027 authorization date. Actual dates
 must be rebased to the approved staffing and participant-recruitment plan.
 Dependencies and stage gates take precedence over the drawn dates.
