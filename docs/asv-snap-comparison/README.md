@@ -9,6 +9,9 @@ The captures are evidence for a language comparison, not a usability approval.
 The small Snap! controls and the need to find the custom block's **Edit**
 action are themselves accessibility observations.
 
+The FizzBuzz and Fractal Tree definition captures use taller crops so the
+complete block stack and the Block Editor footer are visible.
+
 ## Fibonacci
 
 [ASV source](../../examples/fibonacci.asv) ·
