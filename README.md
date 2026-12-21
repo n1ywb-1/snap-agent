@@ -235,6 +235,7 @@ This command requires Trang and replaces `snap.rnc`.
 | [`plans/Full Script Round-Trip Acceptance Plan.md`](./plans/Full%20Script%20Round-Trip%20Acceptance%20Plan.md) | Detailed XML/ASV codec acceptance work. |
 | [`plans/PEG Grammar and Accessible Script Syntax Plan.md`](./plans/PEG%20Grammar%20and%20Accessible%20Script%20Syntax%20Plan.md) | Grammar implementation and conformance work. |
 | [`plans/Accessible Script View Agent Delivery Plan.md`](./plans/Accessible%20Script%20View%20Agent%20Delivery%20Plan.md) | Post-ASV tutoring-agent delivery. |
+| [`plans/Snap Tutoring Agent Architecture and MVP Plan.md`](./plans/Snap%20Tutoring%20Agent%20Architecture%20and%20MVP%20Plan.md) | Agent architecture, Snap! integration, transactional editing, providers, UI, and MVP. |
 | [`plans/Peggy-to-UCBLogo Experiment Plan.md`](./plans/Peggy-to-UCBLogo%20Experiment%20Plan.md) | Optional, non-gating parser-runtime experiment. |
 
 Grammar acceptance, typed AST support, XML lowering, XML-to-ASV printing, and
@@ -260,4 +261,4 @@ This is an experimental prototype. The semantic gate provides useful checks but 
 complete specification of Snap! project behavior. Always import and inspect generated XML
 in Snap! before relying on a project.
 
-<!-- Co-authored by GitHub Copilot. Model and reasoning-effort setting unavailable. Scope: README and Accessible Script View planning expansion. Elapsed wall-clock time: 8m 27s (partial documentation-refactor interval). Energy (kWh) and CO2: unavailable; no measured data or defensible estimation inputs available. -->
+<!-- Co-authored by GitHub Copilot. Model and reasoning-effort setting unavailable. Scope: README and Accessible Script View planning expansion. Elapsed wall-clock time: 9m 54s across two measured documentation intervals. Energy (kWh) and CO2: unavailable; no measured data or defensible estimation inputs available. -->

@@ -339,6 +339,11 @@ Use the proven view as the tutoring agent's editable source:
 - audited semantic diffs;
 - compare token efficiency and repair success with the direct-XML baseline.
 
+The concrete architecture, provider abstraction, Snap! bridge, proposal
+protocol, transaction behavior, accessible review UI, and MVP stages are
+specified in the
+[Snap! Tutoring Agent Architecture and MVP Plan](./Snap%20Tutoring%20Agent%20Architecture%20and%20MVP%20Plan.md).
+
 Exit gate:
 
 - Agent edits survive script, XML, and live Morphic equality checks.
@@ -389,4 +394,4 @@ direct-XML comparative result == recorded
 The detailed acceptance design is maintained in
 [Full Script Round-Trip Acceptance Plan](./Full%20Script%20Round-Trip%20Acceptance%20Plan.md).
 
-<!-- Co-authored by GitHub Copilot. Scope: Accessible Script View roadmap. Model and reasoning-effort setting unavailable. Elapsed wall-clock time: 8m 27s (partial documentation-refactor interval). Energy (kWh) and CO2 unavailable. -->
+<!-- Co-authored by GitHub Copilot. Scope: Accessible Script View roadmap and agent-architecture integration. Model and reasoning-effort setting unavailable. Elapsed wall-clock time: 9m 54s across two measured documentation intervals. Energy (kWh) and CO2 unavailable. -->

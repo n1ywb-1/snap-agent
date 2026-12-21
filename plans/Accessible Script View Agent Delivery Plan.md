@@ -12,6 +12,12 @@ curriculum evaluation for the Snap! tutoring agent. It begins after the
 [Accessible Script View roadmap](./Accessible%20Script%20View%20Roadmap.md)
 approves agent integration.
 
+The
+[Snap! Tutoring Agent Architecture and MVP Plan](./Snap%20Tutoring%20Agent%20Architecture%20and%20MVP%20Plan.md)
+owns the concrete product architecture, Snap! bridge, proposal protocol,
+transaction behavior, provider adapters, accessible review UI, and implementation
+stages. This document owns later training and evaluation delivery.
+
 The research study owns requirements and evidence. The language specification
 and executable grammar own Accessible Script View syntax. The round-trip
 acceptance plan owns codec preservation. This plan must not redefine those
@@ -138,4 +144,4 @@ Before Phase 1 begins, record approved answers for:
 No parser-language, grammar, 15 ms performance, or fixed token-reduction decision
 belongs in this plan.
 
-<!-- Co-authored by GitHub Copilot. Scope: tutoring-agent delivery planning. Model and reasoning-effort setting unavailable. Elapsed wall-clock time: 8m 27s (partial documentation-refactor interval). Energy (kWh) and CO2 unavailable. -->
+<!-- Co-authored by GitHub Copilot. Scope: tutoring-agent delivery and architecture planning. Model and reasoning-effort setting unavailable. Elapsed wall-clock time: 9m 54s across two measured documentation intervals. Energy (kWh) and CO2 unavailable. -->
