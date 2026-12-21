@@ -180,7 +180,7 @@ project template. `npm test` verifies the AST, exact block order, nested script
 shape, quarter-turn conversion to `90`, and successful completion of the existing
 Jing/schema and semantic Snap! gate.
 
-This proof intentionally supports only green-flag, repeat, move, and turn. The
+This proof intentionally supports only green-flag, pen state, repeat, move, and turn. The
 grammar accepting other syntax does not claim that their XML lowering is ready.
 
 ## Completion criteria for this pass

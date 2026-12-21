@@ -103,7 +103,7 @@ assert.match(stdout, /ACCESSIBLE\.SCRIPT\.UCBLOGO\.POC\.READY/);
 assert.doesNotMatch(stdout, /No such line/);
 assert.match(
   stdout,
-  /to peg\.asv\.program\n  \[\|when green flag clicked\|\]\n  \[\|    repeat 4\|\]/,
+  /to peg\.asv\.program\n  \[\|when green flag clicked\|\]\n  \[\|    pen down\|\]\n  \[\|    repeat 4\|\]/,
 );
 assert.doesNotMatch(stdout, /Make "peg\.rules \[\[/);
 assert.match(stdout, /PARSE\.OK/);

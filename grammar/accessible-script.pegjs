@@ -73,6 +73,7 @@ StatementCore
   / StopStatement
   / MoveStatement
   / TurnStatement
+  / PenStatement
   / SayStatement
   / CustomCommand
 
@@ -139,6 +140,13 @@ TurnStatement
     / LEFT { return "left"; }
     ) angle:Angle
   { return ast("turn", { direction, angle }); }
+
+PenStatement
+  = PEN state:(
+      DOWN { return "down"; }
+    / UP { return "up"; }
+    )
+  { return ast("pen", { state }); }
 
 Angle
   = amount:SpokenFraction TURN
@@ -275,6 +283,7 @@ ReservedWord
     / "combine"
     / "degrees"
     / "divided"
+    / "down"
     / "else"
     / "end"
     / "equals"
@@ -303,6 +312,7 @@ ReservedWord
     / "of"
     / "one"
     / "or"
+    / "pen"
     / "plus"
     / "pressed"
     / "quarter"
@@ -340,6 +350,7 @@ CHANGE = "change" !WordCharacter _
 CLICKED = "clicked" !WordCharacter _
 COMBINE = "combine" !WordCharacter _
 DEGREES = "degrees" !WordCharacter _
+DOWN = "down" !WordCharacter _
 DIVIDED_BY = "divided" _ "by" !WordCharacter _ { return "divided by"; }
 ELSE = _ "else" !WordCharacter _
 END = _ "end" !WordCharacter _
@@ -369,6 +380,7 @@ NOT_EQUAL = "not" _ "equal" _ "to" !WordCharacter _ { return "not equal to"; }
 OF = "of" !WordCharacter _
 ONE = "one" !WordCharacter _
 OR = "or" !WordCharacter _ { return "or"; }
+PEN = "pen" !WordCharacter _
 PLUS = "plus" !WordCharacter _ { return "plus"; }
 PRESSED = "pressed" !WordCharacter _
 QUARTER = "quarter" !WordCharacter _
@@ -393,6 +405,7 @@ TIMES = "times" !WordCharacter _ { return "times"; }
 TO = "to" !WordCharacter _
 TURN = "turn" !WordCharacter _
 UNTIL = "until" !WordCharacter _
+UP = "up" !WordCharacter _
 UPTO = "up" _ "to" !WordCharacter _
 WHEN = "when" !WordCharacter _
 WITH = "with" !WordCharacter _

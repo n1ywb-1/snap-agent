@@ -33,7 +33,7 @@ change, and whether this is the right direction at all.
 - Demonstrated Fibonacci, FizzBuzz, a recursive tree, and 50,000-deep tail
   recursion.
 - Produced a narrow, schema-validated ASV-to-Snap!-XML conversion for
-  green-flag scripts using movement, turns, and repeat loops.
+  green-flag scripts using pen state, movement, turns, and repeat loops.
 
 These results demonstrate technical feasibility for selected constructs. They
 do not yet demonstrate that SnapScript is the optimal language or prove

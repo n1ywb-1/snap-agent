@@ -31,7 +31,9 @@ const ast = parseAccessibleScript(source);
 assert.equal(ast.length, 1);
 assert.equal(ast[0]?.kind, "hatScript");
 assert.equal(ast[0]?.event.kind, "greenFlag");
-assert.equal(ast[0]?.body[0]?.kind, "repeat");
+assert.equal(ast[0]?.body[0]?.kind, "pen");
+assert.equal(ast[0]?.body[1]?.kind, "repeat");
+assert.equal(ast[0]?.body[2]?.kind, "pen");
 
 await assert.rejects(
   compileAccessibleScriptToXml(
@@ -45,9 +47,9 @@ const doc = new DOMParser().parseFromString(xml, "text/xml");
 const blocks = Array.from(doc.getElementsByTagName("block"))
   .map((block) => block.getAttribute("s"));
 
-assert.deepEqual(blocks, ["receiveGo", "doRepeat", "forward", "turn"]);
+assert.deepEqual(blocks, ["receiveGo", "down", "doRepeat", "forward", "turn", "up"]);
 
-const repeat = doc.getElementsByTagName("block").item(1);
+const repeat = doc.getElementsByTagName("block").item(2);
 assert.ok(repeat);
 assert.equal(repeat.getAttribute("s"), "doRepeat");
 assert.equal(

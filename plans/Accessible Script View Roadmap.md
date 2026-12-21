@@ -41,6 +41,7 @@ The following earlier ambiguities are resolved for planning:
   - repeat;
   - move;
   - right and left turns;
+  - pen down and pen up;
   - degree and spoken-turn inputs.
 - Generated XML passes:
   - Jing/schema validation;

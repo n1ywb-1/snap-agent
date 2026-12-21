@@ -268,7 +268,7 @@ packets, not a competing project phase numbering system.
 Current executable evidence is limited to:
 
 - grammar acceptance through `grammar-valid.asv` and four invalid fixtures;
-- ASV-to-XML for one green-flag/repeat/move/turn fixture;
+- ASV-to-XML for one green-flag/pen/repeat/move/turn fixture;
 - schema and semantic validation of that generated XML.
 
 Do not treat the broad grammar fixture as AST, compiler, or round-trip coverage.

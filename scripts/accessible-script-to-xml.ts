@@ -46,13 +46,18 @@ interface TurnNode {
   angle: AngleNode;
 }
 
+interface PenNode {
+  kind: "pen";
+  state: "down" | "up";
+}
+
 interface RepeatNode {
   kind: "repeat";
   count: ExpressionNode;
   body: StatementNode[];
 }
 
-type StatementNode = MoveNode | TurnNode | RepeatNode;
+type StatementNode = MoveNode | TurnNode | PenNode | RepeatNode;
 
 interface HatScriptNode {
   kind: "hatScript";
@@ -138,6 +143,9 @@ function appendStatementBlock(
       appendLiteral(doc, block, formatNumber(angleInDegrees(statement.angle)));
       break;
     }
+    case "pen":
+      block.setAttribute("s", statement.state);
+      break;
     case "repeat": {
       block.setAttribute("s", "doRepeat");
       appendLiteral(

@@ -3,7 +3,7 @@
 ; Edit a peg.rule.* procedure, or run peg.editgrammar, to experiment.
 ; Co-authored by GitHub Copilot. Scope: generated UCBLogo PEG runtime POC.
 
-make "peg.grammar.procedures [peg.rule.Program peg.rule.ScriptOrDefinition peg.rule.HatScript peg.rule.HatEvent peg.rule.CustomDefinition peg.rule.CustomHeader peg.rule.FirstDefinitionSlot peg.rule.WithDefinitionSlot peg.rule.Block peg.rule.Statement peg.rule.StatementCore peg.rule.ControlStatement peg.rule.IfStatement peg.rule.RepeatStatement peg.rule.ForStatement peg.rule.ForeverStatement peg.rule.RepeatUntilStatement peg.rule.VariableStatement peg.rule.ReportStatement peg.rule.StopStatement peg.rule.MoveStatement peg.rule.TurnStatement peg.rule.Angle peg.rule.SpokenFraction peg.rule.SayStatement peg.rule.CustomCommand peg.rule.CustomCall peg.rule.CallInputs peg.rule.FirstCallSlot peg.rule.WithCallSlot peg.rule.CallSlotValue peg.rule.NamedCallSlot peg.rule.LogicExpression peg.rule.Relation peg.rule.AddExpression peg.rule.MultiplyExpression peg.rule.Primary peg.rule.Number peg.rule.LiteralText peg.rule.ListExpression peg.rule.HigherOrderExpression peg.rule.RingExpression peg.rule.VariableReference peg.rule.Name peg.rule.NameWord peg.rule.Identifier peg.rule.WordStart peg.rule.WordContinue peg.rule.WordCharacter peg.rule.ReservedWord peg.rule.ALL peg.rule.AND peg.rule.BY peg.rule.CHANGE peg.rule.CLICKED peg.rule.COMBINE peg.rule.DEGREES peg.rule.DIVIDED_BY peg.rule.ELSE peg.rule.END peg.rule.EQUALS peg.rule.FLAG peg.rule.FOR peg.rule.FOREVER peg.rule.FROM peg.rule.FULL peg.rule.GREATER_THAN peg.rule.GREEN peg.rule.HALF peg.rule.IF peg.rule.IN peg.rule.ITEMS peg.rule.KEEP peg.rule.KEY peg.rule.LEFT peg.rule.LESS_THAN peg.rule.LIST peg.rule.MAP peg.rule.MINUS peg.rule.MOD peg.rule.MOVE peg.rule.NEXT peg.rule.NOT_EQUAL peg.rule.OF peg.rule.ONE peg.rule.OR peg.rule.PLUS peg.rule.PRESSED peg.rule.QUARTER peg.rule.QUARTERS peg.rule.REPEAT peg.rule.REPORT peg.rule.RIGHT peg.rule.RING peg.rule.SAY peg.rule.SCRIPT peg.rule.SECONDS peg.rule.SET peg.rule.SPRITE peg.rule.STEPS peg.rule.STOP peg.rule.TEXT peg.rule.THE peg.rule.THIRD peg.rule.THIS peg.rule.THREE peg.rule.TIMES peg.rule.TO peg.rule.TURN peg.rule.UNTIL peg.rule.UPTO peg.rule.WHEN peg.rule.WITH peg.rule.EndText peg.rule.EndTextMarker peg.rule._ peg.rule.EOL]
+make "peg.grammar.procedures [peg.rule.Program peg.rule.ScriptOrDefinition peg.rule.HatScript peg.rule.HatEvent peg.rule.CustomDefinition peg.rule.CustomHeader peg.rule.FirstDefinitionSlot peg.rule.WithDefinitionSlot peg.rule.Block peg.rule.Statement peg.rule.StatementCore peg.rule.ControlStatement peg.rule.IfStatement peg.rule.RepeatStatement peg.rule.ForStatement peg.rule.ForeverStatement peg.rule.RepeatUntilStatement peg.rule.VariableStatement peg.rule.ReportStatement peg.rule.StopStatement peg.rule.MoveStatement peg.rule.TurnStatement peg.rule.PenStatement peg.rule.Angle peg.rule.SpokenFraction peg.rule.SayStatement peg.rule.CustomCommand peg.rule.CustomCall peg.rule.CallInputs peg.rule.FirstCallSlot peg.rule.WithCallSlot peg.rule.CallSlotValue peg.rule.NamedCallSlot peg.rule.LogicExpression peg.rule.Relation peg.rule.AddExpression peg.rule.MultiplyExpression peg.rule.Primary peg.rule.Number peg.rule.LiteralText peg.rule.ListExpression peg.rule.HigherOrderExpression peg.rule.RingExpression peg.rule.VariableReference peg.rule.Name peg.rule.NameWord peg.rule.Identifier peg.rule.WordStart peg.rule.WordContinue peg.rule.WordCharacter peg.rule.ReservedWord peg.rule.ALL peg.rule.AND peg.rule.BY peg.rule.CHANGE peg.rule.CLICKED peg.rule.COMBINE peg.rule.DEGREES peg.rule.DOWN peg.rule.DIVIDED_BY peg.rule.ELSE peg.rule.END peg.rule.EQUALS peg.rule.FLAG peg.rule.FOR peg.rule.FOREVER peg.rule.FROM peg.rule.FULL peg.rule.GREATER_THAN peg.rule.GREEN peg.rule.HALF peg.rule.IF peg.rule.IN peg.rule.ITEMS peg.rule.KEEP peg.rule.KEY peg.rule.LEFT peg.rule.LESS_THAN peg.rule.LIST peg.rule.MAP peg.rule.MINUS peg.rule.MOD peg.rule.MOVE peg.rule.NEXT peg.rule.NOT_EQUAL peg.rule.OF peg.rule.ONE peg.rule.OR peg.rule.PEN peg.rule.PLUS peg.rule.PRESSED peg.rule.QUARTER peg.rule.QUARTERS peg.rule.REPEAT peg.rule.REPORT peg.rule.RIGHT peg.rule.RING peg.rule.SAY peg.rule.SCRIPT peg.rule.SECONDS peg.rule.SET peg.rule.SPRITE peg.rule.STEPS peg.rule.STOP peg.rule.TEXT peg.rule.THE peg.rule.THIRD peg.rule.THIS peg.rule.THREE peg.rule.TIMES peg.rule.TO peg.rule.TURN peg.rule.UNTIL peg.rule.UP peg.rule.UPTO peg.rule.WHEN peg.rule.WITH peg.rule.EndText peg.rule.EndTextMarker peg.rule._ peg.rule.EOL]
 
 to peg.rule.Program
   output [ACT [RET scripts] [SEQ [[STAR [RULE |EOL|]] [LABEL scripts [STAR [ACT [RET script] [SEQ [[LABEL script [RULE |ScriptOrDefinition|]] [STAR [RULE |EOL|]]]]]]] [NOT [ANY]]]]]
@@ -46,7 +46,7 @@ to peg.rule.Statement
 end
 
 to peg.rule.StatementCore
-  output [ALT [[RULE |ControlStatement|] [RULE |VariableStatement|] [RULE |ReportStatement|] [RULE |StopStatement|] [RULE |MoveStatement|] [RULE |TurnStatement|] [RULE |SayStatement|] [RULE |CustomCommand|]]]
+  output [ALT [[RULE |ControlStatement|] [RULE |VariableStatement|] [RULE |ReportStatement|] [RULE |StopStatement|] [RULE |MoveStatement|] [RULE |TurnStatement|] [RULE |PenStatement|] [RULE |SayStatement|] [RULE |CustomCommand|]]]
 end
 
 to peg.rule.ControlStatement
@@ -91,6 +91,10 @@ end
 
 to peg.rule.TurnStatement
   output [ACT [BUILD |turn| [FIELD direction LABEL direction] [FIELD angle LABEL angle]] [SEQ [[LABEL direction [ALT [[ACT [CONST |right|] [SEQ [[RULE |TURN|] [RULE |RIGHT|]]]] [ACT [CONST |left|] [SEQ [[RULE |TURN|] [RULE |LEFT|]]]] [ACT [CONST |right|] [RULE |RIGHT|]] [ACT [CONST |left|] [RULE |LEFT|]]]]] [LABEL angle [RULE |Angle|]]]]]
+end
+
+to peg.rule.PenStatement
+  output [ACT [BUILD |pen| [FIELD state LABEL state]] [SEQ [[RULE |PEN|] [LABEL state [ALT [[ACT [CONST |down|] [RULE |DOWN|]] [ACT [CONST |up|] [RULE |UP|]]]]]]]]
 end
 
 to peg.rule.Angle
@@ -202,7 +206,7 @@ to peg.rule.WordCharacter
 end
 
 to peg.rule.ReservedWord
-  output [SEQ [[ALT [[LIT |all|] [LIT |and|] [LIT |by|] [LIT |change|] [LIT |clicked|] [LIT |combine|] [LIT |degrees|] [LIT |divided|] [LIT |else|] [LIT |end|] [LIT |equals|] [LIT |flag|] [LIT |for|] [LIT |forever|] [LIT |from|] [LIT |full|] [LIT |greater|] [LIT |green|] [LIT |half|] [LIT |if|] [LIT |in|] [LIT |items|] [LIT |keep|] [LIT |key|] [LIT |left|] [LIT |less|] [LIT |list|] [LIT |map|] [LIT |minus|] [LIT |mod|] [LIT |move|] [LIT |next|] [LIT |not|] [LIT |of|] [LIT |one|] [LIT |or|] [LIT |plus|] [LIT |pressed|] [LIT |quarter|] [LIT |quarters|] [LIT |repeat|] [LIT |report|] [LIT |right|] [LIT |ring|] [LIT |say|] [LIT |script|] [LIT |seconds|] [LIT |set|] [LIT |sprite|] [LIT |steps|] [LIT |stop|] [LIT |text|] [LIT |than|] [LIT |the|] [LIT |third|] [LIT |this|] [LIT |three|] [LIT |times|] [LIT |to|] [LIT |turn|] [LIT |until|] [LIT |up|] [LIT |when|] [LIT |with|]]] [NOT [RULE |WordCharacter|]]]]
+  output [SEQ [[ALT [[LIT |all|] [LIT |and|] [LIT |by|] [LIT |change|] [LIT |clicked|] [LIT |combine|] [LIT |degrees|] [LIT |divided|] [LIT |down|] [LIT |else|] [LIT |end|] [LIT |equals|] [LIT |flag|] [LIT |for|] [LIT |forever|] [LIT |from|] [LIT |full|] [LIT |greater|] [LIT |green|] [LIT |half|] [LIT |if|] [LIT |in|] [LIT |items|] [LIT |keep|] [LIT |key|] [LIT |left|] [LIT |less|] [LIT |list|] [LIT |map|] [LIT |minus|] [LIT |mod|] [LIT |move|] [LIT |next|] [LIT |not|] [LIT |of|] [LIT |one|] [LIT |or|] [LIT |pen|] [LIT |plus|] [LIT |pressed|] [LIT |quarter|] [LIT |quarters|] [LIT |repeat|] [LIT |report|] [LIT |right|] [LIT |ring|] [LIT |say|] [LIT |script|] [LIT |seconds|] [LIT |set|] [LIT |sprite|] [LIT |steps|] [LIT |stop|] [LIT |text|] [LIT |than|] [LIT |the|] [LIT |third|] [LIT |this|] [LIT |three|] [LIT |times|] [LIT |to|] [LIT |turn|] [LIT |until|] [LIT |up|] [LIT |when|] [LIT |with|]]] [NOT [RULE |WordCharacter|]]]]
 end
 
 to peg.rule.ALL
@@ -231,6 +235,10 @@ end
 
 to peg.rule.DEGREES
   output [SEQ [[LIT |degrees|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.DOWN
+  output [SEQ [[LIT |down|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
 end
 
 to peg.rule.DIVIDED_BY
@@ -349,6 +357,10 @@ to peg.rule.OR
   output [ACT [CONST |or|] [SEQ [[LIT |or|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]]
 end
 
+to peg.rule.PEN
+  output [SEQ [[LIT |pen|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
 to peg.rule.PLUS
   output [ACT [CONST |plus|] [SEQ [[LIT |plus|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]]
 end
@@ -443,6 +455,10 @@ end
 
 to peg.rule.UNTIL
   output [SEQ [[LIT |until|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.UP
+  output [SEQ [[LIT |up|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
 end
 
 to peg.rule.UPTO
@@ -1029,6 +1045,11 @@ to peg.compile.statement :statement
       make "command "peg.runtime.turnleft
     ]
     output (sentence (list :command) peg.compile.angle :angle)
+  ]
+  if equalp :kind "pen [
+    localmake "state peg.node.field :statement "state
+    if equalp :state "down [output [pendown]]
+    output [penup]
   ]
   if equalp :kind "repeat [
     localmake "count.node peg.node.field :statement "count

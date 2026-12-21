@@ -142,7 +142,8 @@ Run the parser, XML structure, and existing Snap! gate proof together:
 npm test
 ```
 
-The current proof covers green-flag scripts containing repeat, move, and turn.
+The current proof covers green-flag scripts containing pen state, repeat, move,
+and turn.
 Additional constructs remain syntax-only until their AST and XML lowering are
 implemented.
 

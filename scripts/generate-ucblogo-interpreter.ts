@@ -1001,6 +1001,11 @@ to peg.compile.statement :statement
     ]
     output (sentence (list :command) peg.compile.angle :angle)
   ]
+  if equalp :kind "pen [
+    localmake "state peg.node.field :statement "state
+    if equalp :state "down [output [pendown]]
+    output [penup]
+  ]
   if equalp :kind "repeat [
     localmake "count.node peg.node.field :statement "count
     localmake "count peg.compile.expression :count.node

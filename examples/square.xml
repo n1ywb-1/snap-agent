@@ -30,7 +30,7 @@
                         </sounds>
                         <blocks/>
                         <variables/>
-                        <scripts><script x="30" y="24"><block s="receiveGo"/><block s="doRepeat"><l>4</l><script><block s="forward"><l>100</l></block><block s="turn"><l>90</l></block></script></block></script></scripts>
+                        <scripts><script x="30" y="24"><block s="receiveGo"/><block s="down"/><block s="doRepeat"><l>4</l><script><block s="forward"><l>100</l></block><block s="turn"><l>90</l></block></script></block><block s="up"/></script></scripts>
                     </sprite>
                 </sprites>
             </stage>
