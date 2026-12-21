@@ -136,6 +136,38 @@ The current proof covers green-flag scripts containing repeat, move, and turn.
 Additional constructs remain syntax-only until their AST and XML lowering are
 implemented.
 
+## Run Accessible Script View as pure UCBLogo
+
+Generate an editable Logo interpreter from the Peggy grammar:
+
+```sh
+npm run generate:ucblogo
+```
+
+This writes `generated/accessible-script-ucblogo.lg`. The file contains a
+generated `PegOp` rule table and a compact pure-Logo PEG matcher and evaluator.
+The first executable slice supports green-flag scripts with numeric `move`,
+`turn`, and `repeat` statements, including spoken turn fractions.
+
+Load the generated file in UCBLogo and run the sample:
+
+```logo
+peg.runfile "tests/asv-to-xml-valid.asv
+```
+
+The result is text-only: parsing status, each move and turn, and final simulated
+turtle state are printed to the terminal. For the checked-in sample, the final
+state is `[0 0 0]`.
+
+To test the generated interpreter from this workspace:
+
+```sh
+npm run test:ucblogo
+```
+
+Set `UCBLOGO`, `LOGOLIB`, and `LOGOHELP` when those resources are installed
+outside the surrounding `ucblogo-copilot` worktree.
+
 ## Validate a project separately
 
 Validate a file and print human-readable diagnostics:

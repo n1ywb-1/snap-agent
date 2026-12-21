@@ -1,0 +1,554 @@
+; Generated from grammar/accessible-script.pegjs.
+; Regenerate with: npm run generate:ucblogo
+; Edit the generated grammar table or the pure-Logo runtime below to experiment.
+; Co-authored by GitHub Copilot. Scope: generated UCBLogo PEG runtime POC.
+
+make "peg.rule.names [|Program| |ScriptOrDefinition| |HatScript| |HatEvent| |CustomDefinition| |CustomHeader| |FirstDefinitionSlot| |WithDefinitionSlot| |Block| |Statement| |StatementCore| |ControlStatement| |IfStatement| |RepeatStatement| |ForStatement| |ForeverStatement| |RepeatUntilStatement| |VariableStatement| |ReportStatement| |StopStatement| |MoveStatement| |TurnStatement| |Angle| |SpokenFraction| |SayStatement| |CustomCommand| |CustomCall| |CallInputs| |FirstCallSlot| |WithCallSlot| |CallSlotValue| |NamedCallSlot| |LogicExpression| |Relation| |AddExpression| |MultiplyExpression| |Primary| |Number| |LiteralText| |ListExpression| |HigherOrderExpression| |RingExpression| |VariableReference| |Name| |NameWord| |Identifier| |WordStart| |WordContinue| |WordCharacter| |ReservedWord| |ALL| |AND| |BY| |CHANGE| |CLICKED| |COMBINE| |DEGREES| |DIVIDED_BY| |ELSE| |END| |EQUALS| |FLAG| |FOR| |FOREVER| |FROM| |FULL| |GREATER_THAN| |GREEN| |HALF| |IF| |IN| |ITEMS| |KEEP| |KEY| |LEFT| |LESS_THAN| |LIST| |MAP| |MINUS| |MOD| |MOVE| |NEXT| |NOT_EQUAL| |OF| |ONE| |OR| |PLUS| |PRESSED| |QUARTER| |QUARTERS| |REPEAT| |REPORT| |RIGHT| |RING| |SAY| |SCRIPT| |SECONDS| |SET| |SPRITE| |STEPS| |STOP| |TEXT| |THE| |THIRD| |THIS| |THREE| |TIMES| |TO| |TURN| |UNTIL| |UPTO| |WHEN| |WITH| |EndText| |EndTextMarker| |_| |EOL|]
+make "peg.rules []
+make "peg.rules lput [ACT [RET scripts] [SEQ [[STAR [RULE |EOL|]] [LABEL scripts [STAR [ACT [RET script] [SEQ [[LABEL script [RULE |ScriptOrDefinition|]] [STAR [RULE |EOL|]]]]]]] [NOT [ANY]]]]] :peg.rules ; Program
+make "peg.rules lput [ALT [[RULE |HatScript|] [RULE |CustomDefinition|]]] :peg.rules ; ScriptOrDefinition
+make "peg.rules lput [ACT [BUILD |hatScript| [FIELD event LABEL event] [FIELD body LABEL body]] [SEQ [[RULE |WHEN|] [LABEL event [RULE |HatEvent|]] [RULE |EOL|] [LABEL body [RULE |Block|]] [RULE |END|]]]] :peg.rules ; HatScript
+make "peg.rules lput [ALT [[ACT [BUILD |greenFlag|] [SEQ [[RULE |GREEN|] [RULE |FLAG|] [RULE |CLICKED|]]]] [ACT [BUILD |keyPressed| [FIELD name LABEL name]] [SEQ [[RULE |KEY|] [LABEL name [RULE |Name|]] [RULE |PRESSED|]]]] [ACT [BUILD |spriteClicked|] [SEQ [[RULE |THIS|] [RULE |SPRITE|] [RULE |CLICKED|]]]]]] :peg.rules ; HatEvent
+make "peg.rules lput [SEQ [[RULE |TO|] [OPT [RULE |REPORT|]] [RULE |CustomHeader|] [RULE |EOL|] [RULE |Block|] [RULE |END|]]] :peg.rules ; CustomDefinition
+make "peg.rules lput [SEQ [[RULE |Name|] [OPT [SEQ [[RULE |FirstDefinitionSlot|] [STAR [RULE |WithDefinitionSlot|]]]]]]] :peg.rules ; CustomHeader
+make "peg.rules lput [SEQ [[ALT [[RULE |OF|] [RULE |IN|] [RULE |UPTO|]]] [RULE |Identifier|] [RULE |_|]]] :peg.rules ; FirstDefinitionSlot
+make "peg.rules lput [SEQ [[RULE |WITH|] [RULE |Identifier|] [RULE |_|]]] :peg.rules ; WithDefinitionSlot
+make "peg.rules lput [ACT [RET statements] [LABEL statements [STAR [ACT [RET statement] [SEQ [[LABEL statement [RULE |Statement|]] [PLUS [RULE |EOL|]]]]]]]] :peg.rules ; Block
+make "peg.rules lput [ACT [RET statement] [SEQ [[RULE |_|] [LABEL statement [RULE |StatementCore|]]]]] :peg.rules ; Statement
+make "peg.rules lput [ALT [[RULE |ControlStatement|] [RULE |VariableStatement|] [RULE |ReportStatement|] [RULE |StopStatement|] [RULE |MoveStatement|] [RULE |TurnStatement|] [RULE |SayStatement|] [RULE |CustomCommand|]]] :peg.rules ; StatementCore
+make "peg.rules lput [ALT [[RULE |IfStatement|] [RULE |RepeatStatement|] [RULE |ForStatement|] [RULE |ForeverStatement|] [RULE |RepeatUntilStatement|]]] :peg.rules ; ControlStatement
+make "peg.rules lput [SEQ [[RULE |IF|] [RULE |LogicExpression|] [RULE |EOL|] [RULE |Block|] [STAR [SEQ [[RULE |ELSE|] [RULE |IF|] [RULE |LogicExpression|] [RULE |EOL|] [RULE |Block|]]]] [OPT [SEQ [[RULE |ELSE|] [RULE |EOL|] [RULE |Block|]]]] [RULE |END|]]] :peg.rules ; IfStatement
+make "peg.rules lput [ACT [BUILD |repeat| [FIELD count LABEL count] [FIELD body LABEL body]] [SEQ [[RULE |REPEAT|] [LABEL count [RULE |LogicExpression|]] [RULE |EOL|] [LABEL body [RULE |Block|]] [RULE |END|]]]] :peg.rules ; RepeatStatement
+make "peg.rules lput [ACT [BUILD |for| [FIELD variable LABEL variable] [FIELD start LABEL start] [FIELD end LABEL end] [FIELD body LABEL body]] [SEQ [[RULE |FOR|] [LABEL variable [RULE |Name|]] [RULE |FROM|] [LABEL start [RULE |LogicExpression|]] [RULE |TO|] [LABEL end [RULE |LogicExpression|]] [RULE |EOL|] [LABEL body [RULE |Block|]] [RULE |END|]]]] :peg.rules ; ForStatement
+make "peg.rules lput [SEQ [[RULE |FOREVER|] [RULE |EOL|] [RULE |Block|] [RULE |END|]]] :peg.rules ; ForeverStatement
+make "peg.rules lput [SEQ [[RULE |REPEAT|] [RULE |UNTIL|] [RULE |LogicExpression|] [RULE |EOL|] [RULE |Block|] [RULE |END|]]] :peg.rules ; RepeatUntilStatement
+make "peg.rules lput [ALT [[SEQ [[RULE |SET|] [RULE |Name|] [RULE |TO|] [RULE |LogicExpression|]]] [SEQ [[RULE |CHANGE|] [RULE |Name|] [RULE |BY|] [RULE |LogicExpression|]]]]] :peg.rules ; VariableStatement
+make "peg.rules lput [SEQ [[RULE |REPORT|] [RULE |LogicExpression|]]] :peg.rules ; ReportStatement
+make "peg.rules lput [SEQ [[RULE |STOP|] [OPT [ALT [[SEQ [[RULE |THIS|] [RULE |SCRIPT|]]] [RULE |ALL|]]]]]] :peg.rules ; StopStatement
+make "peg.rules lput [ACT [BUILD |move| [FIELD distance LABEL distance]] [SEQ [[RULE |MOVE|] [LABEL distance [RULE |LogicExpression|]] [RULE |STEPS|]]]] :peg.rules ; MoveStatement
+make "peg.rules lput [ACT [BUILD |turn| [FIELD direction LABEL direction] [FIELD angle LABEL angle]] [SEQ [[LABEL direction [ALT [[ACT [CONST |right|] [SEQ [[RULE |TURN|] [RULE |RIGHT|]]]] [ACT [CONST |left|] [SEQ [[RULE |TURN|] [RULE |LEFT|]]]] [ACT [CONST |right|] [RULE |RIGHT|]] [ACT [CONST |left|] [RULE |LEFT|]]]]] [LABEL angle [RULE |Angle|]]]]] :peg.rules ; TurnStatement
+make "peg.rules lput [ALT [[ACT [BUILD |angle| [FIELD amount LABEL amount] [FIELD unit CONST |turn|]] [SEQ [[LABEL amount [RULE |SpokenFraction|]] [RULE |TURN|]]]] [ACT [BUILD |angle| [FIELD amount LABEL amount] [FIELD unit CONST |degrees|]] [SEQ [[LABEL amount [RULE |LogicExpression|]] [RULE |DEGREES|]]]]]] :peg.rules ; Angle
+make "peg.rules lput [ALT [[ACT [CONST 0.25] [SEQ [[RULE |ONE|] [RULE |QUARTER|]]]] [ACT [CONST 0.5] [SEQ [[RULE |ONE|] [RULE |HALF|]]]] [ACT [CONST 0.3333333333333333] [SEQ [[RULE |ONE|] [RULE |THIRD|]]]] [ACT [CONST 1] [SEQ [[RULE |ONE|] [RULE |FULL|]]]] [ACT [CONST 0.75] [SEQ [[RULE |THREE|] [RULE |QUARTERS|]]]]]] :peg.rules ; SpokenFraction
+make "peg.rules lput [SEQ [[RULE |SAY|] [RULE |LogicExpression|] [OPT [SEQ [[RULE |FOR|] [RULE |LogicExpression|] [RULE |SECONDS|]]]]]] :peg.rules ; SayStatement
+make "peg.rules lput [SEQ [[RULE |Name|] [RULE |CallInputs|]]] :peg.rules ; CustomCommand
+make "peg.rules lput [SEQ [[RULE |Name|] [RULE |FirstCallSlot|] [STAR [RULE |WithCallSlot|]]]] :peg.rules ; CustomCall
+make "peg.rules lput [OPT [SEQ [[RULE |FirstCallSlot|] [STAR [RULE |WithCallSlot|]]]]] :peg.rules ; CallInputs
+make "peg.rules lput [SEQ [[ALT [[RULE |OF|] [RULE |IN|] [RULE |UPTO|]]] [RULE |CallSlotValue|]]] :peg.rules ; FirstCallSlot
+make "peg.rules lput [SEQ [[RULE |WITH|] [RULE |CallSlotValue|]]] :peg.rules ; WithCallSlot
+make "peg.rules lput [ALT [[RULE |NamedCallSlot|] [RULE |Primary|]]] :peg.rules ; CallSlotValue
+make "peg.rules lput [SEQ [[RULE |Identifier|] [RULE |_|] [RULE |Primary|]]] :peg.rules ; NamedCallSlot
+make "peg.rules lput [ACT [FOLD head tail] [SEQ [[LABEL head [RULE |Relation|]] [LABEL tail [STAR [ALT [[ACT [RAW] [SEQ [[RULE |AND|] [LABEL right [RULE |Relation|]]]]] [ACT [RAW] [SEQ [[RULE |OR|] [LABEL right [RULE |Relation|]]]]]]]]]]]] :peg.rules ; LogicExpression
+make "peg.rules lput [ACT [OPTIONALBINARY left tail] [SEQ [[LABEL left [RULE |AddExpression|]] [LABEL tail [OPT [ACT [PAIR op right] [SEQ [[LABEL op [ALT [[RULE |EQUALS|] [RULE |LESS_THAN|] [RULE |GREATER_THAN|] [RULE |NOT_EQUAL|]]]] [LABEL right [RULE |AddExpression|]]]]]]]]]] :peg.rules ; Relation
+make "peg.rules lput [ACT [FOLD head tail] [SEQ [[LABEL head [RULE |MultiplyExpression|]] [LABEL tail [STAR [ACT [PAIR op right] [SEQ [[LABEL op [ALT [[RULE |PLUS|] [RULE |MINUS|]]]] [LABEL right [RULE |MultiplyExpression|]]]]]]]]]] :peg.rules ; AddExpression
+make "peg.rules lput [ACT [FOLD head tail] [SEQ [[LABEL head [RULE |Primary|]] [LABEL tail [STAR [ACT [PAIR op right] [SEQ [[LABEL op [ALT [[RULE |TIMES|] [RULE |DIVIDED_BY|] [RULE |MOD|]]]] [LABEL right [RULE |Primary|]]]]]]]]]] :peg.rules ; MultiplyExpression
+make "peg.rules lput [ALT [[RULE |Number|] [RULE |LiteralText|] [RULE |ListExpression|] [RULE |HigherOrderExpression|] [RULE |RingExpression|] [RULE |CustomCall|] [RULE |VariableReference|]]] :peg.rules ; Primary
+make "peg.rules lput [ACT [NUMBER value] [SEQ [[LABEL value [TEXT [PLUS [CLASS FALSE [[48 57]]]]]] [RULE |_|]]]] :peg.rules ; Number
+make "peg.rules lput [ACT [RAW] [SEQ [[RULE |TEXT|] [LABEL value [TEXT [PLUS [SEQ [[NOT [RULE |EndTextMarker|]] [NOT [RULE |EOL|]] [ANY]]]]]] [RULE |EndText|]]]] :peg.rules ; LiteralText
+make "peg.rules lput [SEQ [[RULE |LIST|] [OPT [SEQ [[RULE |LogicExpression|] [STAR [SEQ [[RULE |NEXT|] [RULE |LogicExpression|]]]]]]] [RULE |END|]]] :peg.rules ; ListExpression
+make "peg.rules lput [SEQ [[ALT [[SEQ [[RULE |KEEP|] [RULE |ITEMS|]]] [RULE |MAP|] [SEQ [[RULE |COMBINE|] [RULE |WITH|]]]]] [RULE |RingExpression|] [RULE |FROM|] [RULE |LogicExpression|]]] :peg.rules ; HigherOrderExpression
+make "peg.rules lput [SEQ [[RULE |RING|] [ALT [[SEQ [[RULE |EOL|] [RULE |Block|]]] [RULE |LogicExpression|]]] [RULE |END|]]] :peg.rules ; RingExpression
+make "peg.rules lput [ACT [RAW] [SEQ [[LABEL prefix [OPT [RULE |THE|]]] [LABEL name [RULE |Name|]]]]] :peg.rules ; VariableReference
+make "peg.rules lput [ACT [RAW] [SEQ [[LABEL first [RULE |NameWord|]] [LABEL rest [STAR [ACT [RET word] [SEQ [[RULE |_|] [LABEL word [RULE |NameWord|]]]]]]] [RULE |_|]]]] :peg.rules ; Name
+make "peg.rules lput [ACT [RET value] [SEQ [[NOT [RULE |ReservedWord|]] [LABEL value [RULE |Identifier|]]]]] :peg.rules ; NameWord
+make "peg.rules lput [TEXT [SEQ [[RULE |WordStart|] [STAR [RULE |WordContinue|]]]]] :peg.rules ; Identifier
+make "peg.rules lput [CLASS FALSE [[65 90] [95 95] [97 122] [128 65535]]] :peg.rules ; WordStart
+make "peg.rules lput [CLASS FALSE [[48 57] [65 90] [95 95] [97 122] [128 65535]]] :peg.rules ; WordContinue
+make "peg.rules lput [CLASS FALSE [[48 57] [65 90] [95 95] [97 122] [128 65535]]] :peg.rules ; WordCharacter
+make "peg.rules lput [SEQ [[ALT [[LIT |all|] [LIT |and|] [LIT |by|] [LIT |change|] [LIT |clicked|] [LIT |combine|] [LIT |degrees|] [LIT |divided|] [LIT |else|] [LIT |end|] [LIT |equals|] [LIT |flag|] [LIT |for|] [LIT |forever|] [LIT |from|] [LIT |full|] [LIT |greater|] [LIT |green|] [LIT |half|] [LIT |if|] [LIT |in|] [LIT |items|] [LIT |keep|] [LIT |key|] [LIT |left|] [LIT |less|] [LIT |list|] [LIT |map|] [LIT |minus|] [LIT |mod|] [LIT |move|] [LIT |next|] [LIT |not|] [LIT |of|] [LIT |one|] [LIT |or|] [LIT |plus|] [LIT |pressed|] [LIT |quarter|] [LIT |quarters|] [LIT |repeat|] [LIT |report|] [LIT |right|] [LIT |ring|] [LIT |say|] [LIT |script|] [LIT |seconds|] [LIT |set|] [LIT |sprite|] [LIT |steps|] [LIT |stop|] [LIT |text|] [LIT |than|] [LIT |the|] [LIT |third|] [LIT |this|] [LIT |three|] [LIT |times|] [LIT |to|] [LIT |turn|] [LIT |until|] [LIT |up|] [LIT |when|] [LIT |with|]]] [NOT [RULE |WordCharacter|]]]] :peg.rules ; ReservedWord
+make "peg.rules lput [SEQ [[LIT |all|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; ALL
+make "peg.rules lput [ACT [CONST |and|] [SEQ [[LIT |and|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; AND
+make "peg.rules lput [SEQ [[LIT |by|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; BY
+make "peg.rules lput [SEQ [[LIT |change|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; CHANGE
+make "peg.rules lput [SEQ [[LIT |clicked|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; CLICKED
+make "peg.rules lput [SEQ [[LIT |combine|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; COMBINE
+make "peg.rules lput [SEQ [[LIT |degrees|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; DEGREES
+make "peg.rules lput [ACT [CONST |divided by|] [SEQ [[LIT |divided|] [RULE |_|] [LIT |by|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; DIVIDED_BY
+make "peg.rules lput [SEQ [[RULE |_|] [LIT |else|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; ELSE
+make "peg.rules lput [SEQ [[RULE |_|] [LIT |end|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; END
+make "peg.rules lput [ACT [CONST |equals|] [SEQ [[LIT |equals|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; EQUALS
+make "peg.rules lput [SEQ [[LIT |flag|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; FLAG
+make "peg.rules lput [SEQ [[LIT |for|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; FOR
+make "peg.rules lput [SEQ [[LIT |forever|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; FOREVER
+make "peg.rules lput [SEQ [[LIT |from|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; FROM
+make "peg.rules lput [SEQ [[LIT |full|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; FULL
+make "peg.rules lput [ACT [CONST |greater than|] [SEQ [[LIT |greater|] [RULE |_|] [LIT |than|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; GREATER_THAN
+make "peg.rules lput [SEQ [[LIT |green|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; GREEN
+make "peg.rules lput [SEQ [[LIT |half|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; HALF
+make "peg.rules lput [SEQ [[LIT |if|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; IF
+make "peg.rules lput [SEQ [[LIT |in|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; IN
+make "peg.rules lput [SEQ [[LIT |items|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; ITEMS
+make "peg.rules lput [SEQ [[LIT |keep|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; KEEP
+make "peg.rules lput [SEQ [[LIT |key|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; KEY
+make "peg.rules lput [SEQ [[LIT |left|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; LEFT
+make "peg.rules lput [ACT [CONST |less than|] [SEQ [[LIT |less|] [RULE |_|] [LIT |than|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; LESS_THAN
+make "peg.rules lput [SEQ [[LIT |list|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; LIST
+make "peg.rules lput [SEQ [[LIT |map|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; MAP
+make "peg.rules lput [ACT [CONST |minus|] [SEQ [[LIT |minus|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; MINUS
+make "peg.rules lput [ACT [CONST |mod|] [SEQ [[LIT |mod|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; MOD
+make "peg.rules lput [SEQ [[LIT |move|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; MOVE
+make "peg.rules lput [SEQ [[LIT |next|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; NEXT
+make "peg.rules lput [ACT [CONST |not equal to|] [SEQ [[LIT |not|] [RULE |_|] [LIT |equal|] [RULE |_|] [LIT |to|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; NOT_EQUAL
+make "peg.rules lput [SEQ [[LIT |of|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; OF
+make "peg.rules lput [SEQ [[LIT |one|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; ONE
+make "peg.rules lput [ACT [CONST |or|] [SEQ [[LIT |or|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; OR
+make "peg.rules lput [ACT [CONST |plus|] [SEQ [[LIT |plus|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; PLUS
+make "peg.rules lput [SEQ [[LIT |pressed|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; PRESSED
+make "peg.rules lput [SEQ [[LIT |quarter|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; QUARTER
+make "peg.rules lput [SEQ [[LIT |quarters|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; QUARTERS
+make "peg.rules lput [SEQ [[LIT |repeat|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; REPEAT
+make "peg.rules lput [SEQ [[LIT |report|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; REPORT
+make "peg.rules lput [SEQ [[LIT |right|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; RIGHT
+make "peg.rules lput [SEQ [[LIT |ring|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; RING
+make "peg.rules lput [SEQ [[LIT |say|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; SAY
+make "peg.rules lput [SEQ [[LIT |script|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; SCRIPT
+make "peg.rules lput [SEQ [[LIT |seconds|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; SECONDS
+make "peg.rules lput [SEQ [[LIT |set|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; SET
+make "peg.rules lput [SEQ [[LIT |sprite|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; SPRITE
+make "peg.rules lput [SEQ [[LIT |steps|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; STEPS
+make "peg.rules lput [SEQ [[LIT |stop|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; STOP
+make "peg.rules lput [SEQ [[LIT |text|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; TEXT
+make "peg.rules lput [SEQ [[LIT |the|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; THE
+make "peg.rules lput [SEQ [[LIT |third|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; THIRD
+make "peg.rules lput [SEQ [[LIT |this|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; THIS
+make "peg.rules lput [SEQ [[LIT |three|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; THREE
+make "peg.rules lput [ACT [CONST |times|] [SEQ [[LIT |times|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; TIMES
+make "peg.rules lput [SEQ [[LIT |to|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; TO
+make "peg.rules lput [SEQ [[LIT |turn|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; TURN
+make "peg.rules lput [SEQ [[LIT |until|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; UNTIL
+make "peg.rules lput [SEQ [[LIT |up|] [RULE |_|] [LIT |to|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; UPTO
+make "peg.rules lput [SEQ [[LIT |when|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; WHEN
+make "peg.rules lput [SEQ [[LIT |with|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; WITH
+make "peg.rules lput [SEQ [[LIT |end|] [NOT [RULE |WordCharacter|]] [RULE |_|] [LIT |text|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; EndText
+make "peg.rules lput [SEQ [[LIT |end|] [NOT [RULE |WordCharacter|]] [PLUS [CLASS FALSE [[32 32] [9 9]]]] [LIT |text|] [NOT [RULE |WordCharacter|]]]] :peg.rules ; EndTextMarker
+make "peg.rules lput [STAR [CLASS FALSE [[32 32] [9 9]]]] :peg.rules ; _
+make "peg.rules lput [SEQ [[RULE |_|] [ALT [[CHARS [13 10]] [CLASS FALSE [[10 10] [13 13]]]]]]] :peg.rules ; EOL
+
+to peg.rule.index :name
+  localmake "index 1
+  while [:index <= count :peg.rule.names] [
+    if equalp :name item :index :peg.rule.names [output :index - 1]
+    make "index :index + 1
+  ]
+  output -1
+end
+
+to peg.yes :position :value
+  output (list "YES :position :value)
+end
+
+to peg.no :position
+  if greaterp :position :peg.furthest [make "peg.furthest :position]
+  output (list "NO :position [])
+end
+
+to peg.result.position :result
+  output item 2 :result
+end
+
+to peg.result.value :result
+  output item 3 :result
+end
+
+to peg.slice :start :finish
+  localmake "value (word)
+  if :start > :finish [output :value]
+  localmake "index :start
+  while [:index <= :finish] [
+    make "value word :value item :index :peg.source
+    make "index :index + 1
+  ]
+  output :value
+end
+
+to peg.match :op :position
+  localmake "tag first :op
+  if equalp :tag "RULE [output peg.match.rule item 2 :op :position]
+  if equalp :tag "LIT [output peg.match.literal item 2 :op :position]
+  if equalp :tag "CHARS [output peg.match.chars item 2 :op :position]
+  if equalp :tag "CLASS [output peg.match.class :op :position]
+  if equalp :tag "ANY [output peg.match.any :position]
+  if equalp :tag "SEQ [output peg.match.sequence item 2 :op :position]
+  if equalp :tag "ALT [output peg.match.choice item 2 :op :position]
+  if equalp :tag "STAR [output peg.match.star item 2 :op :position]
+  if equalp :tag "PLUS [output peg.match.plus item 2 :op :position]
+  if equalp :tag "OPT [output peg.match.optional item 2 :op :position]
+  if equalp :tag "AND [output peg.match.and item 2 :op :position]
+  if equalp :tag "NOT [output peg.match.not item 2 :op :position]
+  if equalp :tag "TEXT [output peg.match.text item 2 :op :position]
+  if equalp :tag "LABEL [
+    output peg.match.label item 2 :op item 3 :op :position
+  ]
+  if equalp :tag "ACT [
+    output peg.match.action item 2 :op item 3 :op :position
+  ]
+  print (sentence "UNKNOWN.PEG.OP :tag)
+  output peg.no :position
+end
+
+to peg.match.rule :name :position
+  localmake "index peg.rule.index :name
+  if lessp :index 0 [
+    print (sentence "UNKNOWN.PEG.RULE :name)
+    output peg.no :position
+  ]
+  output peg.match item (:index + 1) :peg.rules :position
+end
+
+to peg.match.literal :literal :position
+  localmake "finish ((:position + (count :literal)) - 1)
+  if greaterp :finish (count :peg.source) [output peg.no :position]
+  if not equalp :literal peg.slice :position :finish [
+    output peg.no :position
+  ]
+  output peg.yes (:finish + 1) :literal
+end
+
+to peg.match.chars :codes :position
+  localmake "finish ((:position + (count :codes)) - 1)
+  if greaterp :finish (count :peg.source) [
+    output peg.no :position
+  ]
+  localmake "index 1
+  while [:index <= count :codes] [
+    if not equalp ascii item (:position + :index - 1) :peg.source ~
+        item :index :codes [
+      output peg.no :position
+    ]
+    make "index :index + 1
+  ]
+  output peg.yes (:finish + 1) peg.slice :position :finish
+end
+
+to peg.match.any :position
+  if greaterp :position (count :peg.source) [output peg.no :position]
+  output peg.yes (:position + 1) item :position :peg.source
+end
+
+to peg.class.member :code :ranges
+  localmake "index 1
+  while [:index <= count :ranges] [
+    localmake "range item :index :ranges
+    if and [:code >= first :range] [:code <= item 2 :range] [output "true]
+    make "index :index + 1
+  ]
+  output "false
+end
+
+to peg.match.class :op :position
+  if greaterp :position (count :peg.source) [output peg.no :position]
+  localmake "inside peg.class.member ~
+    (ascii item :position :peg.source) item 3 :op
+  if equalp item 2 :op "TRUE [make "inside not :inside]
+  if not :inside [output peg.no :position]
+  output peg.yes (:position + 1) item :position :peg.source
+end
+
+to peg.match.sequence :ops :position
+  localmake "start :position
+  localmake "values []
+  localmake "remaining :ops
+  while [not emptyp :remaining] [
+    localmake "result peg.match first :remaining :position
+    if equalp first :result "NO [output peg.no :start]
+    make "position peg.result.position :result
+    make "values lput peg.result.value :result :values
+    make "remaining butfirst :remaining
+  ]
+  output peg.yes :position :values
+end
+
+to peg.match.choice :ops :position
+  localmake "remaining :ops
+  while [not emptyp :remaining] [
+    localmake "result peg.match first :remaining :position
+    if equalp first :result "YES [output :result]
+    make "remaining butfirst :remaining
+  ]
+  output peg.no :position
+end
+
+to peg.match.star :op :position
+  localmake "values []
+  localmake "done "false
+  while [not :done] [
+    localmake "result peg.match :op :position
+    if equalp first :result "NO [make "done "true]
+    if equalp first :result "YES [
+      localmake "next peg.result.position :result
+      if equalp :next :position [make "done "true]
+      if not :done [
+        make "position :next
+        make "values lput peg.result.value :result :values
+      ]
+    ]
+  ]
+  output peg.yes :position :values
+end
+
+to peg.match.plus :op :position
+  localmake "first.result peg.match :op :position
+  if equalp first :first.result "NO [output peg.no :position]
+  localmake "first.position peg.result.position :first.result
+  localmake "rest peg.match.star :op :first.position
+  output peg.yes peg.result.position :rest ~
+    fput peg.result.value :first.result peg.result.value :rest
+end
+
+to peg.match.optional :op :position
+  localmake "result peg.match :op :position
+  if equalp first :result "YES [output :result]
+  output peg.yes :position []
+end
+
+to peg.match.and :op :position
+  localmake "result peg.match :op :position
+  if equalp first :result "NO [output peg.no :position]
+  output peg.yes :position peg.result.value :result
+end
+
+to peg.match.not :op :position
+  localmake "result peg.match :op :position
+  if equalp first :result "YES [output peg.no :position]
+  output peg.yes :position []
+end
+
+to peg.match.text :op :position
+  localmake "result peg.match :op :position
+  if equalp first :result "NO [output peg.no :position]
+  localmake "finish difference (peg.result.position :result) 1
+  output peg.yes peg.result.position :result peg.slice :position :finish
+end
+
+to peg.match.label :label :op :position
+  localmake "result peg.match :op :position
+  if equalp first :result "NO [output :result]
+  output peg.yes peg.result.position :result ~
+    (list "CAP :label peg.result.value :result)
+end
+
+to peg.capture.find :name :value
+  if not listp :value [output []]
+  if emptyp :value [output []]
+  if equalp first :value "CAP [
+    if equalp item 2 :value :name [
+      output (list "FOUND item 3 :value)
+    ]
+    output peg.capture.find :name item 3 :value
+  ]
+  localmake "remaining :value
+  while [not emptyp :remaining] [
+    localmake "found peg.capture.find :name first :remaining
+    if not emptyp :found [output :found]
+    make "remaining butfirst :remaining
+  ]
+  output []
+end
+
+to peg.capture.value :name :value
+  localmake "found peg.capture.find :name :value
+  if emptyp :found [output []]
+  output item 2 :found
+end
+
+to peg.binary :operator :left :right
+  output (list "NODE "binary
+    (list
+      (list "operator :operator)
+      (list "left :left)
+      (list "right :right)))
+end
+
+to peg.build.node :kind :fields :value
+  localmake "built.fields []
+  localmake "remaining :fields
+  while [not emptyp :remaining] [
+    localmake "field first :remaining
+    localmake "field.value []
+    if equalp item 3 :field "LABEL [
+      make "field.value peg.capture.value item 4 :field :value
+    ]
+    if equalp item 3 :field "CONST [
+      make "field.value item 4 :field
+    ]
+    make "built.fields lput (list item 2 :field :field.value) :built.fields
+    make "remaining butfirst :remaining
+  ]
+  output (list "NODE :kind :built.fields)
+end
+
+to peg.action :action :value
+  localmake "tag first :action
+  if equalp :tag "RAW [output :value]
+  if equalp :tag "RET [output peg.capture.value item 2 :action :value]
+  if equalp :tag "CONST [output item 2 :action]
+  if equalp :tag "NUMBER [output peg.capture.value item 2 :action :value]
+  if equalp :tag "PAIR [
+    output (list
+      peg.capture.value item 2 :action :value
+      peg.capture.value item 3 :action :value)
+  ]
+  if equalp :tag "FOLD [
+    output peg.fold.capture item 2 :action item 3 :action :value
+  ]
+  if equalp :tag "OPTIONALBINARY [
+    localmake "left peg.capture.value item 2 :action :value
+    localmake "tail peg.capture.value item 3 :action :value
+    if emptyp :tail [output :left]
+    output peg.binary first :tail :left item 2 :tail
+  ]
+  if equalp :tag "BUILD [
+    output peg.build.node item 2 :action butfirst butfirst :action :value
+  ]
+  print (sentence "UNKNOWN.PEG.ACTION :tag)
+  output :value
+end
+
+to peg.fold.capture :head :tail :value
+  localmake "result peg.capture.value :head :value
+  localmake "remaining peg.capture.value :tail :value
+  while [not emptyp :remaining] [
+    localmake "pair first :remaining
+    make "result peg.binary first :pair :result item 2 :pair
+    make "remaining butfirst :remaining
+  ]
+  output :result
+end
+
+to peg.match.action :action :op :position
+  localmake "result peg.match :op :position
+  if equalp first :result "NO [output :result]
+  output peg.yes peg.result.position :result ~
+    peg.action :action peg.result.value :result
+end
+
+to peg.node.field :node :name
+  localmake "remaining item 3 :node
+  while [not emptyp :remaining] [
+    localmake "field first :remaining
+    if equalp first :field :name [output item 2 :field]
+    make "remaining butfirst :remaining
+  ]
+  output []
+end
+
+to peg.eval.expression :expression
+  if numberp :expression [output :expression]
+  if not listp :expression [throw "error [Unsupported expression.]]
+  if not equalp item 2 :expression "binary [
+    throw "error [Unsupported expression node.]
+  ]
+  localmake "operator peg.node.field :expression "operator
+  localmake "left peg.eval.expression peg.node.field :expression "left
+  localmake "right peg.eval.expression peg.node.field :expression "right
+  if equalp :operator "plus [output :left + :right]
+  if equalp :operator "minus [output :left - :right]
+  if equalp :operator "times [output :left * :right]
+  if equalp :operator "|divided by| [output :left / :right]
+  if equalp :operator "mod [output remainder :left :right]
+  throw "error [Unsupported expression operator.]
+end
+
+to peg.angle.degrees :angle
+  localmake "amount peg.eval.expression peg.node.field :angle "amount
+  if equalp peg.node.field :angle "unit "turn [output :amount * 360]
+  output :amount
+end
+
+to peg.execute.move :statement
+  localmake "distance peg.eval.expression ~
+    peg.node.field :statement "distance
+  make "peg.x round (:peg.x + :distance * sin :peg.heading)
+  make "peg.y round (:peg.y + :distance * cos :peg.heading)
+  print (sentence "MOVE :distance "|state:| ~
+    (list :peg.x :peg.y :peg.heading))
+  wait 0
+end
+
+to peg.execute.turn :statement
+  localmake "angle peg.angle.degrees peg.node.field :statement "angle
+  if equalp peg.node.field :statement "direction "left [
+    make "angle 0 - :angle
+  ]
+  make "peg.heading :peg.heading + :angle
+  while [:peg.heading < 0] [make "peg.heading :peg.heading + 360]
+  while [:peg.heading >= 360] [make "peg.heading :peg.heading - 360]
+  print (sentence "TURN :angle "|state:| ~
+    (list :peg.x :peg.y :peg.heading))
+  wait 0
+end
+
+to peg.execute.repeat :statement
+  localmake "count peg.eval.expression peg.node.field :statement "count
+  localmake "body peg.node.field :statement "body
+  localmake "iteration 0
+  while [:iteration < :count] [
+    peg.execute.statements :body
+    make "iteration :iteration + 1
+  ]
+end
+
+to peg.execute.statement :statement
+  localmake "kind item 2 :statement
+  if equalp :kind "move [peg.execute.move :statement stop]
+  if equalp :kind "turn [peg.execute.turn :statement stop]
+  if equalp :kind "repeat [peg.execute.repeat :statement stop]
+  throw "error (sentence "UNSUPPORTED.STATEMENT :kind)
+end
+
+to peg.execute.statements :statements
+  localmake "remaining :statements
+  while [not emptyp :remaining] [
+    peg.execute.statement first :remaining
+    make "remaining butfirst :remaining
+  ]
+end
+
+to peg.execute.program :program
+  make "peg.x 0
+  make "peg.y 0
+  make "peg.heading 0
+  localmake "remaining :program
+  while [not emptyp :remaining] [
+    localmake "script first :remaining
+    if not equalp item 2 :script "hatScript [
+      throw "error [Expected a hat script.]
+    ]
+    peg.execute.statements peg.node.field :script "body
+    make "remaining butfirst :remaining
+  ]
+  print (sentence "FINAL.STATE (list :peg.x :peg.y :peg.heading))
+  output (list :peg.x :peg.y :peg.heading)
+end
+
+to peg.run :source
+  make "peg.source lowercase :source
+  make "peg.furthest 1
+  localmake "result peg.match.rule "Program 1
+  if equalp first :result "NO [
+    print (sentence "PARSE.FAILED.AT :peg.furthest)
+    output "false
+  ]
+  if not equalp (peg.result.position :result) ~
+      ((count :peg.source) + 1) [
+    print (sentence "PARSE.STOPPED.AT ~
+      peg.result.position :result)
+    output "false
+  ]
+  print [PARSE.OK]
+  output peg.execute.program peg.result.value :result
+end
+
+to peg.runfile :filename
+  openread :filename
+  setread :filename
+  localmake "source (word)
+  while [not eofp] [
+    make "source (word :source readrawline char 10)
+  ]
+  setread []
+  close :filename
+  output peg.run :source
+end
+
+print [ACCESSIBLE.SCRIPT.UCBLOGO.POC.READY]
+print [Try: peg.runfile "tests/asv-to-xml-valid.asv]

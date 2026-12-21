@@ -1,0 +1,815 @@
+#!/usr/bin/env node
+
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import peggy from "peggy";
+
+interface Location {
+  line: number;
+  column: number;
+  offset: number;
+}
+
+interface Expression {
+  type: string;
+  expression?: Expression;
+  elements?: Expression[];
+  alternatives?: Expression[];
+  name?: string;
+  label?: string;
+  value?: string;
+  code?: string;
+  parts?: Array<string | [string, string]>;
+  inverted?: boolean;
+  ignoreCase?: boolean;
+  location?: {
+    start: Location;
+  };
+}
+
+interface Rule {
+  name: string;
+  expression: Expression;
+}
+
+interface GrammarAst {
+  rules: Rule[];
+}
+
+const repositoryRoot = resolve(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
+const defaultGrammarPath = resolve(
+  repositoryRoot,
+  "grammar",
+  "accessible-script.pegjs",
+);
+const defaultOutputPath = resolve(
+  repositoryRoot,
+  "generated",
+  "accessible-script-ucblogo.lg",
+);
+
+function logoWord(value: string): string {
+  const escaped = value.replace(/([\\|])/g, "\\$1");
+  return `|${escaped}|`;
+}
+
+function compileCharacterClass(expression: Expression): string {
+  const parts = expression.parts;
+  if (!Array.isArray(parts)) {
+    throw new Error("Peggy character class is missing its parts.");
+  }
+
+  const ranges = parts.map((part) => {
+    if (typeof part === "string") {
+      const code = part.codePointAt(0);
+      if (code === undefined) {
+        throw new Error("Peggy character class contains an empty value.");
+      }
+      return `[${code} ${code}]`;
+    }
+
+    const low = part[0].codePointAt(0);
+    const high = part[1].codePointAt(0);
+    if (low === undefined || high === undefined) {
+      throw new Error("Peggy character class contains an invalid range.");
+    }
+    return `[${low} ${high}]`;
+  });
+
+  return `[CLASS ${expression.inverted === true ? "TRUE" : "FALSE"} ${
+    ranges.length === 0 ? "[]" : `[${ranges.join(" ")}]`
+  }]`;
+}
+
+function splitObjectFields(source: string): string[] {
+  const fields: string[] = [];
+  let start = 0;
+  let depth = 0;
+
+  for (let index = 0; index < source.length; index += 1) {
+    const character = source[index];
+    if (character === "(" || character === "[" || character === "{") {
+      depth += 1;
+    } else if (character === ")" || character === "]" || character === "}") {
+      depth -= 1;
+    } else if (character === "," && depth === 0) {
+      fields.push(source.slice(start, index).trim());
+      start = index + 1;
+    }
+  }
+
+  const finalField = source.slice(start).trim();
+  if (finalField.length > 0) {
+    fields.push(finalField);
+  }
+  return fields;
+}
+
+function compileAstAction(code: string): string | null {
+  const match = code.match(
+    /return\s+ast\s*\(\s*"([^"]+)"\s*(?:,\s*\{\s*([\s\S]*?)\s*\})?\s*\)\s*;/,
+  );
+  if (!match) {
+    return null;
+  }
+
+  const kind = match[1];
+  if (kind === undefined) {
+    return null;
+  }
+
+  const fieldSource = match[2] ?? "";
+  const fields = fieldSource.length === 0
+    ? []
+    : splitObjectFields(fieldSource);
+  const compiledFields: string[] = [];
+
+  for (const field of fields) {
+    const shorthand = field.match(/^([A-Za-z][A-Za-z0-9]*)$/);
+    if (shorthand?.[1] !== undefined) {
+      compiledFields.push(
+        `[FIELD ${shorthand[1]} LABEL ${shorthand[1]}]`,
+      );
+      continue;
+    }
+
+    const constant = field.match(
+      /^([A-Za-z][A-Za-z0-9]*)\s*:\s*"([^"]*)"$/,
+    );
+    if (constant?.[1] !== undefined && constant[2] !== undefined) {
+      compiledFields.push(
+        `[FIELD ${constant[1]} CONST ${logoWord(constant[2])}]`,
+      );
+      continue;
+    }
+
+    return null;
+  }
+
+  return `[BUILD ${logoWord(kind)}${
+    compiledFields.length === 0
+      ? ""
+      : ` ${compiledFields.join(" ")}`
+  }]`;
+}
+
+function compileAction(code: string): string {
+  const normalized = code.trim().replace(/\s+/g, " ");
+  if (
+    normalized === 'return ast("number", { value: Number(value) });'
+  ) {
+    return "[NUMBER value]";
+  }
+  const astAction = compileAstAction(code);
+  if (astAction !== null) {
+    return astAction;
+  }
+
+  const number = normalized.match(
+    /^return Number\(([_A-Za-z][_A-Za-z0-9]*)\);$/,
+  );
+  if (number?.[1] !== undefined) {
+    return `[NUMBER ${number[1]}]`;
+  }
+
+  if (/^return foldBinary\((\w+),\s*(\w+)\);$/.test(normalized)) {
+    const match = normalized.match(
+      /^return foldBinary\((\w+),\s*(\w+)\);$/,
+    );
+    if (match?.[1] !== undefined && match[2] !== undefined) {
+      return `[FOLD ${match[1]} ${match[2]}]`;
+    }
+  }
+
+  const pair = normalized.match(/^return \[(\w+),\s*(\w+)\];$/);
+  if (pair?.[1] !== undefined && pair[2] !== undefined) {
+    return `[PAIR ${pair[1]} ${pair[2]}]`;
+  }
+
+  if (
+    normalized.startsWith(
+      'return tail === null ? left : ast("binary",',
+    )
+  ) {
+    return "[OPTIONALBINARY left tail]";
+  }
+
+  const returnedLabel = normalized.match(
+    /^return ([_A-Za-z][_A-Za-z0-9]*);$/,
+  );
+  if (returnedLabel?.[1] !== undefined) {
+    return `[RET ${returnedLabel[1]}]`;
+  }
+
+  const stringConstant = normalized.match(/^return "([^"]*)";$/);
+  if (stringConstant?.[1] !== undefined) {
+    return `[CONST ${logoWord(stringConstant[1])}]`;
+  }
+
+  const numericConstant = normalized.match(
+    /^return (-?(?:\d+(?:\.\d*)?|\.\d+)(?:\s*\/\s*-?(?:\d+(?:\.\d*)?|\.\d+))?)\s*;$/,
+  );
+  if (numericConstant?.[1] !== undefined) {
+    const parts = numericConstant[1].split(/\s*\/\s*/);
+    const value = parts.length === 2
+      ? Number(parts[0]) / Number(parts[1])
+      : Number(parts[0]);
+    return `[CONST ${value}]`;
+  }
+
+  return "[RAW]";
+}
+
+function compileExpression(expression: Expression): string {
+  switch (expression.type) {
+    case "action": {
+      if (expression.expression === undefined || expression.code === undefined) {
+        throw new Error("Peggy action is missing its expression or code.");
+      }
+      return `[ACT ${compileAction(expression.code)} ${
+        compileExpression(expression.expression)
+      }]`;
+    }
+    case "choice":
+    case "sequence": {
+      const children = expression.type === "choice"
+        ? expression.alternatives
+        : expression.elements;
+      if (!Array.isArray(children)) {
+        throw new Error(`Peggy ${expression.type} is missing its children.`);
+      }
+      return `[${expression.type === "choice" ? "ALT" : "SEQ"} [${
+        children.map(compileExpression).join(" ")
+      }]]`;
+    }
+    case "labeled":
+      if (expression.expression === undefined || expression.label === undefined) {
+        throw new Error("Peggy labeled expression is incomplete.");
+      }
+      return `[LABEL ${expression.label} ${
+        compileExpression(expression.expression)
+      }]`;
+    case "rule_ref":
+      if (expression.name === undefined) {
+        throw new Error("Peggy rule reference is missing its name.");
+      }
+      return `[RULE ${logoWord(expression.name)}]`;
+    case "literal":
+      if (expression.value === undefined) {
+        throw new Error("Peggy literal is missing its value.");
+      }
+      if (expression.value.includes("\r") || expression.value.includes("\n")) {
+        return `[CHARS [${Array.from(
+          expression.value,
+          (character) => character.codePointAt(0) ?? 0,
+        ).join(" ")}]]`;
+      }
+      return `[LIT ${logoWord(expression.value)}]`;
+    case "class":
+      return compileCharacterClass(expression);
+    case "any":
+      return "[ANY]";
+    case "simple_and":
+      if (expression.expression === undefined) {
+        throw new Error("Peggy positive lookahead is missing its expression.");
+      }
+      return `[AND ${compileExpression(expression.expression)}]`;
+    case "simple_not":
+      if (expression.expression === undefined) {
+        throw new Error("Peggy negative lookahead is missing its expression.");
+      }
+      return `[NOT ${compileExpression(expression.expression)}]`;
+    case "zero_or_more":
+      if (expression.expression === undefined) {
+        throw new Error("Peggy zero-or-more expression is incomplete.");
+      }
+      return `[STAR ${compileExpression(expression.expression)}]`;
+    case "one_or_more":
+      if (expression.expression === undefined) {
+        throw new Error("Peggy one-or-more expression is incomplete.");
+      }
+      return `[PLUS ${compileExpression(expression.expression)}]`;
+    case "optional":
+      if (expression.expression === undefined) {
+        throw new Error("Peggy optional expression is incomplete.");
+      }
+      return `[OPT ${compileExpression(expression.expression)}]`;
+    case "text":
+      if (expression.expression === undefined) {
+        throw new Error("Peggy text expression is incomplete.");
+      }
+      return `[TEXT ${compileExpression(expression.expression)}]`;
+    case "named":
+    case "group":
+      if (expression.expression === undefined) {
+        throw new Error(`Peggy ${expression.type} expression is incomplete.`);
+      }
+      return compileExpression(expression.expression);
+    default:
+      throw new Error(
+        `Unsupported Peggy expression "${expression.type}"${
+          expression.location === undefined
+            ? ""
+            : ` at line ${expression.location.start.line}`
+        }.`,
+      );
+  }
+}
+
+function runtimeSource(rules: Rule[]): string {
+  const ruleNames = rules.map((rule) => logoWord(rule.name));
+  const compiledRules = rules.map((rule) =>
+    compileExpression(rule.expression)
+  );
+  const generatedRules = compiledRules.map(
+    (compiled, index) =>
+      `make "peg.rules lput ${compiled} :peg.rules ; ${
+        rules[index]?.name ?? `rule ${index}`
+      }`,
+  );
+
+  return `; Generated from grammar/accessible-script.pegjs.
+; Regenerate with: npm run generate:ucblogo
+; Edit the generated grammar table or the pure-Logo runtime below to experiment.
+; Co-authored by GitHub Copilot. Scope: generated UCBLogo PEG runtime POC.
+
+make "peg.rule.names [${ruleNames.join(" ")}]
+make "peg.rules []
+${generatedRules.join("\n")}
+
+to peg.rule.index :name
+  localmake "index 1
+  while [:index <= count :peg.rule.names] [
+    if equalp :name item :index :peg.rule.names [output :index - 1]
+    make "index :index + 1
+  ]
+  output -1
+end
+
+to peg.yes :position :value
+  output (list "YES :position :value)
+end
+
+to peg.no :position
+  if greaterp :position :peg.furthest [make "peg.furthest :position]
+  output (list "NO :position [])
+end
+
+to peg.result.position :result
+  output item 2 :result
+end
+
+to peg.result.value :result
+  output item 3 :result
+end
+
+to peg.slice :start :finish
+  localmake "value (word)
+  if :start > :finish [output :value]
+  localmake "index :start
+  while [:index <= :finish] [
+    make "value word :value item :index :peg.source
+    make "index :index + 1
+  ]
+  output :value
+end
+
+to peg.match :op :position
+  localmake "tag first :op
+  if equalp :tag "RULE [output peg.match.rule item 2 :op :position]
+  if equalp :tag "LIT [output peg.match.literal item 2 :op :position]
+  if equalp :tag "CHARS [output peg.match.chars item 2 :op :position]
+  if equalp :tag "CLASS [output peg.match.class :op :position]
+  if equalp :tag "ANY [output peg.match.any :position]
+  if equalp :tag "SEQ [output peg.match.sequence item 2 :op :position]
+  if equalp :tag "ALT [output peg.match.choice item 2 :op :position]
+  if equalp :tag "STAR [output peg.match.star item 2 :op :position]
+  if equalp :tag "PLUS [output peg.match.plus item 2 :op :position]
+  if equalp :tag "OPT [output peg.match.optional item 2 :op :position]
+  if equalp :tag "AND [output peg.match.and item 2 :op :position]
+  if equalp :tag "NOT [output peg.match.not item 2 :op :position]
+  if equalp :tag "TEXT [output peg.match.text item 2 :op :position]
+  if equalp :tag "LABEL [
+    output peg.match.label item 2 :op item 3 :op :position
+  ]
+  if equalp :tag "ACT [
+    output peg.match.action item 2 :op item 3 :op :position
+  ]
+  print (sentence "UNKNOWN.PEG.OP :tag)
+  output peg.no :position
+end
+
+to peg.match.rule :name :position
+  localmake "index peg.rule.index :name
+  if lessp :index 0 [
+    print (sentence "UNKNOWN.PEG.RULE :name)
+    output peg.no :position
+  ]
+  output peg.match item (:index + 1) :peg.rules :position
+end
+
+to peg.match.literal :literal :position
+  localmake "finish ((:position + (count :literal)) - 1)
+  if greaterp :finish (count :peg.source) [output peg.no :position]
+  if not equalp :literal peg.slice :position :finish [
+    output peg.no :position
+  ]
+  output peg.yes (:finish + 1) :literal
+end
+
+to peg.match.chars :codes :position
+  localmake "finish ((:position + (count :codes)) - 1)
+  if greaterp :finish (count :peg.source) [
+    output peg.no :position
+  ]
+  localmake "index 1
+  while [:index <= count :codes] [
+    if not equalp ascii item (:position + :index - 1) :peg.source ~
+        item :index :codes [
+      output peg.no :position
+    ]
+    make "index :index + 1
+  ]
+  output peg.yes (:finish + 1) peg.slice :position :finish
+end
+
+to peg.match.any :position
+  if greaterp :position (count :peg.source) [output peg.no :position]
+  output peg.yes (:position + 1) item :position :peg.source
+end
+
+to peg.class.member :code :ranges
+  localmake "index 1
+  while [:index <= count :ranges] [
+    localmake "range item :index :ranges
+    if and [:code >= first :range] [:code <= item 2 :range] [output "true]
+    make "index :index + 1
+  ]
+  output "false
+end
+
+to peg.match.class :op :position
+  if greaterp :position (count :peg.source) [output peg.no :position]
+  localmake "inside peg.class.member ~
+    (ascii item :position :peg.source) item 3 :op
+  if equalp item 2 :op "TRUE [make "inside not :inside]
+  if not :inside [output peg.no :position]
+  output peg.yes (:position + 1) item :position :peg.source
+end
+
+to peg.match.sequence :ops :position
+  localmake "start :position
+  localmake "values []
+  localmake "remaining :ops
+  while [not emptyp :remaining] [
+    localmake "result peg.match first :remaining :position
+    if equalp first :result "NO [output peg.no :start]
+    make "position peg.result.position :result
+    make "values lput peg.result.value :result :values
+    make "remaining butfirst :remaining
+  ]
+  output peg.yes :position :values
+end
+
+to peg.match.choice :ops :position
+  localmake "remaining :ops
+  while [not emptyp :remaining] [
+    localmake "result peg.match first :remaining :position
+    if equalp first :result "YES [output :result]
+    make "remaining butfirst :remaining
+  ]
+  output peg.no :position
+end
+
+to peg.match.star :op :position
+  localmake "values []
+  localmake "done "false
+  while [not :done] [
+    localmake "result peg.match :op :position
+    if equalp first :result "NO [make "done "true]
+    if equalp first :result "YES [
+      localmake "next peg.result.position :result
+      if equalp :next :position [make "done "true]
+      if not :done [
+        make "position :next
+        make "values lput peg.result.value :result :values
+      ]
+    ]
+  ]
+  output peg.yes :position :values
+end
+
+to peg.match.plus :op :position
+  localmake "first.result peg.match :op :position
+  if equalp first :first.result "NO [output peg.no :position]
+  localmake "first.position peg.result.position :first.result
+  localmake "rest peg.match.star :op :first.position
+  output peg.yes peg.result.position :rest ~
+    fput peg.result.value :first.result peg.result.value :rest
+end
+
+to peg.match.optional :op :position
+  localmake "result peg.match :op :position
+  if equalp first :result "YES [output :result]
+  output peg.yes :position []
+end
+
+to peg.match.and :op :position
+  localmake "result peg.match :op :position
+  if equalp first :result "NO [output peg.no :position]
+  output peg.yes :position peg.result.value :result
+end
+
+to peg.match.not :op :position
+  localmake "result peg.match :op :position
+  if equalp first :result "YES [output peg.no :position]
+  output peg.yes :position []
+end
+
+to peg.match.text :op :position
+  localmake "result peg.match :op :position
+  if equalp first :result "NO [output peg.no :position]
+  localmake "finish difference (peg.result.position :result) 1
+  output peg.yes peg.result.position :result peg.slice :position :finish
+end
+
+to peg.match.label :label :op :position
+  localmake "result peg.match :op :position
+  if equalp first :result "NO [output :result]
+  output peg.yes peg.result.position :result ~
+    (list "CAP :label peg.result.value :result)
+end
+
+to peg.capture.find :name :value
+  if not listp :value [output []]
+  if emptyp :value [output []]
+  if equalp first :value "CAP [
+    if equalp item 2 :value :name [
+      output (list "FOUND item 3 :value)
+    ]
+    output peg.capture.find :name item 3 :value
+  ]
+  localmake "remaining :value
+  while [not emptyp :remaining] [
+    localmake "found peg.capture.find :name first :remaining
+    if not emptyp :found [output :found]
+    make "remaining butfirst :remaining
+  ]
+  output []
+end
+
+to peg.capture.value :name :value
+  localmake "found peg.capture.find :name :value
+  if emptyp :found [output []]
+  output item 2 :found
+end
+
+to peg.binary :operator :left :right
+  output (list "NODE "binary
+    (list
+      (list "operator :operator)
+      (list "left :left)
+      (list "right :right)))
+end
+
+to peg.build.node :kind :fields :value
+  localmake "built.fields []
+  localmake "remaining :fields
+  while [not emptyp :remaining] [
+    localmake "field first :remaining
+    localmake "field.value []
+    if equalp item 3 :field "LABEL [
+      make "field.value peg.capture.value item 4 :field :value
+    ]
+    if equalp item 3 :field "CONST [
+      make "field.value item 4 :field
+    ]
+    make "built.fields lput (list item 2 :field :field.value) :built.fields
+    make "remaining butfirst :remaining
+  ]
+  output (list "NODE :kind :built.fields)
+end
+
+to peg.action :action :value
+  localmake "tag first :action
+  if equalp :tag "RAW [output :value]
+  if equalp :tag "RET [output peg.capture.value item 2 :action :value]
+  if equalp :tag "CONST [output item 2 :action]
+  if equalp :tag "NUMBER [output peg.capture.value item 2 :action :value]
+  if equalp :tag "PAIR [
+    output (list
+      peg.capture.value item 2 :action :value
+      peg.capture.value item 3 :action :value)
+  ]
+  if equalp :tag "FOLD [
+    output peg.fold.capture item 2 :action item 3 :action :value
+  ]
+  if equalp :tag "OPTIONALBINARY [
+    localmake "left peg.capture.value item 2 :action :value
+    localmake "tail peg.capture.value item 3 :action :value
+    if emptyp :tail [output :left]
+    output peg.binary first :tail :left item 2 :tail
+  ]
+  if equalp :tag "BUILD [
+    output peg.build.node item 2 :action butfirst butfirst :action :value
+  ]
+  print (sentence "UNKNOWN.PEG.ACTION :tag)
+  output :value
+end
+
+to peg.fold.capture :head :tail :value
+  localmake "result peg.capture.value :head :value
+  localmake "remaining peg.capture.value :tail :value
+  while [not emptyp :remaining] [
+    localmake "pair first :remaining
+    make "result peg.binary first :pair :result item 2 :pair
+    make "remaining butfirst :remaining
+  ]
+  output :result
+end
+
+to peg.match.action :action :op :position
+  localmake "result peg.match :op :position
+  if equalp first :result "NO [output :result]
+  output peg.yes peg.result.position :result ~
+    peg.action :action peg.result.value :result
+end
+
+to peg.node.field :node :name
+  localmake "remaining item 3 :node
+  while [not emptyp :remaining] [
+    localmake "field first :remaining
+    if equalp first :field :name [output item 2 :field]
+    make "remaining butfirst :remaining
+  ]
+  output []
+end
+
+to peg.eval.expression :expression
+  if numberp :expression [output :expression]
+  if not listp :expression [throw "error [Unsupported expression.]]
+  if not equalp item 2 :expression "binary [
+    throw "error [Unsupported expression node.]
+  ]
+  localmake "operator peg.node.field :expression "operator
+  localmake "left peg.eval.expression peg.node.field :expression "left
+  localmake "right peg.eval.expression peg.node.field :expression "right
+  if equalp :operator "plus [output :left + :right]
+  if equalp :operator "minus [output :left - :right]
+  if equalp :operator "times [output :left * :right]
+  if equalp :operator "|divided by| [output :left / :right]
+  if equalp :operator "mod [output remainder :left :right]
+  throw "error [Unsupported expression operator.]
+end
+
+to peg.angle.degrees :angle
+  localmake "amount peg.eval.expression peg.node.field :angle "amount
+  if equalp peg.node.field :angle "unit "turn [output :amount * 360]
+  output :amount
+end
+
+to peg.execute.move :statement
+  localmake "distance peg.eval.expression ~
+    peg.node.field :statement "distance
+  make "peg.x round (:peg.x + :distance * sin :peg.heading)
+  make "peg.y round (:peg.y + :distance * cos :peg.heading)
+  print (sentence "MOVE :distance "|state:| ~
+    (list :peg.x :peg.y :peg.heading))
+  wait 0
+end
+
+to peg.execute.turn :statement
+  localmake "angle peg.angle.degrees peg.node.field :statement "angle
+  if equalp peg.node.field :statement "direction "left [
+    make "angle 0 - :angle
+  ]
+  make "peg.heading :peg.heading + :angle
+  while [:peg.heading < 0] [make "peg.heading :peg.heading + 360]
+  while [:peg.heading >= 360] [make "peg.heading :peg.heading - 360]
+  print (sentence "TURN :angle "|state:| ~
+    (list :peg.x :peg.y :peg.heading))
+  wait 0
+end
+
+to peg.execute.repeat :statement
+  localmake "count peg.eval.expression peg.node.field :statement "count
+  localmake "body peg.node.field :statement "body
+  localmake "iteration 0
+  while [:iteration < :count] [
+    peg.execute.statements :body
+    make "iteration :iteration + 1
+  ]
+end
+
+to peg.execute.statement :statement
+  localmake "kind item 2 :statement
+  if equalp :kind "move [peg.execute.move :statement stop]
+  if equalp :kind "turn [peg.execute.turn :statement stop]
+  if equalp :kind "repeat [peg.execute.repeat :statement stop]
+  throw "error (sentence "UNSUPPORTED.STATEMENT :kind)
+end
+
+to peg.execute.statements :statements
+  localmake "remaining :statements
+  while [not emptyp :remaining] [
+    peg.execute.statement first :remaining
+    make "remaining butfirst :remaining
+  ]
+end
+
+to peg.execute.program :program
+  make "peg.x 0
+  make "peg.y 0
+  make "peg.heading 0
+  localmake "remaining :program
+  while [not emptyp :remaining] [
+    localmake "script first :remaining
+    if not equalp item 2 :script "hatScript [
+      throw "error [Expected a hat script.]
+    ]
+    peg.execute.statements peg.node.field :script "body
+    make "remaining butfirst :remaining
+  ]
+  print (sentence "FINAL.STATE (list :peg.x :peg.y :peg.heading))
+  output (list :peg.x :peg.y :peg.heading)
+end
+
+to peg.run :source
+  make "peg.source lowercase :source
+  make "peg.furthest 1
+  localmake "result peg.match.rule "Program 1
+  if equalp first :result "NO [
+    print (sentence "PARSE.FAILED.AT :peg.furthest)
+    output "false
+  ]
+  if not equalp (peg.result.position :result) ~
+      ((count :peg.source) + 1) [
+    print (sentence "PARSE.STOPPED.AT ~
+      peg.result.position :result)
+    output "false
+  ]
+  print [PARSE.OK]
+  output peg.execute.program peg.result.value :result
+end
+
+to peg.runfile :filename
+  openread :filename
+  setread :filename
+  localmake "source (word)
+  while [not eofp] [
+    make "source (word :source readrawline char 10)
+  ]
+  setread []
+  close :filename
+  output peg.run :source
+end
+
+print [ACCESSIBLE.SCRIPT.UCBLOGO.POC.READY]
+print [Try: peg.runfile "tests/asv-to-xml-valid.asv]
+`;
+}
+
+async function main(argv: string[]): Promise<void> {
+  let grammarPath = defaultGrammarPath;
+  let outputPath = defaultOutputPath;
+
+  for (let index = 0; index < argv.length; index += 1) {
+    const argument = argv[index];
+    if (argument === "--grammar") {
+      const value = argv[index + 1];
+      if (value === undefined) {
+        throw new Error("--grammar requires a path.");
+      }
+      grammarPath = resolve(repositoryRoot, value);
+      index += 1;
+    } else if (argument === "--out") {
+      const value = argv[index + 1];
+      if (value === undefined) {
+        throw new Error("--out requires a path.");
+      }
+      outputPath = resolve(repositoryRoot, value);
+      index += 1;
+    } else {
+      throw new Error(`Unknown argument: ${argument ?? ""}`);
+    }
+  }
+
+  const grammarSource = await readFile(grammarPath, "utf8");
+  const grammar = peggy.generate(grammarSource, {
+    output: "ast",
+    grammarSource: grammarPath,
+  }) as GrammarAst;
+  const generated = runtimeSource(grammar.rules);
+
+  await mkdir(dirname(outputPath), { recursive: true });
+  await writeFile(outputPath, generated, "utf8");
+  process.stdout.write(
+    `Wrote ${outputPath} from ${grammar.rules.length} Peggy rules.\n`,
+  );
+}
+
+await main(process.argv.slice(2));

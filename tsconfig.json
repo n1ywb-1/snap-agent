@@ -29,7 +29,9 @@
     "./scripts/extract-snap-manifest.ts",
     "./scripts/snap-agent.ts",
     "./scripts/accessible-script-to-xml.ts",
-    "./scripts/test-accessible-script-to-xml.ts"
+    "./scripts/test-accessible-script-to-xml.ts",
+    "./scripts/generate-ucblogo-interpreter.ts",
+    "./scripts/test-ucblogo-interpreter.ts"
   ],
   "exclude": [
     "node_modules",
