@@ -39,6 +39,10 @@ These results demonstrate technical feasibility for selected constructs. They
 do not yet demonstrate that SnapScript is the optimal language or prove
 production-safe integration with Snap!.
 
+See the
+[ASV/Snap! side-by-side comparison](./asv-snap-comparison/README.md) for the
+source and live project views captured in Snap! 12.4.6.
+
 ## Example: Recursive Fractal Tree
 
 The prototype currently accepts and executes the following program in UCBLogo:
