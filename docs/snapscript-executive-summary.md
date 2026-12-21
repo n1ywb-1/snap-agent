@@ -5,6 +5,11 @@
 **Status:** Experimental prototype for review; not a final language proposal or
 production implementation
 
+![Proposed SnapScript accessible-agent interface](<../mockups/Gemini_Generated_Image_e177c73756a2146f (1).jpeg>)
+
+*Concept mockup for discussion. The interface, confirmation flow, and live
+Snap! integration are proposed—not implemented.*
+
 ## Context and Request for Expertise
 
 Snap! projects use XML and a visual block environment that are difficult to
