@@ -714,6 +714,17 @@ export async function compileAccessibleScriptToXml(
     doc.getElementsByTagName("scene").item(0),
     "scene"
   );
+  scene.setAttribute("name", projectName);
+  const sceneNotes = requireElement(
+    scene.getElementsByTagName("notes").item(0),
+    "scene notes"
+  );
+  while (sceneNotes.firstChild) {
+    sceneNotes.removeChild(sceneNotes.firstChild);
+  }
+  if (projectNotes.length > 0) {
+    sceneNotes.appendChild(doc.createTextNode(projectNotes));
+  }
   const blocks = requireElement(
     scene.getElementsByTagName("blocks").item(0),
     "scene blocks"

@@ -7,8 +7,13 @@ Docs: https://github.com/n1ywb-1/snap-agent/tree/master/docs
 Authoring support: GitHub Copilot (model and reasoning effort unavailable).</notes>
     <thumbnail/>
     <scenes select="1">
-        <scene name="template">
-            <notes/>
+        <scene name="SnapScript Proper Tail Calls">
+            <notes>What: A recursive countdown reporter invoked with 50,000 to exercise deep tail recursion.
+Why: Tests custom reporters, recursion, conditions, local variables, report values, and runtime behavior under deep recursion.
+How: Generated from Accessible Script View with the SnapScript ASV-to-XML converter. Snap! and UCBLogo runtime behavior may differ and should be observed separately.
+Web Edition: https://n1ywb-1.github.io/ucblogo-code/snapscript/
+Docs: https://github.com/n1ywb-1/snap-agent/tree/master/docs
+Authoring support: GitHub Copilot (model and reasoning effort unavailable).</notes>
             <hidden/>
             <headers/>
             <code/>

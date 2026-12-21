@@ -7,8 +7,13 @@ Docs: https://github.com/n1ywb-1/snap-agent/tree/master/docs
 Authoring support: GitHub Copilot (model and reasoning effort unavailable).</notes>
     <thumbnail/>
     <scenes select="1">
-        <scene name="template">
-            <notes/>
+        <scene name="SnapScript Square">
+            <notes>What: A green-flag script that puts the pen down, repeats four move-and-turn steps, and lifts the pen.
+Why: Provides the smallest visible proof that Accessible Script View can become a loadable, executable Snap! project.
+How: Generated from Accessible Script View with the SnapScript ASV-to-XML converter; the output is schema- and semantic-gate validated.
+Web Edition: https://n1ywb-1.github.io/ucblogo-code/snapscript/
+Docs: https://github.com/n1ywb-1/snap-agent/tree/master/docs
+Authoring support: GitHub Copilot (model and reasoning effort unavailable).</notes>
             <hidden/>
             <headers/>
             <code/>

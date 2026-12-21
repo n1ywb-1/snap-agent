@@ -73,9 +73,13 @@ const notedXml = await compileAccessibleScriptToXml(
   projectNotes,
 );
 const notedDoc = new DOMParser().parseFromString(notedXml, "text/xml");
+const noteElements = notedDoc.getElementsByTagName("notes");
+assert.equal(noteElements.length, 2);
+assert.equal(noteElements.item(0)?.textContent, projectNotes);
+assert.equal(noteElements.item(1)?.textContent, projectNotes);
 assert.equal(
-  notedDoc.getElementsByTagName("notes").item(0)?.textContent,
-  projectNotes,
+  notedDoc.getElementsByTagName("scene").item(0)?.getAttribute("name"),
+  "Accessible Script Notes Test",
 );
 
 const temporaryDirectory = await mkdtemp(join(tmpdir(), "asv-to-xml-"));
