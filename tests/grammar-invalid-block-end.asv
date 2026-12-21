@@ -1,0 +1,3 @@
+when green flag clicked
+    repeat 2
+        move 10 steps

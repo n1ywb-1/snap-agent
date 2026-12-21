@@ -1,0 +1,50 @@
+to draw square spiral of size with step
+    if size less than 1
+        stop this script
+    end
+    move size steps
+    right one quarter turn
+    set new size to size minus step
+    draw square spiral of new size with step
+end
+
+to report fibonacci of n
+    if n less than 2
+        report n
+    end
+    set first to n minus 1
+    set second to n minus 2
+    report fibonacci of first plus fibonacci of second
+end
+
+to fizzbuzz up to limit
+    for i from 1 to limit
+        if i mod 15 equals 0
+            say text fizzbuzz end text for 1 seconds
+        else if i mod 3 equals 0
+            say text fizz end text for 1 seconds
+        else if i mod 5 equals 0
+            say text buzz end text for 1 seconds
+        else
+            say i for 1 seconds
+        end
+    end
+end
+
+to report double evens in numbers
+    set evens to keep items ring item mod 2 equals 0 end from numbers
+    report map ring item times 2 end from evens
+end
+
+to report conjunction values
+    report list 1 and 2 end
+end
+
+to report sample values
+    report list 1 next 2 next 3 end
+end
+
+when green flag clicked
+    draw square spiral of 100 with 10
+    draw square spiral of size 100 with step 10
+end

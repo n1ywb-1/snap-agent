@@ -1,0 +1,3 @@
+when green flag clicked
+    say text missing delimiter for 1 seconds
+end
