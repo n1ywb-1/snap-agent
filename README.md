@@ -116,6 +116,7 @@ result, and retains control over acceptance.*
 ### Live UCBLogo Web preview
 
 - [Special SnapScript Web Edition release](https://n1ywb-1.github.io/ucblogo-code/snapscript/)
+- [Launch the live UCBLogo ASV demo directly](https://n1ywb-1.github.io/ucblogo-code/snapscript/ucblogo.html)
 - [ASV/Snap! side-by-side comparison](./docs/asv-snap-comparison/README.md)
 
 ### Shared SnapCloud projects
