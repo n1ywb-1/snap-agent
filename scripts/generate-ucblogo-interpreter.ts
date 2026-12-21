@@ -739,8 +739,8 @@ to peg.execute.program :program
 end
 
 to peg.run :source
-  make "peg.source lowercase :source
-  make "peg.furthest 1
+  localmake "peg.source lowercase :source
+  localmake "peg.furthest 1
   localmake "result peg.match.rule "Program 1
   if equalp first :result "NO [
     print (sentence "PARSE.FAILED.AT :peg.furthest)
@@ -765,11 +765,11 @@ to peg.runfile :filename
   ]
   setread []
   close :filename
-  output peg.run :source
+  ignore peg.run :source
 end
 
 print [ACCESSIBLE.SCRIPT.UCBLOGO.POC.READY]
-print [Try: peg.runfile "tests/asv-to-xml-valid.asv]
+print [peg.runfile "tests/asv-to-xml-valid.asv]
 `;
 }
 

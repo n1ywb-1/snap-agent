@@ -30,6 +30,10 @@ await access(interpreterPath);
 
 const commands = [
   `peg.runfile "${fixturePath}`,
+  "edall",
+  `print (sentence "PEG.SOURCE.GLOBAL? namep "peg.source)`,
+  `print (sentence "PEG.FURTHEST.GLOBAL? namep "peg.furthest)`,
+  `peg.runfile "${fixturePath}`,
   "bye",
   "",
 ].join("\n");
@@ -44,6 +48,7 @@ const { stdout, stderr, exitCode } = await new Promise<{
       ...process.env,
       LOGOLIB: logoLibrary,
       LOGOHELP: logoHelp,
+      EDITOR: "/usr/bin/true",
     },
   });
   let output = "";
@@ -72,6 +77,11 @@ assert.equal(exitCode, 0);
 assert.equal(stderr, "");
 assert.match(stdout, /ACCESSIBLE\.SCRIPT\.UCBLOGO\.POC\.READY/);
 assert.match(stdout, /PARSE\.OK/);
-assert.equal(stdout.match(/\bMOVE 100\b/g)?.length, 4);
-assert.equal(stdout.match(/\bTURN 90\b/g)?.length, 4);
+assert.doesNotMatch(stdout, /You don't say what to do with/);
+assert.doesNotMatch(stdout, /I don't know how/);
+assert.equal(stdout.match(/\bPARSE\.OK\b/g)?.length, 2);
+assert.equal(stdout.match(/\bMOVE 100\b/g)?.length, 8);
+assert.equal(stdout.match(/\bTURN 90\b/g)?.length, 8);
 assert.match(stdout, /FINAL\.STATE 0 0 0/);
+assert.match(stdout, /PEG\.SOURCE\.GLOBAL\? false/);
+assert.match(stdout, /PEG\.FURTHEST\.GLOBAL\? false/);
