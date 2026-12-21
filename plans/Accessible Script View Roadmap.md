@@ -43,6 +43,12 @@ The following earlier ambiguities are resolved for planning:
   - right and left turns;
   - pen down and pen up;
   - degree and spoken-turn inputs.
+- ASV-to-XML proof additionally handles the checked-in examples' custom command
+  and reporter definitions, calls, conditions, `for`, assignments, arithmetic,
+  comparisons, `say`, `report`, and `stop this script`.
+- The five bundled examples (Fibonacci, FizzBuzz, fractal tree, proper
+  tail calls, and square) pass schema and semantic validation and load into
+  Snap! 12.4.6 with their expected custom blocks and green-flag scripts.
 - Generated XML passes:
   - Jing/schema validation;
   - semantic gate validation.

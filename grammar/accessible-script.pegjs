@@ -125,8 +125,11 @@ ReportStatement
   { return ast("report", { value }); }
 
 StopStatement
-  = STOP scope:(THIS SCRIPT / ALL)?
-  { return ast("stop", { scope: scope === null ? "script" : scope }); }
+  = STOP scope:(
+      THIS SCRIPT { return "this script"; }
+    / ALL { return "all"; }
+    )?
+  { return ast("stop", { scope: scope === null ? "this script" : scope }); }
 
 MoveStatement
   = MOVE distance:Expression STEPS

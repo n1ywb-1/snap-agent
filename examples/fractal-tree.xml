@@ -1,0 +1,40 @@
+<project name="Accessible Script Proof" app="Snap! 12.4.6, https://snap.berkeley.edu" version="2">
+    <notes/>
+    <thumbnail/>
+    <scenes select="1">
+        <scene name="template">
+            <notes/>
+            <hidden/>
+            <headers/>
+            <code/>
+            <blocks><block-definition s="draw tree %'size' %'depth'" type="command" category="motion"><header/><code/><translations/><inputs><input type="%s" initial="1"/><input type="%s" initial="1"/></inputs><script><block s="doDeclareVariables"><list><l>new size</l><l>new depth</l></list></block><block s="doIf"><block s="reportVariadicLessThan"><list><block var="depth"/><l>1</l></list></block><script><block s="doStopThis"><l><option>this script</option></l></block></script><list/></block><block s="forward"><block var="size"/></block><block s="turnLeft"><l>25</l></block><block s="doSetVar"><l>new size</l><block s="reportQuotient"><block s="reportVariadicProduct"><list><block var="size"/><l>2</l></list></block><l>3</l></block></block><block s="doSetVar"><l>new depth</l><block s="reportDifference"><block var="depth"/><l>1</l></block></block><custom-block s="draw tree %s %s"><block var="new size"/><block var="new depth"/></custom-block><block s="turn"><l>50</l></block><custom-block s="draw tree %s %s"><block var="new size"/><block var="new depth"/></custom-block><block s="turnLeft"><l>25</l></block><block s="forward"><block s="reportDifference"><l>0</l><block var="size"/></block></block></script></block-definition></blocks>
+            <primitives/>
+            <stage name="Stage" width="480" height="360" costume="0" color="255,255,255,1" tempo="60" threadsafe="false" penlog="false" volume="100" pan="0" lines="round" ternary="false" hyperops="true" codify="false" inheritance="true" sublistIDs="false" id="6">
+                <pentrails/>
+                <costumes>
+                    <list struct="atomic" id="7"/>
+                </costumes>
+                <sounds>
+                    <list struct="atomic" id="8"/>
+                </sounds>
+                <variables/>
+                <blocks/>
+                <scripts/>
+                <sprites select="1">
+                    <sprite name="Sprite" idx="1" x="0" y="0" heading="90" scale="1" volume="100" pan="0" rotation="1" draggable="true" costume="0" color="80,80,80,1" pen="tip" id="13">
+                        <costumes>
+                            <list struct="atomic" id="14"/>
+                        </costumes>
+                        <sounds>
+                            <list struct="atomic" id="15"/>
+                        </sounds>
+                        <blocks/>
+                        <variables/>
+                        <scripts><script x="30" y="24"><block s="receiveGo"/><block s="down"/><custom-block s="draw tree %s %s"><l>60</l><l>4</l></custom-block><block s="up"/></script></scripts>
+                    </sprite>
+                </sprites>
+            </stage>
+            <variables/>
+        </scene>
+    </scenes>
+</project>

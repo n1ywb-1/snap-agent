@@ -142,10 +142,12 @@ Run the parser, XML structure, and existing Snap! gate proof together:
 npm test
 ```
 
-The current proof covers green-flag scripts containing pen state, repeat, move,
-and turn.
-Additional constructs remain syntax-only until their AST and XML lowering are
-implemented.
+The current proof lowers pen state, repeat, move, turn, custom command and
+reporter definitions, calls, conditions, `for`, assignments, arithmetic,
+comparisons, `say`, `report`, and `stop this script`. The checked-in Fibonacci,
+FizzBuzz, fractal-tree, proper-tail-calls, and square examples all generate
+schema- and semantic-gate-valid Snap! projects. This remains a bounded
+proof, not a complete 125-selector or lossless round-trip implementation.
 
 ## Run Accessible Script View as pure UCBLogo
 

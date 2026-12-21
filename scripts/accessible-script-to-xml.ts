@@ -27,13 +27,24 @@ interface BinaryNode {
   right: ExpressionNode;
 }
 
+interface TextNode {
+  kind: "text";
+  value: string;
+}
+
+interface CallNode {
+  kind: "call";
+  name: string;
+  inputs: ExpressionNode[];
+}
+
 interface AngleNode {
   kind: "angle";
   amount: NumberNode | number;
   unit: "turn" | "degrees";
 }
 
-type ExpressionNode = NumberNode | VariableNode | BinaryNode;
+type ExpressionNode = NumberNode | VariableNode | BinaryNode | TextNode | CallNode;
 
 interface MoveNode {
   kind: "move";
@@ -57,7 +68,70 @@ interface RepeatNode {
   body: StatementNode[];
 }
 
-type StatementNode = MoveNode | TurnNode | PenNode | RepeatNode;
+interface SetNode {
+  kind: "set";
+  name: string;
+  value: ExpressionNode;
+}
+
+interface ReportNode {
+  kind: "report";
+  value: ExpressionNode;
+}
+
+interface StopNode {
+  kind: "stop";
+  scope: string | unknown;
+}
+
+interface IfBranchNode {
+  kind: "ifBranch";
+  condition: ExpressionNode;
+  body: StatementNode[];
+}
+
+interface IfNode {
+  kind: "if";
+  condition: ExpressionNode;
+  thenBody: StatementNode[];
+  elseIfs: IfBranchNode[];
+  elseBody: StatementNode[];
+}
+
+interface ForNode {
+  kind: "for";
+  variable: string;
+  start: ExpressionNode;
+  end: ExpressionNode;
+  body: StatementNode[];
+}
+
+interface SayNode {
+  kind: "say";
+  value: ExpressionNode;
+  duration: ExpressionNode | [];
+}
+
+type StatementNode =
+  | MoveNode
+  | TurnNode
+  | PenNode
+  | RepeatNode
+  | SetNode
+  | ReportNode
+  | StopNode
+  | IfNode
+  | ForNode
+  | SayNode
+  | CallNode;
+
+interface DefinitionNode {
+  kind: "definition";
+  name: string;
+  reporter: boolean;
+  inputs: string[];
+  body: StatementNode[];
+}
 
 interface HatScriptNode {
   kind: "hatScript";
@@ -65,7 +139,12 @@ interface HatScriptNode {
   body: StatementNode[];
 }
 
-type ProgramNode = HatScriptNode;
+type ProgramNode = DefinitionNode | HatScriptNode;
+
+interface CompileContext {
+  definitions: Map<string, DefinitionNode>;
+  variables: Set<string>;
+}
 
 const grammarUrl = new URL("../grammar/accessible-script.pegjs", import.meta.url);
 const templateUrl = new URL("../template.xml", import.meta.url);
@@ -122,25 +201,241 @@ function appendLiteral(doc: XmlDocument, parent: XmlElement, value: string): voi
   parent.appendChild(literal);
 }
 
+function appendOption(doc: XmlDocument, parent: XmlElement, value: string): void {
+  const literal = doc.createElement("l");
+  const option = doc.createElement("option");
+  option.appendChild(doc.createTextNode(value));
+  literal.appendChild(option);
+  parent.appendChild(literal);
+}
+
+function appendList(
+  doc: XmlDocument,
+  parent: XmlElement,
+  items: ExpressionNode[],
+  context: CompileContext
+): void {
+  const list = doc.createElement("list");
+  for (const item of items) {
+    appendExpression(doc, list, item, context);
+  }
+  parent.appendChild(list);
+}
+
+function definitionSignature(definition: DefinitionNode): string {
+  return `${definition.name}${definition.inputs
+    .map((input) => ` %'${input}'`)
+    .join("")}`;
+}
+
+function callSignature(name: string, inputCount: number): string {
+  return `${name}${" %s".repeat(inputCount)}`;
+}
+
+function appendCustomCall(
+  doc: XmlDocument,
+  parent: XmlElement,
+  call: CallNode,
+  context: CompileContext
+): void {
+  const definition = context.definitions.get(call.name);
+  if (!definition || definition.inputs.length !== call.inputs.length) {
+    throw new Error(
+      `Unsupported custom call "${call.name}" with ${call.inputs.length} inputs.`
+    );
+  }
+  const customBlock = doc.createElement("custom-block");
+  customBlock.setAttribute(
+    "s",
+    callSignature(call.name, call.inputs.length)
+  );
+  for (const input of call.inputs) {
+    appendExpression(doc, customBlock, input, context);
+  }
+  parent.appendChild(customBlock);
+}
+
+function appendVariadicOperator(
+  doc: XmlDocument,
+  parent: XmlElement,
+  selector: string,
+  operands: [ExpressionNode, ExpressionNode],
+  context: CompileContext
+): void {
+  const block = doc.createElement("block");
+  block.setAttribute("s", selector);
+  appendList(doc, block, operands, context);
+  parent.appendChild(block);
+}
+
+function appendBinaryExpression(
+  doc: XmlDocument,
+  parent: XmlElement,
+  expression: BinaryNode,
+  context: CompileContext
+): void {
+  const operands: [ExpressionNode, ExpressionNode] = [
+    expression.left,
+    expression.right,
+  ];
+  const variadicSelectors: Record<string, string> = {
+    plus: "reportVariadicSum",
+    times: "reportVariadicProduct",
+    equals: "reportVariadicEquals",
+    "less than": "reportVariadicLessThan",
+  };
+  const variadicSelector = variadicSelectors[expression.operator];
+  if (variadicSelector) {
+    appendVariadicOperator(
+      doc,
+      parent,
+      variadicSelector,
+      operands,
+      context
+    );
+    return;
+  }
+
+  const selectors: Record<string, string> = {
+    minus: "reportDifference",
+    "divided by": "reportQuotient",
+    mod: "reportModulus",
+  };
+  const selector = selectors[expression.operator];
+  if (!selector) {
+    throw new Error(`Unsupported binary operator "${expression.operator}".`);
+  }
+  const block = doc.createElement("block");
+  block.setAttribute("s", selector);
+  appendExpression(doc, block, expression.left, context);
+  appendExpression(doc, block, expression.right, context);
+  parent.appendChild(block);
+}
+
+function appendExpression(
+  doc: XmlDocument,
+  parent: XmlElement,
+  expression: ExpressionNode,
+  context: CompileContext
+): void {
+  switch (expression.kind) {
+    case "number":
+      appendLiteral(doc, parent, formatNumber(expression.value));
+      return;
+    case "text":
+      appendLiteral(doc, parent, expression.value);
+      return;
+    case "variable": {
+      if (!context.variables.has(expression.name)) {
+        throw new Error(`Undeclared variable "${expression.name}".`);
+      }
+      const variable = doc.createElement("block");
+      variable.setAttribute("var", expression.name);
+      parent.appendChild(variable);
+      return;
+    }
+    case "binary":
+      appendBinaryExpression(doc, parent, expression, context);
+      return;
+    case "call":
+      if (expression.inputs.length === 0 && context.variables.has(expression.name)) {
+        const variable = doc.createElement("block");
+        variable.setAttribute("var", expression.name);
+        parent.appendChild(variable);
+        return;
+      }
+      appendCustomCall(doc, parent, expression, context);
+      return;
+    default: {
+      const exhaustive: never = expression;
+      throw new Error(`Unsupported expression: ${String(exhaustive)}`);
+    }
+  }
+}
+
+function appendScript(
+  doc: XmlDocument,
+  parent: XmlElement,
+  statements: StatementNode[],
+  context: CompileContext
+): void {
+  const script = doc.createElement("script");
+  for (const statement of statements) {
+    appendStatementBlock(doc, script, statement, context);
+  }
+  parent.appendChild(script);
+}
+
+function appendConditional(
+  doc: XmlDocument,
+  parent: XmlElement,
+  condition: ExpressionNode,
+  thenBody: StatementNode[],
+  branches: IfBranchNode[],
+  elseBody: StatementNode[],
+  context: CompileContext
+): void {
+  const block = doc.createElement("block");
+  block.setAttribute(
+    "s",
+    branches.length > 0 || elseBody.length > 0 ? "doIfElse" : "doIf"
+  );
+  appendExpression(doc, block, condition, context);
+  appendScript(doc, block, thenBody, context);
+  if (block.getAttribute("s") === "doIf") {
+    block.appendChild(doc.createElement("list"));
+  } else {
+    const elseScript = doc.createElement("script");
+    const [branch, ...remainingBranches] = branches;
+    if (branch) {
+      appendConditional(
+        doc,
+        elseScript,
+        branch.condition,
+        branch.body,
+        remainingBranches,
+        elseBody,
+        context
+      );
+    } else {
+      for (const statement of elseBody) {
+        appendStatementBlock(doc, elseScript, statement, context);
+      }
+    }
+    block.appendChild(elseScript);
+  }
+  parent.appendChild(block);
+}
+
 function appendStatementBlock(
   doc: XmlDocument,
   parent: XmlElement,
-  statement: StatementNode
+  statement: StatementNode,
+  context: CompileContext
 ): void {
   const block = doc.createElement("block");
 
   switch (statement.kind) {
     case "move":
       block.setAttribute("s", "forward");
-      appendLiteral(
-        doc,
-        block,
-        formatNumber(requireNumber(statement.distance, "move distance"))
-      );
+      appendExpression(doc, block, statement.distance, context);
       break;
     case "turn": {
       block.setAttribute("s", statement.direction === "right" ? "turn" : "turnLeft");
-      appendLiteral(doc, block, formatNumber(angleInDegrees(statement.angle)));
+      if (statement.angle.unit === "turn") {
+        appendLiteral(
+          doc,
+          block,
+          formatNumber(angleInDegrees(statement.angle))
+        );
+      } else {
+        appendExpression(
+          doc,
+          block,
+          statement.angle.amount as ExpressionNode,
+          context
+        );
+      }
       break;
     }
     case "pen":
@@ -155,11 +450,59 @@ function appendStatementBlock(
       );
       const nestedScript = doc.createElement("script");
       for (const child of statement.body) {
-        appendStatementBlock(doc, nestedScript, child);
+        appendStatementBlock(doc, nestedScript, child, context);
       }
       block.appendChild(nestedScript);
       break;
     }
+    case "set":
+      block.setAttribute("s", "doSetVar");
+      appendLiteral(doc, block, statement.name);
+      appendExpression(doc, block, statement.value, context);
+      break;
+    case "report":
+      block.setAttribute("s", "doReport");
+      appendExpression(doc, block, statement.value, context);
+      break;
+    case "stop":
+      block.setAttribute("s", "doStopThis");
+      appendOption(
+        doc,
+        block,
+        statement.scope === "all" ? "all" : "this script"
+      );
+      break;
+    case "if":
+      appendConditional(
+        doc,
+        parent,
+        statement.condition,
+        statement.thenBody,
+        statement.elseIfs,
+        statement.elseBody,
+        context
+      );
+      return;
+    case "for":
+      block.setAttribute("s", "doFor");
+      appendLiteral(doc, block, statement.variable);
+      appendExpression(doc, block, statement.start, context);
+      appendExpression(doc, block, statement.end, context);
+      appendScript(doc, block, statement.body, context);
+      break;
+    case "say":
+      if (Array.isArray(statement.duration)) {
+        block.setAttribute("s", "bubble");
+        appendExpression(doc, block, statement.value, context);
+      } else {
+        block.setAttribute("s", "doSayFor");
+        appendExpression(doc, block, statement.value, context);
+        appendExpression(doc, block, statement.duration, context);
+      }
+      break;
+    case "call":
+      appendCustomCall(doc, parent, statement, context);
+      return;
     default: {
       const exhaustive: never = statement;
       throw new Error(`Unsupported statement: ${String(exhaustive)}`);
@@ -179,7 +522,8 @@ function requireElement(root: XmlElement | null, tagName: string): XmlElement {
 function appendHatScript(
   doc: XmlDocument,
   scripts: XmlElement,
-  hat: HatScriptNode
+  hat: HatScriptNode,
+  context: CompileContext
 ): void {
   if (hat.event.kind !== "greenFlag") {
     throw new Error(`Unsupported event "${hat.event.kind}" in the v0.1 XML proof.`);
@@ -194,9 +538,131 @@ function appendHatScript(
   script.appendChild(receiveGo);
 
   for (const statement of hat.body) {
-    appendStatementBlock(doc, script, statement);
+    appendStatementBlock(doc, script, statement, context);
   }
   scripts.appendChild(script);
+}
+
+function collectAssignedVariables(
+  statements: StatementNode[],
+  assigned = new Set<string>()
+): Set<string> {
+  for (const statement of statements) {
+    switch (statement.kind) {
+      case "set":
+        assigned.add(statement.name);
+        break;
+      case "repeat":
+        collectAssignedVariables(statement.body, assigned);
+        break;
+      case "if":
+        collectAssignedVariables(statement.thenBody, assigned);
+        for (const branch of statement.elseIfs) {
+          collectAssignedVariables(branch.body, assigned);
+        }
+        collectAssignedVariables(statement.elseBody, assigned);
+        break;
+      case "for":
+        collectAssignedVariables(statement.body, assigned);
+        break;
+      default:
+        break;
+    }
+  }
+  return assigned;
+}
+
+function collectLoopVariables(
+  statements: StatementNode[],
+  variables = new Set<string>()
+): Set<string> {
+  for (const statement of statements) {
+    switch (statement.kind) {
+      case "repeat":
+        collectLoopVariables(statement.body, variables);
+        break;
+      case "if":
+        collectLoopVariables(statement.thenBody, variables);
+        for (const branch of statement.elseIfs) {
+          collectLoopVariables(branch.body, variables);
+        }
+        collectLoopVariables(statement.elseBody, variables);
+        break;
+      case "for":
+        variables.add(statement.variable);
+        collectLoopVariables(statement.body, variables);
+        break;
+      default:
+        break;
+    }
+  }
+  return variables;
+}
+
+function appendLocalDeclarations(
+  doc: XmlDocument,
+  script: XmlElement,
+  variables: Set<string>
+): void {
+  if (variables.size === 0) {
+    return;
+  }
+  const declaration = doc.createElement("block");
+  declaration.setAttribute("s", "doDeclareVariables");
+  const list = doc.createElement("list");
+  for (const variable of variables) {
+    appendLiteral(doc, list, variable);
+  }
+  declaration.appendChild(list);
+  script.appendChild(declaration);
+}
+
+function appendDefinition(
+  doc: XmlDocument,
+  blocks: XmlElement,
+  definition: DefinitionNode,
+  definitions: Map<string, DefinitionNode>
+): void {
+  const blockDefinition = doc.createElement("block-definition");
+  blockDefinition.setAttribute("s", definitionSignature(definition));
+  blockDefinition.setAttribute(
+    "type",
+    definition.reporter ? "reporter" : "command"
+  );
+  blockDefinition.setAttribute(
+    "category",
+    definition.name.startsWith("draw ") ? "motion" : "operators"
+  );
+  if (definition.reporter) {
+    blockDefinition.setAttribute("reports", "any");
+  }
+  for (const tagName of ["header", "code", "translations"]) {
+    blockDefinition.appendChild(doc.createElement(tagName));
+  }
+  const inputs = doc.createElement("inputs");
+  for (const _input of definition.inputs) {
+    const input = doc.createElement("input");
+    input.setAttribute("type", "%s");
+    input.setAttribute("initial", "1");
+    inputs.appendChild(input);
+  }
+  blockDefinition.appendChild(inputs);
+
+  const script = doc.createElement("script");
+  const assigned = collectAssignedVariables(definition.body);
+  const loopVariables = collectLoopVariables(definition.body);
+  const variables = new Set([
+    ...definition.inputs,
+    ...assigned,
+    ...loopVariables,
+  ]);
+  appendLocalDeclarations(doc, script, assigned);
+  const context = { definitions, variables };
+  for (const statement of definition.body) {
+    appendStatementBlock(doc, script, statement, context);
+  }
+  blockDefinition.appendChild(script);
+  blocks.appendChild(blockDefinition);
 }
 
 export async function compileAccessibleScriptToXml(
@@ -233,14 +699,37 @@ export async function compileAccessibleScriptToXml(
     sprite.getElementsByTagName("scripts").item(0),
     "sprite scripts"
   );
+  const scene = requireElement(
+    doc.getElementsByTagName("scene").item(0),
+    "scene"
+  );
+  const blocks = requireElement(
+    scene.getElementsByTagName("blocks").item(0),
+    "scene blocks"
+  );
 
   while (scripts.firstChild) {
     scripts.removeChild(scripts.firstChild);
   }
+  while (blocks.firstChild) {
+    blocks.removeChild(blocks.firstChild);
+  }
 
+  const definitions = new Map<string, DefinitionNode>();
   for (const topLevel of program) {
-    requireKind(topLevel, "hatScript", "top-level item");
-    appendHatScript(doc, scripts, topLevel as HatScriptNode);
+    if (topLevel.kind === "definition") {
+      definitions.set(topLevel.name, topLevel);
+    }
+  }
+  const hatContext = { definitions, variables: new Set<string>() };
+  for (const topLevel of program) {
+    if (topLevel.kind === "definition") {
+      appendDefinition(doc, blocks, topLevel, definitions);
+    } else if (topLevel.kind === "hatScript") {
+      appendHatScript(doc, scripts, topLevel, hatContext);
+    } else {
+      requireKind(topLevel, "hatScript", "top-level item");
+    }
   }
 
   return new XMLSerializer().serializeToString(doc);

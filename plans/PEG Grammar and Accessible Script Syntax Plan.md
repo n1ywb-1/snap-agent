@@ -180,8 +180,9 @@ project template. `npm test` verifies the AST, exact block order, nested script
 shape, quarter-turn conversion to `90`, and successful completion of the existing
 Jing/schema and semantic Snap! gate.
 
-This proof intentionally supports only green-flag, pen state, repeat, move, and turn. The
-grammar accepting other syntax does not claim that their XML lowering is ready.
+This proof now supports the bounded vocabulary used by the checked-in
+Fibonacci, FizzBuzz, fractal-tree, proper-tail-calls, and square examples. The
+grammar accepting other syntax does not claim that its XML lowering is ready.
 
 ## Completion criteria for this pass
 

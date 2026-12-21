@@ -84,6 +84,38 @@ try {
     ],
     { cwd: repositoryRoot }
   );
+
+  for (const exampleName of [
+    "fibonacci",
+    "fizzbuzz",
+    "fractal-tree",
+    "proper-tail-calls",
+    "square",
+  ]) {
+    const exampleSource = await readFile(
+      join(repositoryRoot, "examples", `${exampleName}.asv`),
+      "utf8",
+    );
+    const exampleXml = await compileAccessibleScriptToXml(
+      exampleSource,
+      `SnapScript ${exampleName}`,
+    );
+    const examplePath = join(temporaryDirectory, `${exampleName}.xml`);
+    await writeFile(examplePath, `${exampleXml}\n`, "utf8");
+    await execFileAsync(
+      process.execPath,
+      [
+        "scripts/snap-gate.ts",
+        "--schema",
+        "snap.rnc",
+        "--manifest",
+        "snap-10.manifest.json",
+        "--json",
+        examplePath,
+      ],
+      { cwd: repositoryRoot },
+    );
+  }
 } finally {
   await rm(temporaryDirectory, { recursive: true, force: true });
 }

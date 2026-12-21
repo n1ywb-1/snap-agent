@@ -14,5 +14,7 @@ to draw tree of size with depth
 end
 
 when green flag clicked
+    pen down
     draw tree of 60 with 4
+    pen up
 end

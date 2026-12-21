@@ -268,8 +268,12 @@ packets, not a competing project phase numbering system.
 Current executable evidence is limited to:
 
 - grammar acceptance through `grammar-valid.asv` and four invalid fixtures;
-- ASV-to-XML for one green-flag/pen/repeat/move/turn fixture;
-- schema and semantic validation of that generated XML.
+- ASV-to-XML for the checked-in pen/repeat/move/turn fixture and all bundled
+  Fibonacci, FizzBuzz, fractal-tree, proper-tail-calls, and square examples;
+- custom definitions and calls, conditions, `for`, assignments, arithmetic,
+  comparisons, `say`, `report`, `stop this script`, and pen state;
+- schema, semantic, and Snap! 12.4.6 load validation for those generated
+  projects.
 
 Do not treat the broad grammar fixture as AST, compiler, or round-trip coverage.
 Add feature-focused fixtures so a failure identifies the responsible construct.

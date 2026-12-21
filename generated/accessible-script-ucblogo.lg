@@ -82,7 +82,7 @@ to peg.rule.ReportStatement
 end
 
 to peg.rule.StopStatement
-  output [ACT [BUILD |stop| [FIELD scope OPTIONALCONST scope |script|]] [SEQ [[RULE |STOP|] [LABEL scope [OPT [ALT [[SEQ [[RULE |THIS|] [RULE |SCRIPT|]]] [RULE |ALL|]]]]]]]]
+  output [ACT [BUILD |stop| [FIELD scope OPTIONALCONST scope |this script|]] [SEQ [[RULE |STOP|] [LABEL scope [OPT [ALT [[ACT [CONST |this script|] [SEQ [[RULE |THIS|] [RULE |SCRIPT|]]]] [ACT [CONST |all|] [RULE |ALL|]]]]]]]]]
 end
 
 to peg.rule.MoveStatement

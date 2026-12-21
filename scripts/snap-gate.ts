@@ -322,7 +322,9 @@ function validateSnapSemantics(doc: XmlDocumentLike, manifest: SnapManifest): Se
     if (!container) return;
     for (const def of elementChildren(container)) {
       const spec = def.getAttribute("s");
-      if (def.tagName === "block-definition" && spec) out.add(spec);
+      if (def.tagName === "block-definition" && spec) {
+        out.add(spec.replace(/%'[^']*'/g, "%s"));
+      }
     }
   };
 
@@ -330,6 +332,10 @@ function validateSnapSemantics(doc: XmlDocumentLike, manifest: SnapManifest): Se
   const globalBlocks = new Set<string>();
   collectVars(root, globalVars);
   collectBlocks(root, globalBlocks);
+  for (const scene of toElementArray(root.getElementsByTagName("scene"))) {
+    collectVars(scene, globalVars);
+    collectBlocks(scene, globalBlocks);
+  }
 
   const validateInput = (
     inp: XmlElementLike,

@@ -32,8 +32,8 @@ change, and whether this is the right direction at all.
 - Published an interactive [SnapScript Web preview][preview].
 - Demonstrated Fibonacci, FizzBuzz, a recursive tree, and 50,000-deep tail
   recursion.
-- Produced a narrow, schema-validated ASV-to-Snap!-XML conversion for
-  green-flag scripts using pen state, movement, turns, and repeat loops.
+- Produced schema- and semantic-gate-validated Snap! XML for the Fibonacci,
+  FizzBuzz, fractal-tree, proper-tail-calls, and square examples.
 
 These results demonstrate technical feasibility for selected constructs. They
 do not yet demonstrate that SnapScript is the optimal language or prove
