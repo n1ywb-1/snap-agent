@@ -149,8 +149,8 @@ These are shared for direct access but not published in SnapCloud search.
 - Generated UCBLogo interpreter for experimentation and rapid examples.
 - ASV-to-Snap!-XML lowering for all checked-in demo programs.
 - Custom command and reporter definitions, calls, conditions, `for`, local
-  assignments, arithmetic, comparisons, pen state, motion, text, report, say,
-  and stop behavior.
+  assignments, variable and compound-expression repeat counts, arithmetic,
+  comparisons, pen state, motion, text, report, say, and stop behavior.
 - Schema and semantic validation for generated Snap! projects.
 - Snap! 12.4.6 browser-load verification for the five demo projects.
 - A consolidated preview and design comparison for review.

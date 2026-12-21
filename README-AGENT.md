@@ -155,10 +155,12 @@ npm run asv-to-xml -- \
 Run the parser, XML structure, and existing Snap! gate proof together:
 
 ```sh
+npm run test:snap-gate
 npm test
 ```
 
-The current proof lowers pen state, repeat, move, turn, custom command and
+The current proof lowers pen state, numeric and expression-valued repeat,
+move, turn, custom command and
 reporter definitions, calls, conditions, `for`, assignments, arithmetic,
 comparisons, `say`, `report`, and `stop this script`. The checked-in Fibonacci,
 FizzBuzz, fractal-tree, proper-tail-calls, and square examples all generate
@@ -267,10 +269,20 @@ Validate XML from standard input:
 ```sh
 node scripts/snap-gate.ts \
   --schema snap.rnc \
-  --manifest snap-10.manifest.json
+  --manifest snap-10.manifest.json \
+  -
 ```
 
 Without a file argument, the gate reads XML from standard input.
+The explicit `-` argument also selects standard input:
+
+```sh
+cat generated-project.xml | node scripts/snap-gate.ts \
+  --schema snap.rnc \
+  --manifest snap-10.manifest.json \
+  --json \
+  -
+```
 
 Use `--json` to emit structured diagnostics:
 

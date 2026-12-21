@@ -42,12 +42,13 @@ Passing a lower level does not imply passing a higher level.
 ```sh
 npm run test:grammar
 npm run test:asv-xml
+npm run test:snap-gate
 npm test
 ```
 
-`npm test` currently proves only the syntax checks and the narrow ASV-to-XML POC.
-It does not run a full XML-to-ASV round trip, a 29-project corpus gate, a
-partial-edit test, or a live Morphic test.
+`npm test` proves grammar fixtures, the narrow ASV-to-XML POC, and the focused
+gate CLI input modes. It does not run a full XML-to-ASV round trip, a
+29-project corpus gate, a partial-edit test, or a live Morphic test.
 
 ## Missing focused coverage
 
