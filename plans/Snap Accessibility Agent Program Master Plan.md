@@ -146,6 +146,94 @@ duration. Some architecture-harness and read-only work may run in parallel
 with the codec, but mutating agent features must not cross the Gate 0
 prerequisite.
 
+## High-level estimate
+
+The planning baseline is:
+
+- **6–9 months:** technical and human-centered Gate 0 evidence, including the
+  first complete lossless corpus and live Snap! checkpoints;
+- **12–18 months:** a defensible, limited tutoring MVP with read-only
+  integration, reviewed numeric-input changes, transaction safety, and
+  repeated participant evidence; and
+- **18–24+ months:** broader operation families, field evaluation, and full
+  project-authoring scope.
+
+These are calendar estimates with overlapping work, not a sum of sequential
+stage durations. The one-year target is for a limited MVP and the first strong
+evidence milestone, not the entire program or unrestricted project editing.
+
+The baseline assumes:
+
+- one sustained implementation lead with additional engineering or research
+  help during peak phases;
+- regular Mike and Brian review without long decision gaps;
+- internal and external participants recruited from the start;
+- access to relevant assistive technology and Snap! test environments;
+- at least three formative build–observe–revise cycles;
+- independent QA at stage gates;
+- no unresolved blocker requiring a language redesign, major Snap! topology
+  change, or institutional-review delay.
+
+Each assumption is a schedule risk. If staffing, participant access, topology,
+or review authority is unavailable, the stage gate remains fixed and the
+calendar moves.
+
+## Indicative timeline
+
+| Window from authorization | Program work | Expected result |
+| --- | --- | --- |
+| Months 0–1.5 | Charter, research governance, recruitment, topology review, v0.1 language question set | Approved program and first participant cohort |
+| Months 1–4 | Language co-design and lossless AST/sidecar infrastructure | Stable profile for testing; generic XML preservation |
+| Months 3–8 | Selector vocabulary, custom blocks, closures, scopes, deterministic printer | Broad executable-corpus coverage |
+| Months 6–10 | 29-project canonical and DOM-equivalence gates | Reproducible lossless codec |
+| Months 3–12 | Recurring participant studies, partial-edit research, accessibility UI | Multiple revision cycles and recorded user evidence |
+| Months 8–12 | Live-Morphic equivalence and Gate 0 comparative evidence | Continue, revise, stop, or select fallback |
+| Months 6–15 | Agent harness, read-only bridge, numeric preview and rollback | Limited mutating Snap! MVP after gates |
+| Months 12–18 | Curriculum tasks, expanded edit families, supervised field pilot | Defensible tutoring MVP |
+| Months 18–24+ | Provider comparison, broader authoring, release hardening | Wider release scope or a documented stop |
+
+Human-centered evaluation is intentionally continuous. It begins before the
+language is frozen and continues through field use; it is not a final testing
+window inserted after implementation.
+
+## Program Gantt
+
+```mermaid
+gantt
+    title Snap Accessibility Agent Program — Planning Baseline
+    dateFormat YYYY-MM-DD
+    axisFormat %b %Y
+    excludes weekends
+
+    section Governance and research
+    Charter and master-plan approval           :crit, charter, 2027-01-04, 6w
+    Recruitment, consent, and accommodations  :crit, research_setup, 2027-01-04, 10w
+    Recurring participant studies              :crit, participant_research, after research_setup, 58w
+
+    section Accessible Script View
+    Language co-design                         :crit, language, 2027-01-18, 12w
+    AST, sidecar, and generic graph            :crit, codec_core, 2027-02-01, 20w
+    Selector vocabulary and custom blocks      :crit, vocabulary, 2027-04-05, 24w
+    Canonical-text and DOM corpus gates        :crit, corpus_gates, after codec_core, 24w
+    Partial-edit integrity                     :crit, partial_edit, 2027-07-05, 16w
+    Live-Morphic and research Gate 0           :milestone, gate0, 2027-11-15, 0d
+
+    section Snap! agent
+    Architecture harness and fake bridge       :agent_harness, 2027-04-05, 12w
+    Read-only Snap! bridge and accessible UI   :read_only, after agent_harness, 18w
+    Numeric preview, accept/reject, rollback   :crit, numeric_mvp, after gate0, 18w
+    Expanded one-construct edit families       :expanded_edits, after numeric_mvp, 14w
+    Tutoring loop and supervised field pilot   :field_pilot, 2028-03-06, 24w
+
+    section Release
+    Limited-MVP decision                       :milestone, mvp_gate, 2028-03-06, 0d
+    Full project-authoring scope               :full_authoring, after mvp_gate, 36w
+```
+
+The chart uses an illustrative January 2027 authorization date. Actual dates
+must be rebased to the approved staffing and participant-recruitment plan.
+Dependencies and stage gates take precedence over the drawn dates.
+
 ## Go/no-go criteria
 
 ### Go
