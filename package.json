@@ -18,10 +18,11 @@
     "example": "examples"
   },
   "scripts": {
-    "test": "npm run test:grammar && npm run test:asv-xml",
+    "test": "npm run test:grammar && npm run test:asv-xml && npm run test:snap-gate",
     "snap-gate": "node scripts/snap-gate.ts",
     "test:grammar": "node scripts/test-accessible-grammar.mjs",
     "test:asv-xml": "node scripts/test-accessible-script-to-xml.ts",
+    "test:snap-gate": "node scripts/test-snap-gate.ts",
     "test:ucblogo": "npm run generate:ucblogo && node scripts/test-ucblogo-interpreter.ts",
     "asv-to-xml": "node scripts/accessible-script-to-xml.ts",
     "generate:examples": "node scripts/generate-example-projects.ts",

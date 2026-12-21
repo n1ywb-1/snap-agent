@@ -433,9 +433,19 @@ function validateSnapSemantics(doc: XmlDocumentLike, manifest: SnapManifest): Se
     if (el.tagName !== "block") return;
 
     const selector = (el.getAttribute("s") ?? "").trim();
+    const varName = el.getAttribute("var");
+    if (varName && !vars.has(varName)) {
+      pushDiag(
+        "error",
+        "UNDECLARED_VARIABLE",
+        path,
+        `References undeclared variable "${varName}".`
+      );
+    }
     if (!selector) {
       return;
-    } const meta = selector ? manifest.selectors[selector] : undefined;
+    }
+    const meta = selector ? manifest.selectors[selector] : undefined;
     if (!meta) {
       pushDiag(
         "error",
@@ -471,16 +481,6 @@ function validateSnapSemantics(doc: XmlDocumentLike, manifest: SnapManifest): Se
       );
     }
 
-    const varName = el.getAttribute("var");
-    if (varName && !vars.has(varName)) {
-      pushDiag(
-        "error",
-        "UNDECLARED_VARIABLE",
-        path,
-        `References undeclared variable "${varName}".`
-      );
-    }
-
     const inputs = elementChildren(el);
     if (inputs.length < meta.minInputs || inputs.length > meta.maxInputs) {
       pushDiag(
@@ -496,17 +496,78 @@ function validateSnapSemantics(doc: XmlDocumentLike, manifest: SnapManifest): Se
     );
   };
 
+  const validateBlockDefinition = (
+    def: XmlElementLike,
+    scope: "stage" | "sprite",
+    vars: Set<string>,
+    customBlocks: Set<string>,
+    basePath: string
+  ): void => {
+    const spec = def.getAttribute("s") ?? "";
+    const inputNames = new Set<string>();
+    for (const match of spec.matchAll(/%'([^']+)'/g)) {
+      const inputName = match[1];
+      if (inputName) inputNames.add(inputName);
+    }
+
+    const definitionVars = new Set(vars);
+    for (const inputName of inputNames) {
+      definitionVars.add(inputName);
+    }
+
+    for (const declaration of toElementArray(def.getElementsByTagName("block"))) {
+      if (declaration.getAttribute("s") !== "doDeclareVariables") continue;
+      for (const literal of toElementArray(declaration.getElementsByTagName("l"))) {
+        const variableName = (literal.textContent ?? "").trim();
+        if (variableName) definitionVars.add(variableName);
+      }
+    }
+
+    for (const scriptEl of elementChildren(def).filter((child) => child.tagName === "script")) {
+      const items = elementChildren(scriptEl).filter((child) =>
+        ["block", "custom-block", "receive", "comment"].includes(child.tagName)
+      );
+      items.forEach((el, i) =>
+        validateBlock(
+          el,
+          scope,
+          definitionVars,
+          customBlocks,
+          `${basePath}/script[${i}]`,
+          "statement"
+        )
+      );
+    }
+  };
+
   const validateOwner = (ownerEl: XmlElementLike, scope: "stage" | "sprite", basePath: string): void => {
     const vars = new Set(globalVars);
     const blocks = new Set(globalBlocks);
     collectVars(ownerEl, vars);
     collectBlocks(ownerEl, blocks);
+    toElementArray(ownerEl.getElementsByTagName("block-definition")).forEach((def, i) =>
+      validateBlockDefinition(
+        def,
+        scope,
+        vars,
+        blocks,
+        `${basePath}/blocks/block-definition[${i}]`
+      )
+    );
 
     for (const scriptsEl of elementChildren(ownerEl).filter((c) => c.tagName === "scripts")) {
       elementChildren(scriptsEl)
         .filter((c) => c.tagName === "script")
         .forEach((scriptEl, sIdx) => {
           const sPath = `${basePath}/scripts/script[${sIdx}]`;
+          const scriptVars = new Set(vars);
+          for (const declaration of toElementArray(scriptEl.getElementsByTagName("block"))) {
+            if (declaration.getAttribute("s") !== "doDeclareVariables") continue;
+            for (const literal of toElementArray(declaration.getElementsByTagName("l"))) {
+              const variableName = (literal.textContent ?? "").trim();
+              if (variableName) scriptVars.add(variableName);
+            }
+          }
           const items = elementChildren(scriptEl).filter((c) =>
             ["block", "custom-block", "receive", "comment"].includes(c.tagName)
           );
@@ -524,7 +585,7 @@ function validateSnapSemantics(doc: XmlDocumentLike, manifest: SnapManifest): Se
             }
           }
           items.forEach((el, bIdx) =>
-            validateBlock(el, scope, vars, blocks, `${sPath}/${el.tagName}[${bIdx}]`, "statement")
+            validateBlock(el, scope, scriptVars, blocks, `${sPath}/${el.tagName}[${bIdx}]`, "statement")
           );
         });
     }
@@ -551,6 +612,13 @@ function validateSnapSemantics(doc: XmlDocumentLike, manifest: SnapManifest): Se
         pushDiag("error", "DUPLICATE_BLOCK_DEF", `/project/blocks/block-definition[${i}]`, `Duplicate "${spec}".`);
       }
       seen.add(spec);
+      validateBlockDefinition(
+        def,
+        "sprite",
+        globalVars,
+        globalBlocks,
+        `/project/blocks/block-definition[${i}]`
+      );
     });
   }
 
@@ -580,6 +648,7 @@ function validateSnapSemantics(doc: XmlDocumentLike, manifest: SnapManifest): Se
 function parseArgs(argv: string[]): CliOptions {
   let schemaPath = "";
   let xmlPath: string | null = null;
+  let positionalInput: "file" | "stdin" | null = null;
   let manifestPath: string | null = null;
   let jingBin = "jing";
   let json = false;
@@ -593,7 +662,24 @@ function parseArgs(argv: string[]): CliOptions {
     else if (arg === "--jing") jingBin = argv[++i] ?? "jing";
     else if (arg === "--json") json = true;
     else if (arg === "--strict-warnings") strictWarnings = true;
-    else if (!arg.startsWith("-") && xmlPath === null) xmlPath = arg;
+    else if (arg === "-") {
+      if (positionalInput === "file") {
+        throw new Error("Cannot mix file input with stdin '-'");
+      }
+      if (positionalInput === "stdin") {
+        throw new Error("Only one '-' stdin input is allowed");
+      }
+      positionalInput = "stdin";
+    } else if (!arg.startsWith("-")) {
+      if (positionalInput === "stdin") {
+        throw new Error("Cannot mix file input with stdin '-'");
+      }
+      if (positionalInput === "file") {
+        throw new Error("Only one XML file argument is allowed");
+      }
+      xmlPath = arg;
+      positionalInput = "file";
+    }
     else throw new Error(`Unknown or incomplete argument: ${arg}`);
   }
 
