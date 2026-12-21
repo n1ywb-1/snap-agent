@@ -10,6 +10,19 @@ production implementation
 *Concept mockup for discussion. The interface, confirmation flow, and live
 Snap! integration are proposed—not implemented.*
 
+## Related documents
+
+- [Repository overview](../README.md)
+- [Implementation guide](../README-AGENT.md)
+- [Program master plan](../plans/Snap%20Accessibility%20Agent%20Program%20Master%20Plan.md)
+- [Research study](../research/2.%20Research%20Study_%20Accessible%20Script%20View%20%28Logo-Style%29%20for%20Snap%21%20%281%29.md)
+- [Language specification](./6.%20Snap!%20Script%20Language%20Specification_%20Accessible%20Script%20View.md)
+- [ASV roadmap](../plans/Accessible%20Script%20View%20Roadmap.md)
+- [Human-centered evaluation plan](../plans/Snap%20Accessibility%20Human-Centered%20Evaluation%20Plan.md)
+- [Agent architecture and MVP plan](../plans/Snap%20Tutoring%20Agent%20Architecture%20and%20MVP%20Plan.md)
+- [Agent delivery plan](../plans/Accessible%20Script%20View%20Agent%20Delivery%20Plan.md)
+- [Side-by-side ASV/Snap! comparison](./asv-snap-comparison/README.md)
+
 ## Context and Request for Expertise
 
 Snap! projects use XML and a visual block environment that are difficult to

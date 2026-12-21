@@ -3,6 +3,20 @@
 **Status:** Approved Roadmap  
 **Date:** December 20, 2026
 
+## Related documents
+
+- [Repository overview](../README.md)
+- [Implementation guide](../README-AGENT.md)
+- [Executive summary](../docs/snapscript-executive-summary.md)
+- [Program master plan](./Snap%20Accessibility%20Agent%20Program%20Master%20Plan.md)
+- [Research study](../research/2.%20Research%20Study_%20Accessible%20Script%20View%20%28Logo-Style%29%20for%20Snap%21%20%281%29.md)
+- [Language specification](../docs/6.%20Snap!%20Script%20Language%20Specification_%20Accessible%20Script%20View.md)
+- [Round-trip acceptance plan](./Full%20Script%20Round-Trip%20Acceptance%20Plan.md)
+- [Human-centered evaluation plan](./Snap%20Accessibility%20Human-Centered%20Evaluation%20Plan.md)
+- [Agent architecture and MVP plan](./Snap%20Tutoring%20Agent%20Architecture%20and%20MVP%20Plan.md)
+- [Agent delivery plan](./Accessible%20Script%20View%20Agent%20Delivery%20Plan.md)
+- [Side-by-side Snap! comparison](../docs/asv-snap-comparison/README.md)
+
 ## Authority and resolved decisions
 
 The [research study](../research/2.%20Research%20Study_%20Accessible%20Script%20View%20%28Logo-Style%29%20for%20Snap%21%20%281%29.md)

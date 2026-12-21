@@ -3,6 +3,19 @@
 - **Status:** Runnable Experimental POC
 - **Date:** December 20, 2026
 
+## Related documents
+
+- [Repository overview](../README.md)
+- [Implementation guide](../README-AGENT.md)
+- [Executive summary](../docs/snapscript-executive-summary.md)
+- [Program master plan](./Snap%20Accessibility%20Agent%20Program%20Master%20Plan.md)
+- [Language specification](../docs/6.%20Snap!%20Script%20Language%20Specification_%20Accessible%20Script%20View.md)
+- [PEG grammar and syntax plan](./PEG%20Grammar%20and%20Accessible%20Script%20Syntax%20Plan.md)
+- [UCBLogo interpreter design record](../docs/7.%20UCBLogo%20SnapScript%20Interpreter%20Design%20Record.md)
+- [ASV roadmap](./Accessible%20Script%20View%20Roadmap.md)
+- [Round-trip acceptance plan](./Full%20Script%20Round-Trip%20Acceptance%20Plan.md)
+- [Side-by-side Snap! comparison](../docs/asv-snap-comparison/README.md)
+
 ## Purpose
 
 Explore whether the Accessible Script View Peggy grammar can be lowered into a

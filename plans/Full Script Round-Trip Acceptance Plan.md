@@ -3,6 +3,19 @@
 **Status:** Detailed Codec Acceptance Plan
 **Date:** December 20, 2026
 
+## Related documents
+
+- [Repository overview](../README.md)
+- [Implementation guide](../README-AGENT.md)
+- [Program master plan](./Snap%20Accessibility%20Agent%20Program%20Master%20Plan.md)
+- [Research study](../research/2.%20Research%20Study_%20Accessible%20Script%20View%20%28Logo-Style%29%20for%20Snap%21%20%281%29.md)
+- [Language specification](../docs/6.%20Snap!%20Script%20Language%20Specification_%20Accessible%20Script%20View.md)
+- [ASV roadmap](./Accessible%20Script%20View%20Roadmap.md)
+- [PEG grammar and syntax plan](./PEG%20Grammar%20and%20Accessible%20Script%20Syntax%20Plan.md)
+- [Human-centered evaluation plan](./Snap%20Accessibility%20Human-Centered%20Evaluation%20Plan.md)
+- [Agent architecture and MVP plan](./Snap%20Tutoring%20Agent%20Architecture%20and%20MVP%20Plan.md)
+- [Side-by-side Snap! comparison](../docs/asv-snap-comparison/README.md)
+
 ## Authority
 
 The [language specification](../docs/6.%20Snap%21%20Script%20Language%20Specification_%20Accessible%20Script%20View.md)

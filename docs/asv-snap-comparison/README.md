@@ -12,6 +12,23 @@ action are themselves accessibility observations.
 The FizzBuzz and Fractal Tree definition captures use taller crops so the
 complete block stack and the Block Editor footer are visible.
 
+## Related documents
+
+- [Repository overview](../../README.md)
+- [Implementation guide](../../README-AGENT.md)
+- [Executive summary](../snapscript-executive-summary.md)
+- [Program master plan](../../plans/Snap%20Accessibility%20Agent%20Program%20Master%20Plan.md)
+- [Research study](../../research/2.%20Research%20Study_%20Accessible%20Script%20View%20%28Logo-Style%29%20for%20Snap%21%20%281%29.md)
+- [Language specification](../6.%20Snap!%20Script%20Language%20Specification_%20Accessible%20Script%20View.md)
+- [ASV roadmap](../../plans/Accessible%20Script%20View%20Roadmap.md)
+- [Round-trip acceptance plan](../../plans/Full%20Script%20Round-Trip%20Acceptance%20Plan.md)
+- [Human-centered evaluation plan](../../plans/Snap%20Accessibility%20Human-Centered%20Evaluation%20Plan.md)
+- [UCBLogo design record](../7.%20UCBLogo%20SnapScript%20Interpreter%20Design%20Record.md)
+
+ASV programs may be executed in the
+[special UCBLogo Web Edition release](https://n1ywb-1.github.io/ucblogo-code/snapscript/),
+which hosts an experimental SnapScript interpreter based on the Peggy grammar.
+
 ## Fibonacci
 
 [ASV source](../../examples/fibonacci.asv) ·

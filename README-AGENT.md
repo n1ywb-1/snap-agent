@@ -40,6 +40,18 @@ accessibility evaluation, Snap! integration, and tutoring-agent work. The
 defines participant involvement and the evidence required before agent
 integration.
 
+## Related documents
+
+- [Repository overview](./README.md)
+- [Executive summary](./docs/snapscript-executive-summary.md)
+- [Research study](./research/2.%20Research%20Study_%20Accessible%20Script%20View%20%28Logo-Style%29%20for%20Snap%21%20%281%29.md)
+- [Language specification](./docs/6.%20Snap!%20Script%20Language%20Specification_%20Accessible%20Script%20View.md)
+- [ASV roadmap](./plans/Accessible%20Script%20View%20Roadmap.md)
+- [Round-trip acceptance plan](./plans/Full%20Script%20Round-Trip%20Acceptance%20Plan.md)
+- [Agent architecture and MVP plan](./plans/Snap%20Tutoring%20Agent%20Architecture%20and%20MVP%20Plan.md)
+- [Agent delivery plan](./plans/Accessible%20Script%20View%20Agent%20Delivery%20Plan.md)
+- [ASV/Snap! visual comparison](./docs/asv-snap-comparison/README.md)
+
 ## Prerequisites
 
 - Node.js 26 (the checked-in `.node_version` selects 26.15.1)
