@@ -1,0 +1,87 @@
+#!/usr/bin/env node
+
+import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { promisify } from "node:util";
+import { fileURLToPath } from "node:url";
+import { DOMParser } from "@xmldom/xmldom";
+const compilerModulePath = "./accessible-script-to-xml.ts";
+const {
+  compileAccessibleScriptToXml,
+  parseAccessibleScript,
+} = await import(compilerModulePath);
+
+const execFileAsync = promisify(execFile);
+const repositoryRoot = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
+const fixturePath = join(
+  repositoryRoot,
+  "tests",
+  "asv-to-xml-valid.asv",
+);
+
+const source = await readFile(fixturePath, "utf8");
+const ast = parseAccessibleScript(source);
+
+assert.equal(ast.length, 1);
+assert.equal(ast[0]?.kind, "hatScript");
+assert.equal(ast[0]?.event.kind, "greenFlag");
+assert.equal(ast[0]?.body[0]?.kind, "repeat");
+
+await assert.rejects(
+  compileAccessibleScriptToXml(
+    "when key space pressed\n    move 10 steps\nend\n"
+  ),
+  /Unsupported event "keyPressed"/
+);
+
+const xml = await compileAccessibleScriptToXml(source);
+const doc = new DOMParser().parseFromString(xml, "text/xml");
+const blocks = Array.from(doc.getElementsByTagName("block"))
+  .map((block) => block.getAttribute("s"));
+
+assert.deepEqual(blocks, ["receiveGo", "doRepeat", "forward", "turn"]);
+
+const repeat = doc.getElementsByTagName("block").item(1);
+assert.ok(repeat);
+assert.equal(repeat.getAttribute("s"), "doRepeat");
+assert.equal(
+  Array.from(repeat.childNodes)
+    .filter((node) => node.nodeType === 1)
+    .map((node) => node.nodeName)
+    .join(","),
+  "l,script"
+);
+assert.equal(repeat.getElementsByTagName("l").item(0)?.textContent, "4");
+
+const nested = repeat.getElementsByTagName("script").item(0);
+assert.ok(nested);
+assert.equal(nested.getElementsByTagName("l").item(0)?.textContent, "100");
+assert.equal(nested.getElementsByTagName("l").item(1)?.textContent, "90");
+
+const temporaryDirectory = await mkdtemp(join(tmpdir(), "asv-to-xml-"));
+const outputPath = join(temporaryDirectory, "generated.xml");
+
+try {
+  await writeFile(outputPath, `${xml}\n`, "utf8");
+  await execFileAsync(
+    process.execPath,
+    [
+      "scripts/snap-gate.ts",
+      "--schema",
+      "snap.rnc",
+      "--manifest",
+      "snap-10.manifest.json",
+      "--json",
+      outputPath,
+    ],
+    { cwd: repositoryRoot }
+  );
+} finally {
+  await rm(temporaryDirectory, { recursive: true, force: true });
+}

@@ -110,6 +110,32 @@ Available options:
 
 `--retries 0` performs one generation attempt with no repair.
 
+## Compile Accessible Script View to Snap! XML
+
+Compile a supported Accessible Script View source file:
+
+```sh
+npm run asv-to-xml -- tests/asv-to-xml-valid.asv
+```
+
+Write the generated project directly to a file:
+
+```sh
+npm run asv-to-xml -- \
+  tests/asv-to-xml-valid.asv \
+  --out generated-project.xml
+```
+
+Run the parser, XML structure, and existing Snap! gate proof together:
+
+```sh
+npm test
+```
+
+The current proof covers green-flag scripts containing repeat, move, and turn.
+Additional constructs remain syntax-only until their AST and XML lowering are
+implemented.
+
 ## Validate a project separately
 
 Validate a file and print human-readable diagnostics:
@@ -187,11 +213,14 @@ This command requires Trang and replaces `snap.rnc`.
 | `scripts/snap-agent.ts` | Interactive Ollama client, XML extraction, repair loop, and output writer. |
 | `scripts/snap-gate.ts` | Jing schema validation, XML parsing, and semantic diagnostics. |
 | `scripts/extract-snap-manifest.ts` | Manifest generator for Snap! selectors. |
+| `scripts/accessible-script-to-xml.ts` | First supported Accessible Script View-to-Snap! XML compiler slice. |
+| `grammar/accessible-script.pegjs` | Executable Peggy grammar and initial AST actions. |
 | `snap.rnc` | RELAX NG Compact Syntax schema. |
 | `snap-10.manifest.json` | Checked-in selector manifest used by the gate and agent. |
 | `template.xml` | Minimal project included in the model's system prompt. |
 | `examples/` | Snap! XML examples used for schema and manifest work. |
 | `corpus/` | Additional saved Snap! projects for local experiments. |
+| `tests/` | Grammar and Accessible Script View-to-XML fixtures. |
 | `generated-project.xml` | Last accepted generated project; overwritten only on success. |
 
 ## Troubleshooting

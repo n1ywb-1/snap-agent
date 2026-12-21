@@ -18,9 +18,11 @@
     "example": "examples"
   },
   "scripts": {
-    "test": "test.ts",
+    "test": "npm run test:grammar && npm run test:asv-xml",
     "snap-gate": "node scripts/snap-gate.ts",
     "test:grammar": "node scripts/test-accessible-grammar.mjs",
+    "test:asv-xml": "node scripts/test-accessible-script-to-xml.ts",
+    "asv-to-xml": "node scripts/accessible-script-to-xml.ts",
     "distill-xml-schema": "trang -I xml -O rnc examples/*.xml snap.rnc",
     "extract-snap-manifest": "node scripts/extract-snap-manifest.ts -- --version 10.x --out snap-10.manifest.json ../Snap/src/objects.js   ../Snap/src/blocks.js examples/",
     "snap-agent": "node scripts/snap-agent.ts --model qwen2.5-coder:1.5b --schema snap.rnc --manifest snap-10.manifest.json --retries 3 --out generated-project.xml"

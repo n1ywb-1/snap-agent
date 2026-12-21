@@ -27,7 +27,9 @@
   "include": [
     "./scripts/snap-gate.ts",
     "./scripts/extract-snap-manifest.ts",
-    "./scripts/snap-agent.ts"
+    "./scripts/snap-agent.ts",
+    "./scripts/accessible-script-to-xml.ts",
+    "./scripts/test-accessible-script-to-xml.ts"
   ],
   "exclude": [
     "node_modules",

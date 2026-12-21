@@ -1,0 +1,6 @@
+when green flag clicked
+    repeat 4
+        move 100 steps
+        right one quarter turn
+    end
+end
