@@ -20,13 +20,14 @@
   "scripts": {
     "test": "test.ts",
     "snap-gate": "node scripts/snap-gate.ts",
-    "test:grammar": "peg -o /tmp/accessible-script-parser.c grammar/accessible-script.peg && cc -std=c11 -I /tmp tests/grammar-driver.c -o /tmp/accessible-script-parser && /tmp/accessible-script-parser < tests/grammar-valid.asv && for file in tests/grammar-invalid-*.asv; do if /tmp/accessible-script-parser < \"$file\"; then printf 'unexpectedly accepted: %s\\n' \"$file\"; exit 1; fi; done",
+    "test:grammar": "node scripts/test-accessible-grammar.mjs",
     "distill-xml-schema": "trang -I xml -O rnc examples/*.xml snap.rnc",
     "extract-snap-manifest": "node scripts/extract-snap-manifest.ts -- --version 10.x --out snap-10.manifest.json ../Snap/src/objects.js   ../Snap/src/blocks.js examples/",
     "snap-agent": "node scripts/snap-agent.ts --model qwen2.5-coder:1.5b --schema snap.rnc --manifest snap-10.manifest.json --retries 3 --out generated-project.xml"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "peggy": "^5.1.1"
   },
   "dependencies": {
     "@xmldom/xmldom": "^0.9.12",
