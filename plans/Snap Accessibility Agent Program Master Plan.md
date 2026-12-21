@@ -14,6 +14,7 @@
 - [Round-trip acceptance plan](./Full%20Script%20Round-Trip%20Acceptance%20Plan.md)
 - [Human-centered evaluation plan](./Snap%20Accessibility%20Human-Centered%20Evaluation%20Plan.md)
 - [Agent architecture and MVP plan](./Snap%20Tutoring%20Agent%20Architecture%20and%20MVP%20Plan.md)
+- [Snap! agent UI open questions and answer plan](./Snap%20Agent%20UI%20Open%20Questions%20and%20Answer%20Plan.md)
 - [Agent delivery plan](./Accessible%20Script%20View%20Agent%20Delivery%20Plan.md)
 - [Side-by-side Snap! comparison](../docs/asv-snap-comparison/README.md)
 

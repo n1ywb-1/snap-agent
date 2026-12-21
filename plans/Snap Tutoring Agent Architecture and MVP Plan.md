@@ -14,6 +14,7 @@
 - [Language specification](../docs/6.%20Snap!%20Script%20Language%20Specification_%20Accessible%20Script%20View.md)
 - [ASV roadmap](./Accessible%20Script%20View%20Roadmap.md)
 - [Human-centered evaluation plan](./Snap%20Accessibility%20Human-Centered%20Evaluation%20Plan.md)
+- [Snap! agent UI open questions and answer plan](./Snap%20Agent%20UI%20Open%20Questions%20and%20Answer%20Plan.md)
 - [Agent delivery plan](./Accessible%20Script%20View%20Agent%20Delivery%20Plan.md)
 - [Round-trip acceptance plan](./Full%20Script%20Round-Trip%20Acceptance%20Plan.md)
 - [Side-by-side Snap! comparison](../docs/asv-snap-comparison/README.md)
@@ -433,6 +434,11 @@ stakeholder approval exist.
 12. Run comparative and accessibility gates before field evaluation.
 
 ## Outstanding stakeholder questions
+
+For unresolved visual and interaction questions, use the
+[Snap! agent UI open questions and answer plan](./Snap%20Agent%20UI%20Open%20Questions%20and%20Answer%20Plan.md).
+The answer plan owns evidence acquisition and does not convert the concept mockup
+into an approved interface.
 
 1. Which integration topology should production target: embedded fork,
    companion shell, or separately hosted tool?

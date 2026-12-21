@@ -13,6 +13,7 @@
 - [Language specification](../docs/6.%20Snap!%20Script%20Language%20Specification_%20Accessible%20Script%20View.md)
 - [ASV roadmap](./Accessible%20Script%20View%20Roadmap.md)
 - [Agent architecture and MVP plan](./Snap%20Tutoring%20Agent%20Architecture%20and%20MVP%20Plan.md)
+- [Snap! agent UI open questions and answer plan](./Snap%20Agent%20UI%20Open%20Questions%20and%20Answer%20Plan.md)
 - [Agent delivery plan](./Accessible%20Script%20View%20Agent%20Delivery%20Plan.md)
 - [Side-by-side Snap! comparison](../docs/asv-snap-comparison/README.md)
 
@@ -140,6 +141,9 @@ terminal interfaces as an undisclosed proxy for suitability.
   accept, reject, step-through, repair, and rollback;
 - measure focus stability, comprehension, errors, and uncertainty;
 - revise UI and agent policy.
+
+UI questions, evidence owners, and answer gates are maintained in the
+[Snap! agent UI open questions and answer plan](./Snap%20Agent%20UI%20Open%20Questions%20and%20Answer%20Plan.md).
 
 ### Cycle 4: Integrated Snap! pilot
 
