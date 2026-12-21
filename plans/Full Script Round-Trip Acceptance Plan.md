@@ -1,7 +1,16 @@
-# **6. Full Script Round-Trip Acceptance Plan**
+# **Full Script Round-Trip Acceptance Plan**
 
-**Status:** Draft for Implementation
+**Status:** Detailed Codec Acceptance Plan
 **Date:** December 20, 2026
+
+## Authority
+
+The [language specification](../docs/6.%20Snap%21%20Script%20Language%20Specification_%20Accessible%20Script%20View.md)
+owns the intended ASV contract, and the
+[roadmap](./Accessible%20Script%20View%20Roadmap.md) owns sequencing and
+product gates. This document expands the roadmap's codec implementation and
+acceptance phases. It does not define language syntax, replace live-browser
+testing, or make XML the runtime source of truth.
 
 ## Purpose
 
@@ -18,12 +27,13 @@ xml DOM  == round-tripped xml DOM
 script text == round-tripped script text
 ```
 
-This is the final acceptance test for the executable script view before the
-Peggy-to-Logo generator work proceeds.
+This is the codec-preservation gate for the executable script view. It must pass
+before agent editing begins, but it is not sufficient proof of live Morphic,
+runtime, or accessibility equivalence.
 
 ## Scope decision
 
-Phase 2 covers executable project content:
+The codec acceptance scope covers executable project content:
 
 - stage and sprite scripts;
 - block definitions;
@@ -36,7 +46,7 @@ Phase 2 covers executable project content:
 - refs and executable media references;
 - script comments.
 
-Phase 2 does not yet make the following independently editable in Accessible
+Codec acceptance does not yet make the following independently editable in Accessible
 Script View:
 
 - project notes and thumbnail data;
@@ -93,9 +103,17 @@ The initial inventory covers all 29 files in `examples/`:
 - 494 refs;
 - 42 comments.
 
-The current grammar covers only 47 of the 125 selectors. Seventy-eight selectors
-are missing, including frequent movement, sensing, display, list mutation,
-broadcast, costume, and sound operations.
+The manifest inventory observes 125 selectors, but observing a selector is not
+ASV support. The current executable Peggy grammar contains syntax for a
+showcase vocabulary, while the ASV-to-XML compiler currently lowers only the
+`receiveGo`, `doRepeat`, `forward`, `turn`, and `turnLeft` cases represented by
+the narrow POC tests. Selector support must therefore be counted separately for:
+
+1. grammar acceptance;
+2. typed semantic AST construction;
+3. ASV-to-XML lowering;
+4. XML-to-ASV printing;
+5. live Morphic adaptation.
 
 The deepest executable nesting observed is 25 levels, and the largest script
 contains 510 blocks.
@@ -244,7 +262,21 @@ Failures must identify:
 
 ## Staged implementation
 
+These stages expand Roadmap phases 1 through 6. They are implementation work
+packets, not a competing project phase numbering system.
+
+Current executable evidence is limited to:
+
+- grammar acceptance through `grammar-valid.asv` and four invalid fixtures;
+- ASV-to-XML for one green-flag/repeat/move/turn fixture;
+- schema and semantic validation of that generated XML.
+
+Do not treat the broad grammar fixture as AST, compiler, or round-trip coverage.
+Add feature-focused fixtures so a failure identifies the responsible construct.
+
 ### Stage A: Inventory and infrastructure
+
+Implements Roadmap phase 1.
 
 - Freeze the 29-file corpus list.
 - Add a DOM-normalization and comparison helper.
@@ -254,6 +286,8 @@ Failures must identify:
 - Establish selector-frequency and unsupported-selector reports.
 
 ### Stage B: Generic lossless block graph
+
+Implements Roadmap phase 2.
 
 - Preserve all built-in and custom block nodes as generic semantic nodes.
 - Add generic literal/list/ref/option/bool/comment node printing.
@@ -266,6 +300,8 @@ remain lossless without expanding the final language prematurely.
 
 ### Stage C: Canonical vocabulary
 
+Implements Roadmap phase 3.
+
 - Replace generic fallback forms with canonical spoken phrases for all 125
   observed selectors.
 - Add selector and slot metadata tests.
@@ -273,12 +309,16 @@ remain lossless without expanding the final language prematurely.
 
 ### Stage D: Custom blocks and closures
 
+Implements Roadmap phase 4.
+
 - Support 94 custom signatures;
 - support local/global scope;
 - support command/reporter/predicate definitions;
 - support contexts, autolambdas, refs, and receiver/origin relationships.
 
 ### Stage E: Full corpus gate
+
+Implements Roadmap phases 5 and 6.
 
 - Require all 29 example projects to pass script-text and DOM equality.
 - Require Snap gate success for every emitted project.
@@ -295,10 +335,14 @@ remain lossless without expanding the final language prematurely.
    tested with literal keyword content.
 4. **Canonicalization can hide drift.** DOM comparison must compare normalized
    values, not only the semantic AST.
-5. **Corpus completeness is not browser runtime execution.** The initial gate
-   proves serialization fidelity, not runtime semantic equivalence.
+5. **Corpus completeness is not browser runtime execution.** This plan proves
+   serialization fidelity. A separate live Morphic gate must verify object
+   identity, project execution, stepping, refs, and scope in the browser.
 6. **Generic fallback can become permanent.** Every generic form must have an
    owner, a test, and a replacement deadline.
+7. **Grammar acceptance is not compiler coverage.** A fixture may parse while
+   semantic AST conversion or XML lowering still rejects it. Report all
+   conformance levels separately.
 
 ## Exit criteria
 
@@ -307,7 +351,10 @@ remain lossless without expanding the final language prematurely.
 - No unsupported executable selectors, tags, attributes, or ref patterns remain.
 - Every generated XML passes the existing schema and semantic gate.
 - The acceptance runner is deterministic, repeatable, and included in `npm test`.
-- Documentation distinguishes phase-2 executable coverage from the deferred
+- Documentation distinguishes executable-script codec coverage from the deferred
   full-project ASV surface.
 
-<!-- Co-authored by GitHub Copilot. Scope: full script round-trip acceptance planning. Model and reasoning-effort setting unavailable. -->
+Passing this plan establishes XML/ASV codec preservation. Agent integration still
+requires the roadmap's partial-edit, live Morphic, and accessibility gates.
+
+<!-- Co-authored by GitHub Copilot. Scope: full script round-trip acceptance planning. Model and reasoning-effort setting unavailable. Elapsed wall-clock time: 8m 27s (partial documentation-refactor interval). Energy (kWh) and CO2 unavailable. -->

@@ -1,7 +1,17 @@
-# **5. PEG Grammar and Accessible Script Syntax Plan**
+# **PEG Grammar and Accessible Script Syntax Plan**
 
-**Status:** Draft for Implementation
+**Status:** Grammar Implementation Plan
 **Date:** December 20, 2026
+
+## Authority
+
+The [language specification](../docs/6.%20Snap%21%20Script%20Language%20Specification_%20Accessible%20Script%20View.md)
+owns the intended v0.1 language contract.
+[`grammar/accessible-script.pegjs`](../grammar/accessible-script.pegjs) owns the
+exact syntax and AST values currently produced by Peggy. The fixtures in
+`tests/` define current executable behavior. This document owns only grammar
+implementation and conformance work; it must not silently become a competing
+syntax specification.
 
 ## Purpose
 
@@ -9,8 +19,8 @@ This plan turns the Accessible Script View language-design discussion into a
 testable PEG grammar. The
 [research study](../research/2.%20Research%20Study_%20Accessible%20Script%20View%20%28Logo-Style%29%20for%20Snap%21%20%281%29.md)
 is authoritative for requirements. The
-[earlier implementation plan](./4.%20Implementation%20Plan_%20Logo-Style%20Snap%21%20Tutoring%20Path.md)
-is advisory and will require further revision; it is not authoritative for the
+[agent delivery plan](./Accessible%20Script%20View%20Agent%20Delivery%20Plan.md)
+is advisory and does not begin until the ASV gates pass; it is not authoritative for the
 surface syntax.
 
 The Accessible Script View remains a human-readable, editable projection beside
@@ -138,58 +148,20 @@ reserved two-word phrase and cannot appear as literal content in v0.1.
    - partial-edit integrity;
    - VoiceOver and NVDA walkthroughs;
    - direct XML token and generation comparisons.
-7. Keep the stale implementation plan's 15 ms parser target and 35% token
-   threshold as advisory until stakeholders reapprove them.
+7. Do not inherit the former agent plan's 15 ms parser target or 35% token
+   threshold as gates. Measure parser cost, tokens, and direct-XML comparisons
+   first; adopt thresholds only through an explicit decision record.
 
-## Next stage: TypeScript grammar lowering
+## Deferred Peggy-to-UCBLogo experiment
 
-Use Peggy as the TypeScript-side grammar authority, then lower its parsed rule
-representation into a compact `PegOp[]` stream for UCBLogo. Keep the executable
-grammar separate from the generated Logo data.
+Lowering Peggy grammar data into a UCBLogo PEG runtime is a separate research
+experiment, not a dependency for Accessible Script View delivery. Its detailed
+scope and exit gates are maintained in the
+[Peggy-to-UCBLogo Experiment Plan](./Peggy-to-UCBLogo%20Experiment%20Plan.md).
+It must not begin on the core roadmap's critical path until the Snap! round-trip
+and partial-edit gates are stable.
 
-The initial Peggy-to-Logo mapping is:
-
-| Peggy construct | `PegOp` mapping |
-| --- | --- |
-| Ordered choice | `["ALT", ruleIds]` |
-| Sequence | `["SEQ", ruleIds]` |
-| Zero or more | `["STAR", ruleId]` |
-| Optional/repetition sugar | Lower to `ALT`/`EPS` or `SEQ`/`STAR` |
-| Positive/negative lookahead | `["AND", ruleId]` or `["NOT", ruleId]` |
-| Text capture | `["CAP", ruleId]` |
-| Rule call | `["CALL", ruleId]` |
-| Literal | `["LIT", text]` |
-| Character range | `["RANGE", low, high]` |
-| AST boundary | `["NODE", tag, ruleId]` |
-
-The first TypeScript lowerer must catch these risks before UCBLogo debugging:
-
-- normalize Unicode/code-point policy rather than copying Peggy character
-  classes directly into Logo byte or word operations; the present broad
-  non-ASCII character class is provisional, and the specification's exact
-  Unicode identifier policy is intentionally deferred to internationalization
-  design;
-- verify the interaction between `EOL`, indentation, and rules such as `ELSE` and
-  `END` that currently consume leading horizontal whitespace;
-- generate `ReservedWord` from the same token table as multiword operators such as
-  `divided by`, `greater than`, `less than`, `not equal to`, and `up to`;
-- memoize `[rule id, position]` checks when profiling the first `Primary`
-  alternatives, especially `CustomCall` followed by `VariableReference`;
-- test `text` boundaries before lowering text capture into the runtime, because
-  `TEXT` consumes trailing horizontal whitespace before `EndTextMarker` is
-  evaluated.
-
-The first vertical slice should cover:
-
-1. `Program`, `HatScript`, `Block`, `MoveStatement`, `TurnStatement`,
-   `SpokenFraction`, `RepeatStatement`, and `Number`.
-2. A golden AST for a small green-flag/repeat/turtle script.
-3. Runtime lowering for `MOVE`, `TURN`, and `REPEAT`, including fraction-to-angle
-   conversion and the UCBLogo yield tick.
-4. A second slice for `CustomDefinition`, `CustomCall`, `RingExpression`, and
-   `HigherOrderExpression`.
-
-## ASV-to-Snap!-XML proof completed before Logo lowering
+## Current ASV-to-Snap!-XML proof
 
 The repository now has a first end-to-end proof for:
 
@@ -218,7 +190,12 @@ grammar accepting other syntax does not claim that their XML lowering is ready.
 - Invalid separator, literal, and block-boundary fixtures fail.
 - The specification contains no contradictory EBNF grammar or stale `and` call
   syntax.
+- Typed AST fixtures exist for every grammar production, not merely parser
+  acceptance fixtures.
+- String literals preserve trailing horizontal whitespace exactly.
+- Named custom-call inputs are accepted as aliases while positional calls remain
+  the canonical printer form.
 - The plan and grammar are committed in the `snap-agent` submodule, and the host
   repository tracks that submodule revision.
 
-<!-- Co-authored by GitHub Copilot. Scope: PEG grammar and accessible syntax planning. Model and reasoning-effort setting unavailable. -->
+<!-- Co-authored by GitHub Copilot. Scope: PEG grammar and accessible syntax planning. Model and reasoning-effort setting unavailable. Elapsed wall-clock time: 8m 27s (partial documentation-refactor interval). Energy (kWh) and CO2 unavailable. -->

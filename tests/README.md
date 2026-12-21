@@ -1,0 +1,55 @@
+# Accessible Script View Test Evidence
+
+Accessible Script View tests report four conformance levels:
+
+1. **Syntax:** Peggy accepts valid source and rejects invalid boundaries.
+2. **Typed AST:** accepted source produces the intended semantic node graph.
+3. **Codec:** ASV, XML, and preservation metadata convert without loss.
+4. **Live Snap!:** the conversion preserves real Morphic and runtime behavior.
+
+Passing a lower level does not imply passing a higher level.
+
+## Current fixtures
+
+| Fixture | Evidence |
+| --- | --- |
+| `grammar-valid.asv` | Broad showcase syntax is accepted by Peggy. It does not verify typed AST nodes, semantics, or lowering. |
+| `grammar-invalid-call-and.asv` | `and` is rejected as a custom-call input separator. |
+| `grammar-invalid-list-separator.asv` | `also` is rejected as a list separator. |
+| `grammar-invalid-text-end.asv` | Text lacking `end text` is rejected. |
+| `grammar-invalid-block-end.asv` | A nested control block lacking `end` is rejected. |
+| `asv-to-xml-valid.asv` | One green-flag script containing repeat, move, and turn lowers to validated Snap! XML. |
+
+## Current commands
+
+```sh
+npm run test:grammar
+npm run test:asv-xml
+npm test
+```
+
+`npm test` currently proves only the syntax checks and the narrow ASV-to-XML POC.
+It does not run a full XML-to-ASV round trip, a 29-project corpus gate, a
+partial-edit test, or a live Morphic test.
+
+## Missing focused coverage
+
+Add fixtures by construct family before broadening the compiler:
+
+- typed AST shape and semantic resolution;
+- custom-call positional and named aliases;
+- custom arity and scope errors;
+- variable-versus-literal resolution;
+- text literals containing keywords and trailing spaces;
+- negative, decimal, spoken, and localized numerals;
+- lists, rings, contexts, refs, and closures;
+- selector-by-selector XML lowering and printing;
+- canonical-profile byte stability;
+- one-construct partial edits;
+- XML sidecar and DOM equivalence;
+- live Morphic and runtime equivalence.
+
+Keep the broad showcase fixture for smoke coverage, but add feature-local
+fixtures whose failures identify one construct and one conformance level.
+
+<!-- Co-authored by GitHub Copilot. Scope: Accessible Script View test evidence documentation. Model and reasoning-effort setting unavailable. Elapsed wall-clock time: 8m 27s (partial documentation-refactor interval). Energy (kWh) and CO2 unavailable. -->

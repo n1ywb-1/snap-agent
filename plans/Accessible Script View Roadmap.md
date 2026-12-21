@@ -1,13 +1,41 @@
-# **7. Accessible Script View Roadmap**
+# **Accessible Script View Roadmap**
 
 **Status:** Approved Roadmap  
 **Date:** December 20, 2026
+
+## Authority and resolved decisions
+
+The [research study](../research/2.%20Research%20Study_%20Accessible%20Script%20View%20%28Logo-Style%29%20for%20Snap%21%20%281%29.md)
+owns requirements and evidence except for its illustrative code examples. The
+[language specification](../docs/6.%20Snap%21%20Script%20Language%20Specification_%20Accessible%20Script%20View.md)
+and executable Peggy grammar supersede those examples and own the intended v0.1
+contract and current parser behavior respectively. This document owns sequence,
+dependencies, and gates.
+
+The following earlier ambiguities are resolved for planning:
+
+- **Accessible Script View** is the internal project term.
+- ASV is a textual projection beside the authoritative Morphic tree, not an
+  intermediate representation or alternate runtime.
+- The full 29-project corpus is the release corpus. The research study's 15
+  canonical scripts are a minimum feasibility sample, not a weaker acceptance
+  target.
+- A deterministic sidecar may preserve XML and Morphic metadata that is not yet
+  editable ASV syntax.
+- Positional custom calls, standard numeric rendering, and degree-based angles
+  form the default canonical printer profile. Other accepted forms are aliases
+  or explicit surface profiles.
+- The former 15 ms parser target and 35% token threshold from the agent delivery
+  plan are not approved go/no-go thresholds. Token and partial-edit comparisons
+  must be measured against direct XML before thresholds are adopted.
+- Peggy-to-UCBLogo lowering is an optional experiment, not a dependency for
+  Snap! ASV delivery.
 
 ## Current baseline — completed
 
 - Peggy grammar established.
 - `and` reserved for Boolean conjunction.
-- First Accessible Script View AST implemented.
+- Initial Peggy AST actions implemented for the supported POC slice.
 - Accessible Script View-to-Snap!-XML proof works for:
   - green-flag hats;
   - repeat;
@@ -269,19 +297,34 @@ Exit gate:
 - No silent semantic punctuation remains.
 - Learners can review proposed edits without consulting XML.
 
-## Phase 9 — Peggy-to-Logo generator
+## Phase 9 — Live Morphic equivalence and research Gate 0
 
-Only after the Snap! round-trip gates are stable:
+Prove that the XML/ASV codec results hold when attached to the real browser
+runtime:
 
-- lower the Peggy grammar into `PegOp[]`;
-- generate UCBLogo grammar data;
-- implement PEG VM/memoization;
-- add AST constructors;
-- test MOVE, TURN, and REPEAT vertically;
-- add custom blocks and rings;
-- compare TypeScript and Logo parse results.
+- apply ASV changes to the live Morphic block tree;
+- compare semantic block structure, scope, refs, comments, and metadata;
+- execute representative scripts before and after conversion;
+- verify stepping, halting, errors, and side effects;
+- test partial edits against adjacent live blocks;
+- compare ASV with direct XML on tokens, generation validity, and partial-edit
+  reliability;
+- record qualitative screen-reader results from Phase 8.
 
-This ordering prevents Logo parser debugging from masking Snap! codec defects.
+This phase satisfies the canonical research study's remaining Gate 0 evidence.
+The 15-script research sample is the minimum feasibility sample; the 29-project
+corpus remains the release gate.
+
+Exit gate:
+
+- Live Morphic semantics and preserved metadata match the source project.
+- ASV shows a measured, justified benefit over direct XML for the intended use.
+- No unsupported parser target is masking Snap! codec defects.
+- Stakeholders explicitly approve continuation into agent integration.
+
+The separately maintained
+[Peggy-to-UCBLogo Experiment Plan](./Peggy-to-UCBLogo%20Experiment%20Plan.md)
+may run only as a non-gating research track after this evidence is available.
 
 ## Phase 10 — Agent integration
 
@@ -294,11 +337,11 @@ Use the proven view as the tutoring agent's editable source:
 - automatic gate execution;
 - error diagnostics and repair loops;
 - audited semantic diffs;
-- model token-efficiency measurements.
+- compare token efficiency and repair success with the direct-XML baseline.
 
 Exit gate:
 
-- Agent edits survive script and XML equality checks.
+- Agent edits survive script, XML, and live Morphic equality checks.
 - Invalid generations are rejected without modifying the project.
 
 ## Phase 11 — Full project authoring
@@ -334,7 +377,16 @@ The non-negotiable result is:
   semantic gate == pass
 ```
 
-The detailed acceptance design is maintained in
-[6. Full Script Round-Trip Acceptance Plan](./6.%20Full%20Script%20Round-Trip%20Acceptance%20Plan.md).
+Before agent integration, the browser suite must additionally report:
 
-<!-- Co-authored by GitHub Copilot. Scope: Accessible Script View roadmap. Model and reasoning-effort setting unavailable. -->
+```text
+live Morphic equivalence == pass
+partial-edit integrity == pass
+screen-reader verification == pass
+direct-XML comparative result == recorded
+```
+
+The detailed acceptance design is maintained in
+[Full Script Round-Trip Acceptance Plan](./Full%20Script%20Round-Trip%20Acceptance%20Plan.md).
+
+<!-- Co-authored by GitHub Copilot. Scope: Accessible Script View roadmap. Model and reasoning-effort setting unavailable. Elapsed wall-clock time: 8m 27s (partial documentation-refactor interval). Energy (kWh) and CO2 unavailable. -->

@@ -223,6 +223,24 @@ This command requires Trang and replaces `snap.rnc`.
 | `tests/` | Grammar and Accessible Script View-to-XML fixtures. |
 | `generated-project.xml` | Last accepted generated project; overwritten only on success. |
 
+## Accessible Script View document hierarchy
+
+| Document | Authority |
+| --- | --- |
+| [`research/2. Research Study_ Accessible Script View (Logo-Style) for Snap! (1).md`](./research/2.%20Research%20Study_%20Accessible%20Script%20View%20%28Logo-Style%29%20for%20Snap%21%20%281%29.md) | Canonical requirements and research evidence. |
+| [`docs/6. Snap! Script Language Specification_ Accessible Script View.md`](./docs/6.%20Snap%21%20Script%20Language%20Specification_%20Accessible%20Script%20View.md) | Intended v0.1 language contract. |
+| [`grammar/accessible-script.pegjs`](./grammar/accessible-script.pegjs) | Syntax and AST values accepted by the current Peggy parser. |
+| [`tests/`](./tests/) | Executable implementation evidence. |
+| [`plans/Accessible Script View Roadmap.md`](./plans/Accessible%20Script%20View%20Roadmap.md) | Approved sequencing and exit gates. |
+| [`plans/Full Script Round-Trip Acceptance Plan.md`](./plans/Full%20Script%20Round-Trip%20Acceptance%20Plan.md) | Detailed XML/ASV codec acceptance work. |
+| [`plans/PEG Grammar and Accessible Script Syntax Plan.md`](./plans/PEG%20Grammar%20and%20Accessible%20Script%20Syntax%20Plan.md) | Grammar implementation and conformance work. |
+| [`plans/Accessible Script View Agent Delivery Plan.md`](./plans/Accessible%20Script%20View%20Agent%20Delivery%20Plan.md) | Post-ASV tutoring-agent delivery. |
+| [`plans/Peggy-to-UCBLogo Experiment Plan.md`](./plans/Peggy-to-UCBLogo%20Experiment%20Plan.md) | Optional, non-gating parser-runtime experiment. |
+
+Grammar acceptance, typed AST support, XML lowering, XML-to-ASV printing, and
+live Morphic adaptation are separate conformance levels. A syntax fixture does
+not imply compiler or round-trip support.
+
 ## Troubleshooting
 
 - **Ollama cannot be reached:** confirm `ollama serve` is running and that `--ollama`
@@ -242,4 +260,4 @@ This is an experimental prototype. The semantic gate provides useful checks but 
 complete specification of Snap! project behavior. Always import and inspect generated XML
 in Snap! before relying on a project.
 
-<!-- Co-authored by GitHub Copilot. Model: MAI Code 2; reasoning-effort setting unavailable. Scope: README expansion. Elapsed wall-clock time: 1m 37s (current task). Energy (kWh) and CO2: unavailable; no measured data or defensible estimation inputs available. -->
+<!-- Co-authored by GitHub Copilot. Model and reasoning-effort setting unavailable. Scope: README and Accessible Script View planning expansion. Elapsed wall-clock time: 8m 27s (partial documentation-refactor interval). Energy (kWh) and CO2: unavailable; no measured data or defensible estimation inputs available. -->
