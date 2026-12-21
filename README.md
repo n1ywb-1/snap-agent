@@ -25,6 +25,91 @@ The current program has four connected parts:
 This is a proof of concept for expert and participant review—not a production
 claim and not yet a full 125-selector or 29-project round trip.
 
+## Visual Overview
+
+### Proposed accessible-agent interface
+
+![Proposed SnapScript accessible-agent interface](./mockups/snapscript-accessible-agent-ui-mockup.jpeg)
+
+*Concept UI only. The consolidated drawer, staged edit, and confirmation
+workflow are proposed and not implemented.*
+
+### System architecture and data flow
+
+![SnapScript system architecture and data flow](./docs/asv-system-architecture-and-dataflow.jpeg)
+
+*The live Snap! Morphic block tree remains authoritative; ASV is the reviewed
+text projection, and the agent proposes validated operations through a
+transaction boundary.*
+
+### Accessible Script View beside live Snap!
+
+<table>
+<tr>
+<th>Accessible Script View</th>
+<th>Generated Snap! caller and custom block</th>
+</tr>
+<tr>
+<td width="46%" valign="top">
+
+```text
+to draw tree of size with depth
+    if depth less than 1
+        stop this script
+    end
+    move size steps
+    left 25 degrees
+    set new size to size times 2 divided by 3
+    set new depth to depth minus 1
+    draw tree of the new size with the new depth
+    right 50 degrees
+    draw tree of the new size with the new depth
+    left 25 degrees
+    move 0 minus size steps
+end
+
+when green flag clicked
+    pen down
+    draw tree of 60 with 4
+    pen up
+end
+```
+
+</td>
+<td width="54%" valign="top">
+<img src="./docs/asv-snap-comparison/fractal-tree-main.png" alt="Generated Snap! fractal-tree green-flag caller">
+<br>
+<img src="./docs/asv-snap-comparison/fractal-tree-definition.png" alt="Generated Snap! fractal-tree custom block definition">
+</td>
+</tr>
+</table>
+
+See the [full ASV/Snap! comparison](./docs/asv-snap-comparison/README.md) for
+Fibonacci, FizzBuzz, Fractal Tree, Proper Tail Calls, and Square.
+
+### User stories
+
+#### Guided edit and review
+
+![Guided Snap! agent edit workflow](./userstories/snap-agent-guided-edit-workflow.webp)
+
+*A learner moves from visual difficulty to a keyboard-readable, staged,
+reviewable edit without allowing the agent to mutate Snap! silently.*
+
+#### Multimodal access
+
+![Multimodal Snap! accessibility workflow](./userstories/snap-multimodal-accessibility-workflow.jpeg)
+
+*Speech, braille, tactile graphics, keyboard, and visual feedback are treated as
+coordinated access paths—not interchangeable substitutes.*
+
+#### Voice and keyboard review
+
+![Voice and keyboard Snap! review workflow](./userstories/snap-agent-voice-keyboard-review-workflow.jpeg)
+
+*A learner requests a change, reviews the staged script aloud, inspects the
+result, and retains control over acceptance.*
+
 ## Try the Current Work
 
 ### Live UCBLogo Web preview
