@@ -156,6 +156,20 @@ Load the generated file in UCBLogo and run the sample:
 peg.runfile "tests/asv-to-xml-valid.asv
 ```
 
+To edit the ASV program with UCBLogo's normal editor and run it when the editor
+closes:
+
+```logo
+peg.editasv "tests/asv-to-xml-valid.asv
+```
+
+This creates a temporary Logo buffer containing the ASV file as
+`peg.asv.program`: one vbarred ASV string per line. UCBLogo's normal `editfile`
+flow edits that valid Logo buffer, writes changed ASV back to the original
+file, removes the buffer, and then parses and runs the edited program. Use
+`peg.loadasv` for load-and-run without opening the editor. Do not use `editfile`
+directly on an ASV file: `editfile` reloads its result as Logo source.
+
 Open just the generated grammar rules in UCBLogo's configured editor:
 
 ```logo

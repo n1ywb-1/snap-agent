@@ -760,12 +760,132 @@ to peg.runfile :filename
   ignore peg.run :source
 end
 
+to peg.readasvlines :filename
+  openread :filename
+  setread :filename
+  localmake "lines []
+  while [not eofp] [
+    localmake "line readrawline
+    if not listp :line [
+      make "lines lput :line :lines
+    ]
+  ]
+  setread []
+  close :filename
+  output :lines
+end
+
+to peg.words.join :words
+  localmake "result (word)
+  localmake "remaining :words
+  while [not emptyp :remaining] [
+    if not emptyp :result [
+      make "result (word :result char 32)
+    ]
+    make "result (word :result first :remaining)
+    make "remaining butfirst :remaining
+  ]
+  output :result
+end
+
+to peg.lines.source :lines
+  localmake "result (word)
+  localmake "remaining :lines
+  while [not emptyp :remaining] [
+    make "result (word :result first :remaining char 10)
+    make "remaining butfirst :remaining
+  ]
+  output :result
+end
+
+to peg.asvbody
+  output butfirst text "peg.asv.program
+end
+
+to peg.asvlines
+  localmake "lines []
+  localmake "remaining peg.asvbody
+  while [not emptyp :remaining] [
+    make "lines lput first first first :remaining :lines
+    make "remaining butfirst :remaining
+  ]
+  output :lines
+end
+
+to peg.writeasvbuffer :filename :lines
+  openwrite :filename
+  setwrite :filename
+  print [to peg.asv.program]
+  localmake "remaining :lines
+  while [not emptyp :remaining] [
+    type (word char 32 char 32 char 91 char 124)
+    localmake "line first :remaining
+    localmake "index 1
+    while [:index <= count :line] [
+      localmake "character item :index :line
+      if or [equalp ascii :character 92] ~
+          [equalp ascii :character 124] [
+        type char 92
+      ]
+      type :character
+      make "index :index + 1
+    ]
+    print (word char 124 char 93)
+    make "remaining butfirst :remaining
+  ]
+  print [end]
+  setwrite []
+  close :filename
+end
+
+to peg.installasv :lines
+  localmake "buffer "peg.asv.edit.lg
+  peg.writeasvbuffer :buffer :lines
+  load :buffer
+  erasefile :buffer
+end
+
+to peg.runasv
+  ignore peg.run peg.lines.source peg.asvlines
+end
+
+to peg.writeasvlines :filename :lines
+  openwrite :filename
+  setwrite :filename
+  localmake "remaining :lines
+  while [not emptyp :remaining] [
+    print first :remaining
+    make "remaining butfirst :remaining
+  ]
+  setwrite []
+  close :filename
+end
+
+to peg.editasv :filename
+  localmake "buffer "peg.asv.edit.lg
+  localmake "before peg.readasvlines :filename
+  peg.writeasvbuffer :buffer :before
+  editfile :buffer
+  localmake "after peg.asvlines
+  if not equalp :before :after [
+    peg.writeasvlines :filename :after
+  ]
+  erasefile :buffer
+  peg.runasv
+end
+
+to peg.loadasv :filename
+  peg.installasv peg.readasvlines :filename
+  peg.runasv
+end
+
 to peg.editgrammar
   edit (list :peg.grammar.procedures [] [])
 end
 
 print [ACCESSIBLE.SCRIPT.UCBLOGO.POC.READY]
 print [peg.runfile "tests/asv-to-xml-valid.asv]
+print [peg.editasv "tests/asv-to-xml-valid.asv]
 print [peg.editgrammar]
 `;
 }
