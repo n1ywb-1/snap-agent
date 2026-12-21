@@ -443,11 +443,7 @@ function appendStatementBlock(
       break;
     case "repeat": {
       block.setAttribute("s", "doRepeat");
-      appendLiteral(
-        doc,
-        block,
-        formatNumber(requireNumber(statement.count, "repeat count"))
-      );
+      appendExpression(doc, block, statement.count, context);
       const nestedScript = doc.createElement("script");
       for (const child of statement.body) {
         appendStatementBlock(doc, nestedScript, child, context);
@@ -537,8 +533,15 @@ function appendHatScript(
   receiveGo.setAttribute("s", "receiveGo");
   script.appendChild(receiveGo);
 
+  const variables = new Set([
+    ...collectAssignedVariables(hat.body),
+    ...collectLoopVariables(hat.body),
+  ]);
+  appendLocalDeclarations(doc, script, variables);
+  const hatContext = { definitions: context.definitions, variables };
+
   for (const statement of hat.body) {
-    appendStatementBlock(doc, script, statement, context);
+    appendStatementBlock(doc, script, statement, hatContext);
   }
   scripts.appendChild(script);
 }
@@ -651,13 +654,17 @@ function appendDefinition(
   const script = doc.createElement("script");
   const assigned = collectAssignedVariables(definition.body);
   const loopVariables = collectLoopVariables(definition.body);
-  const variables = new Set([
+  const localDeclarations = new Set(
+    [...assigned, ...loopVariables].filter(
+      (variable) => !definition.inputs.includes(variable),
+    ),
+  );
+  const contextVariables = new Set([
     ...definition.inputs,
-    ...assigned,
-    ...loopVariables,
+    ...localDeclarations,
   ]);
-  appendLocalDeclarations(doc, script, assigned);
-  const context = { definitions, variables };
+  appendLocalDeclarations(doc, script, localDeclarations);
+  const context = { definitions, variables: contextVariables };
   for (const statement of definition.body) {
     appendStatementBlock(doc, script, statement, context);
   }
