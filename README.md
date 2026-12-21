@@ -144,8 +144,9 @@ Generate an editable Logo interpreter from the Peggy grammar:
 npm run generate:ucblogo
 ```
 
-This writes `generated/accessible-script-ucblogo.lg`. The file contains a
-generated `PegOp` rule table and a compact pure-Logo PEG matcher and evaluator.
+This writes `generated/accessible-script-ucblogo.lg`. The file contains one
+generated `peg.rule.*` procedure per Peggy rule and a compact pure-Logo PEG
+matcher and evaluator.
 The first executable slice supports green-flag scripts with numeric `move`,
 `turn`, and `repeat` statements, including spoken turn fractions.
 
@@ -154,6 +155,19 @@ Load the generated file in UCBLogo and run the sample:
 ```logo
 peg.runfile "tests/asv-to-xml-valid.asv
 ```
+
+Open just the generated grammar rules in UCBLogo's configured editor:
+
+```logo
+peg.editgrammar
+```
+
+For example, edit `peg.rule.MoveStatement`, `peg.rule.TurnStatement`, or
+`peg.rule.RepeatStatement`; exit the editor to reload those definitions. The
+plain `edall` command continues to edit the complete generated workspace.
+Editor changes remain in the live Logo workspace. Save the resulting workspace
+when you want to keep it; regenerating with `npm run generate:ucblogo` replaces
+those generated definitions from the Peggy source.
 
 The result is text-only: parsing status, each move and turn, and final simulated
 turtle state are printed to the terminal. For the checked-in sample, the final

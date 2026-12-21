@@ -1,135 +1,476 @@
 ; Generated from grammar/accessible-script.pegjs.
 ; Regenerate with: npm run generate:ucblogo
-; Edit the generated grammar table or the pure-Logo runtime below to experiment.
+; Edit a peg.rule.* procedure, or run peg.editgrammar, to experiment.
 ; Co-authored by GitHub Copilot. Scope: generated UCBLogo PEG runtime POC.
 
-make "peg.rule.names [|Program| |ScriptOrDefinition| |HatScript| |HatEvent| |CustomDefinition| |CustomHeader| |FirstDefinitionSlot| |WithDefinitionSlot| |Block| |Statement| |StatementCore| |ControlStatement| |IfStatement| |RepeatStatement| |ForStatement| |ForeverStatement| |RepeatUntilStatement| |VariableStatement| |ReportStatement| |StopStatement| |MoveStatement| |TurnStatement| |Angle| |SpokenFraction| |SayStatement| |CustomCommand| |CustomCall| |CallInputs| |FirstCallSlot| |WithCallSlot| |CallSlotValue| |NamedCallSlot| |LogicExpression| |Relation| |AddExpression| |MultiplyExpression| |Primary| |Number| |LiteralText| |ListExpression| |HigherOrderExpression| |RingExpression| |VariableReference| |Name| |NameWord| |Identifier| |WordStart| |WordContinue| |WordCharacter| |ReservedWord| |ALL| |AND| |BY| |CHANGE| |CLICKED| |COMBINE| |DEGREES| |DIVIDED_BY| |ELSE| |END| |EQUALS| |FLAG| |FOR| |FOREVER| |FROM| |FULL| |GREATER_THAN| |GREEN| |HALF| |IF| |IN| |ITEMS| |KEEP| |KEY| |LEFT| |LESS_THAN| |LIST| |MAP| |MINUS| |MOD| |MOVE| |NEXT| |NOT_EQUAL| |OF| |ONE| |OR| |PLUS| |PRESSED| |QUARTER| |QUARTERS| |REPEAT| |REPORT| |RIGHT| |RING| |SAY| |SCRIPT| |SECONDS| |SET| |SPRITE| |STEPS| |STOP| |TEXT| |THE| |THIRD| |THIS| |THREE| |TIMES| |TO| |TURN| |UNTIL| |UPTO| |WHEN| |WITH| |EndText| |EndTextMarker| |_| |EOL|]
-make "peg.rules []
-make "peg.rules lput [ACT [RET scripts] [SEQ [[STAR [RULE |EOL|]] [LABEL scripts [STAR [ACT [RET script] [SEQ [[LABEL script [RULE |ScriptOrDefinition|]] [STAR [RULE |EOL|]]]]]]] [NOT [ANY]]]]] :peg.rules ; Program
-make "peg.rules lput [ALT [[RULE |HatScript|] [RULE |CustomDefinition|]]] :peg.rules ; ScriptOrDefinition
-make "peg.rules lput [ACT [BUILD |hatScript| [FIELD event LABEL event] [FIELD body LABEL body]] [SEQ [[RULE |WHEN|] [LABEL event [RULE |HatEvent|]] [RULE |EOL|] [LABEL body [RULE |Block|]] [RULE |END|]]]] :peg.rules ; HatScript
-make "peg.rules lput [ALT [[ACT [BUILD |greenFlag|] [SEQ [[RULE |GREEN|] [RULE |FLAG|] [RULE |CLICKED|]]]] [ACT [BUILD |keyPressed| [FIELD name LABEL name]] [SEQ [[RULE |KEY|] [LABEL name [RULE |Name|]] [RULE |PRESSED|]]]] [ACT [BUILD |spriteClicked|] [SEQ [[RULE |THIS|] [RULE |SPRITE|] [RULE |CLICKED|]]]]]] :peg.rules ; HatEvent
-make "peg.rules lput [SEQ [[RULE |TO|] [OPT [RULE |REPORT|]] [RULE |CustomHeader|] [RULE |EOL|] [RULE |Block|] [RULE |END|]]] :peg.rules ; CustomDefinition
-make "peg.rules lput [SEQ [[RULE |Name|] [OPT [SEQ [[RULE |FirstDefinitionSlot|] [STAR [RULE |WithDefinitionSlot|]]]]]]] :peg.rules ; CustomHeader
-make "peg.rules lput [SEQ [[ALT [[RULE |OF|] [RULE |IN|] [RULE |UPTO|]]] [RULE |Identifier|] [RULE |_|]]] :peg.rules ; FirstDefinitionSlot
-make "peg.rules lput [SEQ [[RULE |WITH|] [RULE |Identifier|] [RULE |_|]]] :peg.rules ; WithDefinitionSlot
-make "peg.rules lput [ACT [RET statements] [LABEL statements [STAR [ACT [RET statement] [SEQ [[LABEL statement [RULE |Statement|]] [PLUS [RULE |EOL|]]]]]]]] :peg.rules ; Block
-make "peg.rules lput [ACT [RET statement] [SEQ [[RULE |_|] [LABEL statement [RULE |StatementCore|]]]]] :peg.rules ; Statement
-make "peg.rules lput [ALT [[RULE |ControlStatement|] [RULE |VariableStatement|] [RULE |ReportStatement|] [RULE |StopStatement|] [RULE |MoveStatement|] [RULE |TurnStatement|] [RULE |SayStatement|] [RULE |CustomCommand|]]] :peg.rules ; StatementCore
-make "peg.rules lput [ALT [[RULE |IfStatement|] [RULE |RepeatStatement|] [RULE |ForStatement|] [RULE |ForeverStatement|] [RULE |RepeatUntilStatement|]]] :peg.rules ; ControlStatement
-make "peg.rules lput [SEQ [[RULE |IF|] [RULE |LogicExpression|] [RULE |EOL|] [RULE |Block|] [STAR [SEQ [[RULE |ELSE|] [RULE |IF|] [RULE |LogicExpression|] [RULE |EOL|] [RULE |Block|]]]] [OPT [SEQ [[RULE |ELSE|] [RULE |EOL|] [RULE |Block|]]]] [RULE |END|]]] :peg.rules ; IfStatement
-make "peg.rules lput [ACT [BUILD |repeat| [FIELD count LABEL count] [FIELD body LABEL body]] [SEQ [[RULE |REPEAT|] [LABEL count [RULE |LogicExpression|]] [RULE |EOL|] [LABEL body [RULE |Block|]] [RULE |END|]]]] :peg.rules ; RepeatStatement
-make "peg.rules lput [ACT [BUILD |for| [FIELD variable LABEL variable] [FIELD start LABEL start] [FIELD end LABEL end] [FIELD body LABEL body]] [SEQ [[RULE |FOR|] [LABEL variable [RULE |Name|]] [RULE |FROM|] [LABEL start [RULE |LogicExpression|]] [RULE |TO|] [LABEL end [RULE |LogicExpression|]] [RULE |EOL|] [LABEL body [RULE |Block|]] [RULE |END|]]]] :peg.rules ; ForStatement
-make "peg.rules lput [SEQ [[RULE |FOREVER|] [RULE |EOL|] [RULE |Block|] [RULE |END|]]] :peg.rules ; ForeverStatement
-make "peg.rules lput [SEQ [[RULE |REPEAT|] [RULE |UNTIL|] [RULE |LogicExpression|] [RULE |EOL|] [RULE |Block|] [RULE |END|]]] :peg.rules ; RepeatUntilStatement
-make "peg.rules lput [ALT [[SEQ [[RULE |SET|] [RULE |Name|] [RULE |TO|] [RULE |LogicExpression|]]] [SEQ [[RULE |CHANGE|] [RULE |Name|] [RULE |BY|] [RULE |LogicExpression|]]]]] :peg.rules ; VariableStatement
-make "peg.rules lput [SEQ [[RULE |REPORT|] [RULE |LogicExpression|]]] :peg.rules ; ReportStatement
-make "peg.rules lput [SEQ [[RULE |STOP|] [OPT [ALT [[SEQ [[RULE |THIS|] [RULE |SCRIPT|]]] [RULE |ALL|]]]]]] :peg.rules ; StopStatement
-make "peg.rules lput [ACT [BUILD |move| [FIELD distance LABEL distance]] [SEQ [[RULE |MOVE|] [LABEL distance [RULE |LogicExpression|]] [RULE |STEPS|]]]] :peg.rules ; MoveStatement
-make "peg.rules lput [ACT [BUILD |turn| [FIELD direction LABEL direction] [FIELD angle LABEL angle]] [SEQ [[LABEL direction [ALT [[ACT [CONST |right|] [SEQ [[RULE |TURN|] [RULE |RIGHT|]]]] [ACT [CONST |left|] [SEQ [[RULE |TURN|] [RULE |LEFT|]]]] [ACT [CONST |right|] [RULE |RIGHT|]] [ACT [CONST |left|] [RULE |LEFT|]]]]] [LABEL angle [RULE |Angle|]]]]] :peg.rules ; TurnStatement
-make "peg.rules lput [ALT [[ACT [BUILD |angle| [FIELD amount LABEL amount] [FIELD unit CONST |turn|]] [SEQ [[LABEL amount [RULE |SpokenFraction|]] [RULE |TURN|]]]] [ACT [BUILD |angle| [FIELD amount LABEL amount] [FIELD unit CONST |degrees|]] [SEQ [[LABEL amount [RULE |LogicExpression|]] [RULE |DEGREES|]]]]]] :peg.rules ; Angle
-make "peg.rules lput [ALT [[ACT [CONST 0.25] [SEQ [[RULE |ONE|] [RULE |QUARTER|]]]] [ACT [CONST 0.5] [SEQ [[RULE |ONE|] [RULE |HALF|]]]] [ACT [CONST 0.3333333333333333] [SEQ [[RULE |ONE|] [RULE |THIRD|]]]] [ACT [CONST 1] [SEQ [[RULE |ONE|] [RULE |FULL|]]]] [ACT [CONST 0.75] [SEQ [[RULE |THREE|] [RULE |QUARTERS|]]]]]] :peg.rules ; SpokenFraction
-make "peg.rules lput [SEQ [[RULE |SAY|] [RULE |LogicExpression|] [OPT [SEQ [[RULE |FOR|] [RULE |LogicExpression|] [RULE |SECONDS|]]]]]] :peg.rules ; SayStatement
-make "peg.rules lput [SEQ [[RULE |Name|] [RULE |CallInputs|]]] :peg.rules ; CustomCommand
-make "peg.rules lput [SEQ [[RULE |Name|] [RULE |FirstCallSlot|] [STAR [RULE |WithCallSlot|]]]] :peg.rules ; CustomCall
-make "peg.rules lput [OPT [SEQ [[RULE |FirstCallSlot|] [STAR [RULE |WithCallSlot|]]]]] :peg.rules ; CallInputs
-make "peg.rules lput [SEQ [[ALT [[RULE |OF|] [RULE |IN|] [RULE |UPTO|]]] [RULE |CallSlotValue|]]] :peg.rules ; FirstCallSlot
-make "peg.rules lput [SEQ [[RULE |WITH|] [RULE |CallSlotValue|]]] :peg.rules ; WithCallSlot
-make "peg.rules lput [ALT [[RULE |NamedCallSlot|] [RULE |Primary|]]] :peg.rules ; CallSlotValue
-make "peg.rules lput [SEQ [[RULE |Identifier|] [RULE |_|] [RULE |Primary|]]] :peg.rules ; NamedCallSlot
-make "peg.rules lput [ACT [FOLD head tail] [SEQ [[LABEL head [RULE |Relation|]] [LABEL tail [STAR [ALT [[ACT [RAW] [SEQ [[RULE |AND|] [LABEL right [RULE |Relation|]]]]] [ACT [RAW] [SEQ [[RULE |OR|] [LABEL right [RULE |Relation|]]]]]]]]]]]] :peg.rules ; LogicExpression
-make "peg.rules lput [ACT [OPTIONALBINARY left tail] [SEQ [[LABEL left [RULE |AddExpression|]] [LABEL tail [OPT [ACT [PAIR op right] [SEQ [[LABEL op [ALT [[RULE |EQUALS|] [RULE |LESS_THAN|] [RULE |GREATER_THAN|] [RULE |NOT_EQUAL|]]]] [LABEL right [RULE |AddExpression|]]]]]]]]]] :peg.rules ; Relation
-make "peg.rules lput [ACT [FOLD head tail] [SEQ [[LABEL head [RULE |MultiplyExpression|]] [LABEL tail [STAR [ACT [PAIR op right] [SEQ [[LABEL op [ALT [[RULE |PLUS|] [RULE |MINUS|]]]] [LABEL right [RULE |MultiplyExpression|]]]]]]]]]] :peg.rules ; AddExpression
-make "peg.rules lput [ACT [FOLD head tail] [SEQ [[LABEL head [RULE |Primary|]] [LABEL tail [STAR [ACT [PAIR op right] [SEQ [[LABEL op [ALT [[RULE |TIMES|] [RULE |DIVIDED_BY|] [RULE |MOD|]]]] [LABEL right [RULE |Primary|]]]]]]]]]] :peg.rules ; MultiplyExpression
-make "peg.rules lput [ALT [[RULE |Number|] [RULE |LiteralText|] [RULE |ListExpression|] [RULE |HigherOrderExpression|] [RULE |RingExpression|] [RULE |CustomCall|] [RULE |VariableReference|]]] :peg.rules ; Primary
-make "peg.rules lput [ACT [NUMBER value] [SEQ [[LABEL value [TEXT [PLUS [CLASS FALSE [[48 57]]]]]] [RULE |_|]]]] :peg.rules ; Number
-make "peg.rules lput [ACT [RAW] [SEQ [[RULE |TEXT|] [LABEL value [TEXT [PLUS [SEQ [[NOT [RULE |EndTextMarker|]] [NOT [RULE |EOL|]] [ANY]]]]]] [RULE |EndText|]]]] :peg.rules ; LiteralText
-make "peg.rules lput [SEQ [[RULE |LIST|] [OPT [SEQ [[RULE |LogicExpression|] [STAR [SEQ [[RULE |NEXT|] [RULE |LogicExpression|]]]]]]] [RULE |END|]]] :peg.rules ; ListExpression
-make "peg.rules lput [SEQ [[ALT [[SEQ [[RULE |KEEP|] [RULE |ITEMS|]]] [RULE |MAP|] [SEQ [[RULE |COMBINE|] [RULE |WITH|]]]]] [RULE |RingExpression|] [RULE |FROM|] [RULE |LogicExpression|]]] :peg.rules ; HigherOrderExpression
-make "peg.rules lput [SEQ [[RULE |RING|] [ALT [[SEQ [[RULE |EOL|] [RULE |Block|]]] [RULE |LogicExpression|]]] [RULE |END|]]] :peg.rules ; RingExpression
-make "peg.rules lput [ACT [RAW] [SEQ [[LABEL prefix [OPT [RULE |THE|]]] [LABEL name [RULE |Name|]]]]] :peg.rules ; VariableReference
-make "peg.rules lput [ACT [RAW] [SEQ [[LABEL first [RULE |NameWord|]] [LABEL rest [STAR [ACT [RET word] [SEQ [[RULE |_|] [LABEL word [RULE |NameWord|]]]]]]] [RULE |_|]]]] :peg.rules ; Name
-make "peg.rules lput [ACT [RET value] [SEQ [[NOT [RULE |ReservedWord|]] [LABEL value [RULE |Identifier|]]]]] :peg.rules ; NameWord
-make "peg.rules lput [TEXT [SEQ [[RULE |WordStart|] [STAR [RULE |WordContinue|]]]]] :peg.rules ; Identifier
-make "peg.rules lput [CLASS FALSE [[65 90] [95 95] [97 122] [128 65535]]] :peg.rules ; WordStart
-make "peg.rules lput [CLASS FALSE [[48 57] [65 90] [95 95] [97 122] [128 65535]]] :peg.rules ; WordContinue
-make "peg.rules lput [CLASS FALSE [[48 57] [65 90] [95 95] [97 122] [128 65535]]] :peg.rules ; WordCharacter
-make "peg.rules lput [SEQ [[ALT [[LIT |all|] [LIT |and|] [LIT |by|] [LIT |change|] [LIT |clicked|] [LIT |combine|] [LIT |degrees|] [LIT |divided|] [LIT |else|] [LIT |end|] [LIT |equals|] [LIT |flag|] [LIT |for|] [LIT |forever|] [LIT |from|] [LIT |full|] [LIT |greater|] [LIT |green|] [LIT |half|] [LIT |if|] [LIT |in|] [LIT |items|] [LIT |keep|] [LIT |key|] [LIT |left|] [LIT |less|] [LIT |list|] [LIT |map|] [LIT |minus|] [LIT |mod|] [LIT |move|] [LIT |next|] [LIT |not|] [LIT |of|] [LIT |one|] [LIT |or|] [LIT |plus|] [LIT |pressed|] [LIT |quarter|] [LIT |quarters|] [LIT |repeat|] [LIT |report|] [LIT |right|] [LIT |ring|] [LIT |say|] [LIT |script|] [LIT |seconds|] [LIT |set|] [LIT |sprite|] [LIT |steps|] [LIT |stop|] [LIT |text|] [LIT |than|] [LIT |the|] [LIT |third|] [LIT |this|] [LIT |three|] [LIT |times|] [LIT |to|] [LIT |turn|] [LIT |until|] [LIT |up|] [LIT |when|] [LIT |with|]]] [NOT [RULE |WordCharacter|]]]] :peg.rules ; ReservedWord
-make "peg.rules lput [SEQ [[LIT |all|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; ALL
-make "peg.rules lput [ACT [CONST |and|] [SEQ [[LIT |and|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; AND
-make "peg.rules lput [SEQ [[LIT |by|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; BY
-make "peg.rules lput [SEQ [[LIT |change|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; CHANGE
-make "peg.rules lput [SEQ [[LIT |clicked|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; CLICKED
-make "peg.rules lput [SEQ [[LIT |combine|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; COMBINE
-make "peg.rules lput [SEQ [[LIT |degrees|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; DEGREES
-make "peg.rules lput [ACT [CONST |divided by|] [SEQ [[LIT |divided|] [RULE |_|] [LIT |by|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; DIVIDED_BY
-make "peg.rules lput [SEQ [[RULE |_|] [LIT |else|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; ELSE
-make "peg.rules lput [SEQ [[RULE |_|] [LIT |end|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; END
-make "peg.rules lput [ACT [CONST |equals|] [SEQ [[LIT |equals|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; EQUALS
-make "peg.rules lput [SEQ [[LIT |flag|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; FLAG
-make "peg.rules lput [SEQ [[LIT |for|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; FOR
-make "peg.rules lput [SEQ [[LIT |forever|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; FOREVER
-make "peg.rules lput [SEQ [[LIT |from|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; FROM
-make "peg.rules lput [SEQ [[LIT |full|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; FULL
-make "peg.rules lput [ACT [CONST |greater than|] [SEQ [[LIT |greater|] [RULE |_|] [LIT |than|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; GREATER_THAN
-make "peg.rules lput [SEQ [[LIT |green|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; GREEN
-make "peg.rules lput [SEQ [[LIT |half|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; HALF
-make "peg.rules lput [SEQ [[LIT |if|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; IF
-make "peg.rules lput [SEQ [[LIT |in|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; IN
-make "peg.rules lput [SEQ [[LIT |items|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; ITEMS
-make "peg.rules lput [SEQ [[LIT |keep|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; KEEP
-make "peg.rules lput [SEQ [[LIT |key|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; KEY
-make "peg.rules lput [SEQ [[LIT |left|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; LEFT
-make "peg.rules lput [ACT [CONST |less than|] [SEQ [[LIT |less|] [RULE |_|] [LIT |than|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; LESS_THAN
-make "peg.rules lput [SEQ [[LIT |list|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; LIST
-make "peg.rules lput [SEQ [[LIT |map|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; MAP
-make "peg.rules lput [ACT [CONST |minus|] [SEQ [[LIT |minus|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; MINUS
-make "peg.rules lput [ACT [CONST |mod|] [SEQ [[LIT |mod|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; MOD
-make "peg.rules lput [SEQ [[LIT |move|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; MOVE
-make "peg.rules lput [SEQ [[LIT |next|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; NEXT
-make "peg.rules lput [ACT [CONST |not equal to|] [SEQ [[LIT |not|] [RULE |_|] [LIT |equal|] [RULE |_|] [LIT |to|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; NOT_EQUAL
-make "peg.rules lput [SEQ [[LIT |of|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; OF
-make "peg.rules lput [SEQ [[LIT |one|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; ONE
-make "peg.rules lput [ACT [CONST |or|] [SEQ [[LIT |or|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; OR
-make "peg.rules lput [ACT [CONST |plus|] [SEQ [[LIT |plus|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; PLUS
-make "peg.rules lput [SEQ [[LIT |pressed|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; PRESSED
-make "peg.rules lput [SEQ [[LIT |quarter|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; QUARTER
-make "peg.rules lput [SEQ [[LIT |quarters|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; QUARTERS
-make "peg.rules lput [SEQ [[LIT |repeat|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; REPEAT
-make "peg.rules lput [SEQ [[LIT |report|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; REPORT
-make "peg.rules lput [SEQ [[LIT |right|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; RIGHT
-make "peg.rules lput [SEQ [[LIT |ring|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; RING
-make "peg.rules lput [SEQ [[LIT |say|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; SAY
-make "peg.rules lput [SEQ [[LIT |script|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; SCRIPT
-make "peg.rules lput [SEQ [[LIT |seconds|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; SECONDS
-make "peg.rules lput [SEQ [[LIT |set|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; SET
-make "peg.rules lput [SEQ [[LIT |sprite|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; SPRITE
-make "peg.rules lput [SEQ [[LIT |steps|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; STEPS
-make "peg.rules lput [SEQ [[LIT |stop|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; STOP
-make "peg.rules lput [SEQ [[LIT |text|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; TEXT
-make "peg.rules lput [SEQ [[LIT |the|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; THE
-make "peg.rules lput [SEQ [[LIT |third|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; THIRD
-make "peg.rules lput [SEQ [[LIT |this|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; THIS
-make "peg.rules lput [SEQ [[LIT |three|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; THREE
-make "peg.rules lput [ACT [CONST |times|] [SEQ [[LIT |times|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]] :peg.rules ; TIMES
-make "peg.rules lput [SEQ [[LIT |to|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; TO
-make "peg.rules lput [SEQ [[LIT |turn|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; TURN
-make "peg.rules lput [SEQ [[LIT |until|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; UNTIL
-make "peg.rules lput [SEQ [[LIT |up|] [RULE |_|] [LIT |to|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; UPTO
-make "peg.rules lput [SEQ [[LIT |when|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; WHEN
-make "peg.rules lput [SEQ [[LIT |with|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; WITH
-make "peg.rules lput [SEQ [[LIT |end|] [NOT [RULE |WordCharacter|]] [RULE |_|] [LIT |text|] [NOT [RULE |WordCharacter|]] [RULE |_|]]] :peg.rules ; EndText
-make "peg.rules lput [SEQ [[LIT |end|] [NOT [RULE |WordCharacter|]] [PLUS [CLASS FALSE [[32 32] [9 9]]]] [LIT |text|] [NOT [RULE |WordCharacter|]]]] :peg.rules ; EndTextMarker
-make "peg.rules lput [STAR [CLASS FALSE [[32 32] [9 9]]]] :peg.rules ; _
-make "peg.rules lput [SEQ [[RULE |_|] [ALT [[CHARS [13 10]] [CLASS FALSE [[10 10] [13 13]]]]]]] :peg.rules ; EOL
+make "peg.grammar.procedures [peg.rule.Program peg.rule.ScriptOrDefinition peg.rule.HatScript peg.rule.HatEvent peg.rule.CustomDefinition peg.rule.CustomHeader peg.rule.FirstDefinitionSlot peg.rule.WithDefinitionSlot peg.rule.Block peg.rule.Statement peg.rule.StatementCore peg.rule.ControlStatement peg.rule.IfStatement peg.rule.RepeatStatement peg.rule.ForStatement peg.rule.ForeverStatement peg.rule.RepeatUntilStatement peg.rule.VariableStatement peg.rule.ReportStatement peg.rule.StopStatement peg.rule.MoveStatement peg.rule.TurnStatement peg.rule.Angle peg.rule.SpokenFraction peg.rule.SayStatement peg.rule.CustomCommand peg.rule.CustomCall peg.rule.CallInputs peg.rule.FirstCallSlot peg.rule.WithCallSlot peg.rule.CallSlotValue peg.rule.NamedCallSlot peg.rule.LogicExpression peg.rule.Relation peg.rule.AddExpression peg.rule.MultiplyExpression peg.rule.Primary peg.rule.Number peg.rule.LiteralText peg.rule.ListExpression peg.rule.HigherOrderExpression peg.rule.RingExpression peg.rule.VariableReference peg.rule.Name peg.rule.NameWord peg.rule.Identifier peg.rule.WordStart peg.rule.WordContinue peg.rule.WordCharacter peg.rule.ReservedWord peg.rule.ALL peg.rule.AND peg.rule.BY peg.rule.CHANGE peg.rule.CLICKED peg.rule.COMBINE peg.rule.DEGREES peg.rule.DIVIDED_BY peg.rule.ELSE peg.rule.END peg.rule.EQUALS peg.rule.FLAG peg.rule.FOR peg.rule.FOREVER peg.rule.FROM peg.rule.FULL peg.rule.GREATER_THAN peg.rule.GREEN peg.rule.HALF peg.rule.IF peg.rule.IN peg.rule.ITEMS peg.rule.KEEP peg.rule.KEY peg.rule.LEFT peg.rule.LESS_THAN peg.rule.LIST peg.rule.MAP peg.rule.MINUS peg.rule.MOD peg.rule.MOVE peg.rule.NEXT peg.rule.NOT_EQUAL peg.rule.OF peg.rule.ONE peg.rule.OR peg.rule.PLUS peg.rule.PRESSED peg.rule.QUARTER peg.rule.QUARTERS peg.rule.REPEAT peg.rule.REPORT peg.rule.RIGHT peg.rule.RING peg.rule.SAY peg.rule.SCRIPT peg.rule.SECONDS peg.rule.SET peg.rule.SPRITE peg.rule.STEPS peg.rule.STOP peg.rule.TEXT peg.rule.THE peg.rule.THIRD peg.rule.THIS peg.rule.THREE peg.rule.TIMES peg.rule.TO peg.rule.TURN peg.rule.UNTIL peg.rule.UPTO peg.rule.WHEN peg.rule.WITH peg.rule.EndText peg.rule.EndTextMarker peg.rule._ peg.rule.EOL]
 
-to peg.rule.index :name
-  localmake "index 1
-  while [:index <= count :peg.rule.names] [
-    if equalp :name item :index :peg.rule.names [output :index - 1]
-    make "index :index + 1
-  ]
-  output -1
+to peg.rule.Program
+  output [ACT [RET scripts] [SEQ [[STAR [RULE |EOL|]] [LABEL scripts [STAR [ACT [RET script] [SEQ [[LABEL script [RULE |ScriptOrDefinition|]] [STAR [RULE |EOL|]]]]]]] [NOT [ANY]]]]]
+end
+
+to peg.rule.ScriptOrDefinition
+  output [ALT [[RULE |HatScript|] [RULE |CustomDefinition|]]]
+end
+
+to peg.rule.HatScript
+  output [ACT [BUILD |hatScript| [FIELD event LABEL event] [FIELD body LABEL body]] [SEQ [[RULE |WHEN|] [LABEL event [RULE |HatEvent|]] [RULE |EOL|] [LABEL body [RULE |Block|]] [RULE |END|]]]]
+end
+
+to peg.rule.HatEvent
+  output [ALT [[ACT [BUILD |greenFlag|] [SEQ [[RULE |GREEN|] [RULE |FLAG|] [RULE |CLICKED|]]]] [ACT [BUILD |keyPressed| [FIELD name LABEL name]] [SEQ [[RULE |KEY|] [LABEL name [RULE |Name|]] [RULE |PRESSED|]]]] [ACT [BUILD |spriteClicked|] [SEQ [[RULE |THIS|] [RULE |SPRITE|] [RULE |CLICKED|]]]]]]
+end
+
+to peg.rule.CustomDefinition
+  output [SEQ [[RULE |TO|] [OPT [RULE |REPORT|]] [RULE |CustomHeader|] [RULE |EOL|] [RULE |Block|] [RULE |END|]]]
+end
+
+to peg.rule.CustomHeader
+  output [SEQ [[RULE |Name|] [OPT [SEQ [[RULE |FirstDefinitionSlot|] [STAR [RULE |WithDefinitionSlot|]]]]]]]
+end
+
+to peg.rule.FirstDefinitionSlot
+  output [SEQ [[ALT [[RULE |OF|] [RULE |IN|] [RULE |UPTO|]]] [RULE |Identifier|] [RULE |_|]]]
+end
+
+to peg.rule.WithDefinitionSlot
+  output [SEQ [[RULE |WITH|] [RULE |Identifier|] [RULE |_|]]]
+end
+
+to peg.rule.Block
+  output [ACT [RET statements] [LABEL statements [STAR [ACT [RET statement] [SEQ [[LABEL statement [RULE |Statement|]] [PLUS [RULE |EOL|]]]]]]]]
+end
+
+to peg.rule.Statement
+  output [ACT [RET statement] [SEQ [[RULE |_|] [LABEL statement [RULE |StatementCore|]]]]]
+end
+
+to peg.rule.StatementCore
+  output [ALT [[RULE |ControlStatement|] [RULE |VariableStatement|] [RULE |ReportStatement|] [RULE |StopStatement|] [RULE |MoveStatement|] [RULE |TurnStatement|] [RULE |SayStatement|] [RULE |CustomCommand|]]]
+end
+
+to peg.rule.ControlStatement
+  output [ALT [[RULE |IfStatement|] [RULE |RepeatStatement|] [RULE |ForStatement|] [RULE |ForeverStatement|] [RULE |RepeatUntilStatement|]]]
+end
+
+to peg.rule.IfStatement
+  output [SEQ [[RULE |IF|] [RULE |LogicExpression|] [RULE |EOL|] [RULE |Block|] [STAR [SEQ [[RULE |ELSE|] [RULE |IF|] [RULE |LogicExpression|] [RULE |EOL|] [RULE |Block|]]]] [OPT [SEQ [[RULE |ELSE|] [RULE |EOL|] [RULE |Block|]]]] [RULE |END|]]]
+end
+
+to peg.rule.RepeatStatement
+  output [ACT [BUILD |repeat| [FIELD count LABEL count] [FIELD body LABEL body]] [SEQ [[RULE |REPEAT|] [LABEL count [RULE |LogicExpression|]] [RULE |EOL|] [LABEL body [RULE |Block|]] [RULE |END|]]]]
+end
+
+to peg.rule.ForStatement
+  output [ACT [BUILD |for| [FIELD variable LABEL variable] [FIELD start LABEL start] [FIELD end LABEL end] [FIELD body LABEL body]] [SEQ [[RULE |FOR|] [LABEL variable [RULE |Name|]] [RULE |FROM|] [LABEL start [RULE |LogicExpression|]] [RULE |TO|] [LABEL end [RULE |LogicExpression|]] [RULE |EOL|] [LABEL body [RULE |Block|]] [RULE |END|]]]]
+end
+
+to peg.rule.ForeverStatement
+  output [SEQ [[RULE |FOREVER|] [RULE |EOL|] [RULE |Block|] [RULE |END|]]]
+end
+
+to peg.rule.RepeatUntilStatement
+  output [SEQ [[RULE |REPEAT|] [RULE |UNTIL|] [RULE |LogicExpression|] [RULE |EOL|] [RULE |Block|] [RULE |END|]]]
+end
+
+to peg.rule.VariableStatement
+  output [ALT [[SEQ [[RULE |SET|] [RULE |Name|] [RULE |TO|] [RULE |LogicExpression|]]] [SEQ [[RULE |CHANGE|] [RULE |Name|] [RULE |BY|] [RULE |LogicExpression|]]]]]
+end
+
+to peg.rule.ReportStatement
+  output [SEQ [[RULE |REPORT|] [RULE |LogicExpression|]]]
+end
+
+to peg.rule.StopStatement
+  output [SEQ [[RULE |STOP|] [OPT [ALT [[SEQ [[RULE |THIS|] [RULE |SCRIPT|]]] [RULE |ALL|]]]]]]
+end
+
+to peg.rule.MoveStatement
+  output [ACT [BUILD |move| [FIELD distance LABEL distance]] [SEQ [[RULE |MOVE|] [LABEL distance [RULE |LogicExpression|]] [RULE |STEPS|]]]]
+end
+
+to peg.rule.TurnStatement
+  output [ACT [BUILD |turn| [FIELD direction LABEL direction] [FIELD angle LABEL angle]] [SEQ [[LABEL direction [ALT [[ACT [CONST |right|] [SEQ [[RULE |TURN|] [RULE |RIGHT|]]]] [ACT [CONST |left|] [SEQ [[RULE |TURN|] [RULE |LEFT|]]]] [ACT [CONST |right|] [RULE |RIGHT|]] [ACT [CONST |left|] [RULE |LEFT|]]]]] [LABEL angle [RULE |Angle|]]]]]
+end
+
+to peg.rule.Angle
+  output [ALT [[ACT [BUILD |angle| [FIELD amount LABEL amount] [FIELD unit CONST |turn|]] [SEQ [[LABEL amount [RULE |SpokenFraction|]] [RULE |TURN|]]]] [ACT [BUILD |angle| [FIELD amount LABEL amount] [FIELD unit CONST |degrees|]] [SEQ [[LABEL amount [RULE |LogicExpression|]] [RULE |DEGREES|]]]]]]
+end
+
+to peg.rule.SpokenFraction
+  output [ALT [[ACT [CONST 0.25] [SEQ [[RULE |ONE|] [RULE |QUARTER|]]]] [ACT [CONST 0.5] [SEQ [[RULE |ONE|] [RULE |HALF|]]]] [ACT [CONST 0.3333333333333333] [SEQ [[RULE |ONE|] [RULE |THIRD|]]]] [ACT [CONST 1] [SEQ [[RULE |ONE|] [RULE |FULL|]]]] [ACT [CONST 0.75] [SEQ [[RULE |THREE|] [RULE |QUARTERS|]]]]]]
+end
+
+to peg.rule.SayStatement
+  output [SEQ [[RULE |SAY|] [RULE |LogicExpression|] [OPT [SEQ [[RULE |FOR|] [RULE |LogicExpression|] [RULE |SECONDS|]]]]]]
+end
+
+to peg.rule.CustomCommand
+  output [SEQ [[RULE |Name|] [RULE |CallInputs|]]]
+end
+
+to peg.rule.CustomCall
+  output [SEQ [[RULE |Name|] [RULE |FirstCallSlot|] [STAR [RULE |WithCallSlot|]]]]
+end
+
+to peg.rule.CallInputs
+  output [OPT [SEQ [[RULE |FirstCallSlot|] [STAR [RULE |WithCallSlot|]]]]]
+end
+
+to peg.rule.FirstCallSlot
+  output [SEQ [[ALT [[RULE |OF|] [RULE |IN|] [RULE |UPTO|]]] [RULE |CallSlotValue|]]]
+end
+
+to peg.rule.WithCallSlot
+  output [SEQ [[RULE |WITH|] [RULE |CallSlotValue|]]]
+end
+
+to peg.rule.CallSlotValue
+  output [ALT [[RULE |NamedCallSlot|] [RULE |Primary|]]]
+end
+
+to peg.rule.NamedCallSlot
+  output [SEQ [[RULE |Identifier|] [RULE |_|] [RULE |Primary|]]]
+end
+
+to peg.rule.LogicExpression
+  output [ACT [FOLD head tail] [SEQ [[LABEL head [RULE |Relation|]] [LABEL tail [STAR [ALT [[ACT [RAW] [SEQ [[RULE |AND|] [LABEL right [RULE |Relation|]]]]] [ACT [RAW] [SEQ [[RULE |OR|] [LABEL right [RULE |Relation|]]]]]]]]]]]]
+end
+
+to peg.rule.Relation
+  output [ACT [OPTIONALBINARY left tail] [SEQ [[LABEL left [RULE |AddExpression|]] [LABEL tail [OPT [ACT [PAIR op right] [SEQ [[LABEL op [ALT [[RULE |EQUALS|] [RULE |LESS_THAN|] [RULE |GREATER_THAN|] [RULE |NOT_EQUAL|]]]] [LABEL right [RULE |AddExpression|]]]]]]]]]]
+end
+
+to peg.rule.AddExpression
+  output [ACT [FOLD head tail] [SEQ [[LABEL head [RULE |MultiplyExpression|]] [LABEL tail [STAR [ACT [PAIR op right] [SEQ [[LABEL op [ALT [[RULE |PLUS|] [RULE |MINUS|]]]] [LABEL right [RULE |MultiplyExpression|]]]]]]]]]]
+end
+
+to peg.rule.MultiplyExpression
+  output [ACT [FOLD head tail] [SEQ [[LABEL head [RULE |Primary|]] [LABEL tail [STAR [ACT [PAIR op right] [SEQ [[LABEL op [ALT [[RULE |TIMES|] [RULE |DIVIDED_BY|] [RULE |MOD|]]]] [LABEL right [RULE |Primary|]]]]]]]]]]
+end
+
+to peg.rule.Primary
+  output [ALT [[RULE |Number|] [RULE |LiteralText|] [RULE |ListExpression|] [RULE |HigherOrderExpression|] [RULE |RingExpression|] [RULE |CustomCall|] [RULE |VariableReference|]]]
+end
+
+to peg.rule.Number
+  output [ACT [NUMBER value] [SEQ [[LABEL value [TEXT [PLUS [CLASS FALSE [[48 57]]]]]] [RULE |_|]]]]
+end
+
+to peg.rule.LiteralText
+  output [ACT [RAW] [SEQ [[RULE |TEXT|] [LABEL value [TEXT [PLUS [SEQ [[NOT [RULE |EndTextMarker|]] [NOT [RULE |EOL|]] [ANY]]]]]] [RULE |EndText|]]]]
+end
+
+to peg.rule.ListExpression
+  output [SEQ [[RULE |LIST|] [OPT [SEQ [[RULE |LogicExpression|] [STAR [SEQ [[RULE |NEXT|] [RULE |LogicExpression|]]]]]]] [RULE |END|]]]
+end
+
+to peg.rule.HigherOrderExpression
+  output [SEQ [[ALT [[SEQ [[RULE |KEEP|] [RULE |ITEMS|]]] [RULE |MAP|] [SEQ [[RULE |COMBINE|] [RULE |WITH|]]]]] [RULE |RingExpression|] [RULE |FROM|] [RULE |LogicExpression|]]]
+end
+
+to peg.rule.RingExpression
+  output [SEQ [[RULE |RING|] [ALT [[SEQ [[RULE |EOL|] [RULE |Block|]]] [RULE |LogicExpression|]]] [RULE |END|]]]
+end
+
+to peg.rule.VariableReference
+  output [ACT [RAW] [SEQ [[LABEL prefix [OPT [RULE |THE|]]] [LABEL name [RULE |Name|]]]]]
+end
+
+to peg.rule.Name
+  output [ACT [RAW] [SEQ [[LABEL first [RULE |NameWord|]] [LABEL rest [STAR [ACT [RET word] [SEQ [[RULE |_|] [LABEL word [RULE |NameWord|]]]]]]] [RULE |_|]]]]
+end
+
+to peg.rule.NameWord
+  output [ACT [RET value] [SEQ [[NOT [RULE |ReservedWord|]] [LABEL value [RULE |Identifier|]]]]]
+end
+
+to peg.rule.Identifier
+  output [TEXT [SEQ [[RULE |WordStart|] [STAR [RULE |WordContinue|]]]]]
+end
+
+to peg.rule.WordStart
+  output [CLASS FALSE [[65 90] [95 95] [97 122] [128 65535]]]
+end
+
+to peg.rule.WordContinue
+  output [CLASS FALSE [[48 57] [65 90] [95 95] [97 122] [128 65535]]]
+end
+
+to peg.rule.WordCharacter
+  output [CLASS FALSE [[48 57] [65 90] [95 95] [97 122] [128 65535]]]
+end
+
+to peg.rule.ReservedWord
+  output [SEQ [[ALT [[LIT |all|] [LIT |and|] [LIT |by|] [LIT |change|] [LIT |clicked|] [LIT |combine|] [LIT |degrees|] [LIT |divided|] [LIT |else|] [LIT |end|] [LIT |equals|] [LIT |flag|] [LIT |for|] [LIT |forever|] [LIT |from|] [LIT |full|] [LIT |greater|] [LIT |green|] [LIT |half|] [LIT |if|] [LIT |in|] [LIT |items|] [LIT |keep|] [LIT |key|] [LIT |left|] [LIT |less|] [LIT |list|] [LIT |map|] [LIT |minus|] [LIT |mod|] [LIT |move|] [LIT |next|] [LIT |not|] [LIT |of|] [LIT |one|] [LIT |or|] [LIT |plus|] [LIT |pressed|] [LIT |quarter|] [LIT |quarters|] [LIT |repeat|] [LIT |report|] [LIT |right|] [LIT |ring|] [LIT |say|] [LIT |script|] [LIT |seconds|] [LIT |set|] [LIT |sprite|] [LIT |steps|] [LIT |stop|] [LIT |text|] [LIT |than|] [LIT |the|] [LIT |third|] [LIT |this|] [LIT |three|] [LIT |times|] [LIT |to|] [LIT |turn|] [LIT |until|] [LIT |up|] [LIT |when|] [LIT |with|]]] [NOT [RULE |WordCharacter|]]]]
+end
+
+to peg.rule.ALL
+  output [SEQ [[LIT |all|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.AND
+  output [ACT [CONST |and|] [SEQ [[LIT |and|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]]
+end
+
+to peg.rule.BY
+  output [SEQ [[LIT |by|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.CHANGE
+  output [SEQ [[LIT |change|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.CLICKED
+  output [SEQ [[LIT |clicked|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.COMBINE
+  output [SEQ [[LIT |combine|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.DEGREES
+  output [SEQ [[LIT |degrees|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.DIVIDED_BY
+  output [ACT [CONST |divided by|] [SEQ [[LIT |divided|] [RULE |_|] [LIT |by|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]]
+end
+
+to peg.rule.ELSE
+  output [SEQ [[RULE |_|] [LIT |else|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.END
+  output [SEQ [[RULE |_|] [LIT |end|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.EQUALS
+  output [ACT [CONST |equals|] [SEQ [[LIT |equals|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]]
+end
+
+to peg.rule.FLAG
+  output [SEQ [[LIT |flag|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.FOR
+  output [SEQ [[LIT |for|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.FOREVER
+  output [SEQ [[LIT |forever|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.FROM
+  output [SEQ [[LIT |from|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.FULL
+  output [SEQ [[LIT |full|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.GREATER_THAN
+  output [ACT [CONST |greater than|] [SEQ [[LIT |greater|] [RULE |_|] [LIT |than|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]]
+end
+
+to peg.rule.GREEN
+  output [SEQ [[LIT |green|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.HALF
+  output [SEQ [[LIT |half|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.IF
+  output [SEQ [[LIT |if|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.IN
+  output [SEQ [[LIT |in|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.ITEMS
+  output [SEQ [[LIT |items|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.KEEP
+  output [SEQ [[LIT |keep|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.KEY
+  output [SEQ [[LIT |key|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.LEFT
+  output [SEQ [[LIT |left|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.LESS_THAN
+  output [ACT [CONST |less than|] [SEQ [[LIT |less|] [RULE |_|] [LIT |than|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]]
+end
+
+to peg.rule.LIST
+  output [SEQ [[LIT |list|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.MAP
+  output [SEQ [[LIT |map|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.MINUS
+  output [ACT [CONST |minus|] [SEQ [[LIT |minus|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]]
+end
+
+to peg.rule.MOD
+  output [ACT [CONST |mod|] [SEQ [[LIT |mod|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]]
+end
+
+to peg.rule.MOVE
+  output [SEQ [[LIT |move|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.NEXT
+  output [SEQ [[LIT |next|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.NOT_EQUAL
+  output [ACT [CONST |not equal to|] [SEQ [[LIT |not|] [RULE |_|] [LIT |equal|] [RULE |_|] [LIT |to|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]]
+end
+
+to peg.rule.OF
+  output [SEQ [[LIT |of|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.ONE
+  output [SEQ [[LIT |one|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.OR
+  output [ACT [CONST |or|] [SEQ [[LIT |or|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]]
+end
+
+to peg.rule.PLUS
+  output [ACT [CONST |plus|] [SEQ [[LIT |plus|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]]
+end
+
+to peg.rule.PRESSED
+  output [SEQ [[LIT |pressed|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.QUARTER
+  output [SEQ [[LIT |quarter|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.QUARTERS
+  output [SEQ [[LIT |quarters|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.REPEAT
+  output [SEQ [[LIT |repeat|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.REPORT
+  output [SEQ [[LIT |report|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.RIGHT
+  output [SEQ [[LIT |right|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.RING
+  output [SEQ [[LIT |ring|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.SAY
+  output [SEQ [[LIT |say|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.SCRIPT
+  output [SEQ [[LIT |script|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.SECONDS
+  output [SEQ [[LIT |seconds|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.SET
+  output [SEQ [[LIT |set|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.SPRITE
+  output [SEQ [[LIT |sprite|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.STEPS
+  output [SEQ [[LIT |steps|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.STOP
+  output [SEQ [[LIT |stop|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.TEXT
+  output [SEQ [[LIT |text|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.THE
+  output [SEQ [[LIT |the|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.THIRD
+  output [SEQ [[LIT |third|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.THIS
+  output [SEQ [[LIT |this|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.THREE
+  output [SEQ [[LIT |three|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.TIMES
+  output [ACT [CONST |times|] [SEQ [[LIT |times|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]]
+end
+
+to peg.rule.TO
+  output [SEQ [[LIT |to|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.TURN
+  output [SEQ [[LIT |turn|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.UNTIL
+  output [SEQ [[LIT |until|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.UPTO
+  output [SEQ [[LIT |up|] [RULE |_|] [LIT |to|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.WHEN
+  output [SEQ [[LIT |when|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.WITH
+  output [SEQ [[LIT |with|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.EndText
+  output [SEQ [[LIT |end|] [NOT [RULE |WordCharacter|]] [RULE |_|] [LIT |text|] [NOT [RULE |WordCharacter|]] [RULE |_|]]]
+end
+
+to peg.rule.EndTextMarker
+  output [SEQ [[LIT |end|] [NOT [RULE |WordCharacter|]] [PLUS [CLASS FALSE [[32 32] [9 9]]]] [LIT |text|] [NOT [RULE |WordCharacter|]]]]
+end
+
+to peg.rule._
+  output [STAR [CLASS FALSE [[32 32] [9 9]]]]
+end
+
+to peg.rule.EOL
+  output [SEQ [[RULE |_|] [ALT [[CHARS [13 10]] [CLASS FALSE [[10 10] [13 13]]]]]]]
 end
 
 to peg.yes :position :value
@@ -186,12 +527,13 @@ to peg.match :op :position
 end
 
 to peg.match.rule :name :position
-  localmake "index peg.rule.index :name
-  if lessp :index 0 [
+  localmake "rule.procedure word "peg.rule. :name
+  if not procedurep :rule.procedure [
     print (sentence "UNKNOWN.PEG.RULE :name)
     output peg.no :position
   ]
-  output peg.match item (:index + 1) :peg.rules :position
+  localmake "operation run (list :rule.procedure)
+  output peg.match :operation :position
 end
 
 to peg.match.literal :literal :position
@@ -550,5 +892,10 @@ to peg.runfile :filename
   ignore peg.run :source
 end
 
+to peg.editgrammar
+  edit (list :peg.grammar.procedures [] [])
+end
+
 print [ACCESSIBLE.SCRIPT.UCBLOGO.POC.READY]
 print [peg.runfile "tests/asv-to-xml-valid.asv]
+print [peg.editgrammar]

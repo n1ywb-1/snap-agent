@@ -321,34 +321,25 @@ function compileExpression(expression: Expression): string {
 }
 
 function runtimeSource(rules: Rule[]): string {
-  const ruleNames = rules.map((rule) => logoWord(rule.name));
+  const ruleProcedureNames = rules.map(
+    (rule) => `peg.rule.${rule.name}`,
+  );
   const compiledRules = rules.map((rule) =>
     compileExpression(rule.expression)
   );
   const generatedRules = compiledRules.map(
     (compiled, index) =>
-      `make "peg.rules lput ${compiled} :peg.rules ; ${
-        rules[index]?.name ?? `rule ${index}`
-      }`,
+      `to ${ruleProcedureNames[index]}\n  output ${compiled}\nend`,
   );
 
   return `; Generated from grammar/accessible-script.pegjs.
 ; Regenerate with: npm run generate:ucblogo
-; Edit the generated grammar table or the pure-Logo runtime below to experiment.
+; Edit a peg.rule.* procedure, or run peg.editgrammar, to experiment.
 ; Co-authored by GitHub Copilot. Scope: generated UCBLogo PEG runtime POC.
 
-make "peg.rule.names [${ruleNames.join(" ")}]
-make "peg.rules []
-${generatedRules.join("\n")}
+make "peg.grammar.procedures [${ruleProcedureNames.join(" ")}]
 
-to peg.rule.index :name
-  localmake "index 1
-  while [:index <= count :peg.rule.names] [
-    if equalp :name item :index :peg.rule.names [output :index - 1]
-    make "index :index + 1
-  ]
-  output -1
-end
+${generatedRules.join("\n\n")}
 
 to peg.yes :position :value
   output (list "YES :position :value)
@@ -404,12 +395,13 @@ to peg.match :op :position
 end
 
 to peg.match.rule :name :position
-  localmake "index peg.rule.index :name
-  if lessp :index 0 [
+  localmake "rule.procedure word "peg.rule. :name
+  if not procedurep :rule.procedure [
     print (sentence "UNKNOWN.PEG.RULE :name)
     output peg.no :position
   ]
-  output peg.match item (:index + 1) :peg.rules :position
+  localmake "operation run (list :rule.procedure)
+  output peg.match :operation :position
 end
 
 to peg.match.literal :literal :position
@@ -768,8 +760,13 @@ to peg.runfile :filename
   ignore peg.run :source
 end
 
+to peg.editgrammar
+  edit (list :peg.grammar.procedures [] [])
+end
+
 print [ACCESSIBLE.SCRIPT.UCBLOGO.POC.READY]
 print [peg.runfile "tests/asv-to-xml-valid.asv]
+print [peg.editgrammar]
 `;
 }
 
