@@ -125,7 +125,10 @@ await assert.rejects(
 );
 
 async function runExample(path: string, timeoutMs = 15_000): Promise<string> {
-  const result = await runLogo([`peg.runfile "${path}`], timeoutMs);
+  const result = await runLogo([
+    `peg.runfile "${path}`,
+    "print screenmode",
+  ], timeoutMs);
   assert.equal(result.exitCode, 0);
   assert.equal(result.stderr, "");
   assert.match(result.stdout, /PARSE\.OK/);
@@ -137,12 +140,14 @@ async function runExample(path: string, timeoutMs = 15_000): Promise<string> {
 
 const fibonacci = await runExample("examples/fibonacci.asv");
 assert.match(fibonacci, /\n55\nFINAL\.STATE 0 0 0\n/);
+assert.match(fibonacci, /\ntextscreen\n/);
 
 const fizzbuzz = await runExample("examples/fizzbuzz.asv");
 assert.match(
   fizzbuzz,
   /\n1\n2\nfizz\n4\nbuzz\nfizz\n7\n8\nfizz\nbuzz\n11\nfizz\n13\n14\nfizzbuzz\n/,
 );
+assert.match(fizzbuzz, /\ntextscreen\n/);
 
 const tree = await runExample("examples/fractal-tree.asv");
 assert.match(tree, /\bMOVE 60 state:/);
@@ -154,3 +159,4 @@ const tailCalls = await runExample(
   60_000,
 );
 assert.match(tailCalls, /\n0\nFINAL\.STATE 0 0 0\n/);
+assert.match(tailCalls, /\ntextscreen\n/);

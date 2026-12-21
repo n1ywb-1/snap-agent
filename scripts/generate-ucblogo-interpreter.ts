@@ -1110,6 +1110,7 @@ to peg.compile.definition :definition
 end
 
 to peg.runtime.move :distance
+  peg.runtime.startgraphics
   forward :distance
   make "peg.x round (:peg.x + :distance * sin :peg.heading)
   make "peg.y round (:peg.y + :distance * cos :peg.heading)
@@ -1119,6 +1120,7 @@ to peg.runtime.move :distance
 end
 
 to peg.runtime.turnright :angle
+  peg.runtime.startgraphics
   right :angle
   make "peg.heading modulo (round (:peg.heading + :angle)) 360
   print (sentence "TURN :angle [state:] ~
@@ -1127,6 +1129,7 @@ to peg.runtime.turnright :angle
 end
 
 to peg.runtime.turnleft :angle
+  peg.runtime.startgraphics
   left :angle
   make "peg.heading modulo (round (:peg.heading - :angle)) 360
   print (sentence "TURN (0 - :angle) [state:] ~
@@ -1134,7 +1137,16 @@ to peg.runtime.turnleft :angle
   wait 0
 end
 
+to peg.runtime.startgraphics
+  if :peg.graphics.started [stop]
+  clearscreen
+  pendown
+  make "peg.graphics.started "true
+end
+
 to peg.execute.program :program
+  textscreen
+  make "peg.graphics.started "false
   localmake "peg.definitions :program
   localmake "remaining :program
   while [not emptyp :remaining] [
@@ -1144,8 +1156,6 @@ to peg.execute.program :program
     ]
     make "remaining butfirst :remaining
   ]
-  clearscreen
-  pendown
   make "peg.x 0
   make "peg.y 0
   make "peg.heading 0
