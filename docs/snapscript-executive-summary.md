@@ -7,8 +7,9 @@ production implementation
 
 ![Proposed SnapScript accessible-agent interface](../mockups/snapscript-accessible-agent-ui-mockup.jpeg)
 
-*Concept mockup for discussion. The interface, confirmation flow, and live
-Snap! integration are proposed—not implemented.*
+*Concept mockup for discussion. A9–A14 label the intentional accessibility
+adaptations; the interface, confirmation flow, and live Snap! integration are
+proposed—not implemented.*
 
 ## Related documents
 

@@ -31,8 +31,9 @@ claim and not yet a full 125-selector or 29-project round trip.
 
 ![Proposed SnapScript accessible-agent interface](./mockups/snapscript-accessible-agent-ui-mockup.jpeg)
 
-*Concept UI only. The consolidated drawer, staged edit, and confirmation
-workflow are proposed and not implemented.*
+*Concept UI only. A9–A14 label the intentional accessibility adaptations:
+taller blocks and inputs, flatter hierarchy, larger high-contrast text, a
+single predictable panel, and explicit keyboard-operable actions.*
 
 ### System architecture and data flow
 
