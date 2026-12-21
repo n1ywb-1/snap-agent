@@ -1,5 +1,10 @@
-<project name="Accessible Script Proof" app="Snap! 12.4.6, https://snap.berkeley.edu" version="2">
-    <notes/>
+<project name="SnapScript Fibonacci" app="Snap! 12.4.6, https://snap.berkeley.edu" version="2">
+    <notes>What: A recursive Fibonacci reporter followed by a green-flag script that says Fibonacci(10).
+Why: Demonstrates custom reporters, recursion, local variables, arithmetic, conditions, report values, and a Snap! block-tree projection.
+How: Generated from Accessible Script View with the SnapScript ASV-to-XML converter; the output is schema- and semantic-gate validated.
+Web Edition: https://n1ywb-1.github.io/ucblogo-code/snapscript/
+Docs: https://github.com/n1ywb-1/snap-agent/tree/master/docs
+Authoring support: GitHub Copilot (model and reasoning effort unavailable).</notes>
     <thumbnail/>
     <scenes select="1">
         <scene name="template">

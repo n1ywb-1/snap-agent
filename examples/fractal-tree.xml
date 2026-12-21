@@ -1,5 +1,10 @@
-<project name="Accessible Script Proof" app="Snap! 12.4.6, https://snap.berkeley.edu" version="2">
-    <notes/>
+<project name="SnapScript Fractal Tree" app="Snap! 12.4.6, https://snap.berkeley.edu" version="2">
+    <notes>What: A recursive turtle program that draws a four-level branching fractal tree and returns to the branch origins.
+Why: Demonstrates recursive custom commands, pen state, motion, turns, local variables, arithmetic, conditions, and graphical branch invariants.
+How: Generated from Accessible Script View with the SnapScript ASV-to-XML converter; the project lowers pen down and pen up around the drawing.
+Web Edition: https://n1ywb-1.github.io/ucblogo-code/snapscript/
+Docs: https://github.com/n1ywb-1/snap-agent/tree/master/docs
+Authoring support: GitHub Copilot (model and reasoning effort unavailable).</notes>
     <thumbnail/>
     <scenes select="1">
         <scene name="template">

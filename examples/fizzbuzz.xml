@@ -1,5 +1,10 @@
-<project name="Accessible Script Proof" app="Snap! 12.4.6, https://snap.berkeley.edu" version="2">
-    <notes/>
+<project name="SnapScript FizzBuzz" app="Snap! 12.4.6, https://snap.berkeley.edu" version="2">
+    <notes>What: A FizzBuzz custom command that counts through a caller-provided limit and announces each result.
+Why: Demonstrates loops, nested conditions, modulus, text literals, timed say blocks, variables, and custom-command calls.
+How: Generated from Accessible Script View with the SnapScript ASV-to-XML converter; the output is schema- and semantic-gate validated.
+Web Edition: https://n1ywb-1.github.io/ucblogo-code/snapscript/
+Docs: https://github.com/n1ywb-1/snap-agent/tree/master/docs
+Authoring support: GitHub Copilot (model and reasoning effort unavailable).</notes>
     <thumbnail/>
     <scenes select="1">
         <scene name="template">

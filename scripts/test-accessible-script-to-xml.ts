@@ -66,6 +66,18 @@ assert.ok(nested);
 assert.equal(nested.getElementsByTagName("l").item(0)?.textContent, "100");
 assert.equal(nested.getElementsByTagName("l").item(1)?.textContent, "90");
 
+const projectNotes = "What: A test project.\nDocs: https://example.invalid/docs";
+const notedXml = await compileAccessibleScriptToXml(
+  source,
+  "Accessible Script Notes Test",
+  projectNotes,
+);
+const notedDoc = new DOMParser().parseFromString(notedXml, "text/xml");
+assert.equal(
+  notedDoc.getElementsByTagName("notes").item(0)?.textContent,
+  projectNotes,
+);
+
 const temporaryDirectory = await mkdtemp(join(tmpdir(), "asv-to-xml-"));
 const outputPath = join(temporaryDirectory, "generated.xml");
 

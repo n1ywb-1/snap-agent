@@ -1,0 +1,34 @@
+{
+  "examples": [
+    {
+      "source": "fibonacci.asv",
+      "output": "fibonacci.xml",
+      "name": "SnapScript Fibonacci",
+      "notes": "What: A recursive Fibonacci reporter followed by a green-flag script that says Fibonacci(10).\nWhy: Demonstrates custom reporters, recursion, local variables, arithmetic, conditions, report values, and a Snap! block-tree projection.\nHow: Generated from Accessible Script View with the SnapScript ASV-to-XML converter; the output is schema- and semantic-gate validated.\nWeb Edition: https://n1ywb-1.github.io/ucblogo-code/snapscript/\nDocs: https://github.com/n1ywb-1/snap-agent/tree/master/docs\nAuthoring support: GitHub Copilot (model and reasoning effort unavailable)."
+    },
+    {
+      "source": "fizzbuzz.asv",
+      "output": "fizzbuzz.xml",
+      "name": "SnapScript FizzBuzz",
+      "notes": "What: A FizzBuzz custom command that counts through a caller-provided limit and announces each result.\nWhy: Demonstrates loops, nested conditions, modulus, text literals, timed say blocks, variables, and custom-command calls.\nHow: Generated from Accessible Script View with the SnapScript ASV-to-XML converter; the output is schema- and semantic-gate validated.\nWeb Edition: https://n1ywb-1.github.io/ucblogo-code/snapscript/\nDocs: https://github.com/n1ywb-1/snap-agent/tree/master/docs\nAuthoring support: GitHub Copilot (model and reasoning effort unavailable)."
+    },
+    {
+      "source": "fractal-tree.asv",
+      "output": "fractal-tree.xml",
+      "name": "SnapScript Fractal Tree",
+      "notes": "What: A recursive turtle program that draws a four-level branching fractal tree and returns to the branch origins.\nWhy: Demonstrates recursive custom commands, pen state, motion, turns, local variables, arithmetic, conditions, and graphical branch invariants.\nHow: Generated from Accessible Script View with the SnapScript ASV-to-XML converter; the project lowers pen down and pen up around the drawing.\nWeb Edition: https://n1ywb-1.github.io/ucblogo-code/snapscript/\nDocs: https://github.com/n1ywb-1/snap-agent/tree/master/docs\nAuthoring support: GitHub Copilot (model and reasoning effort unavailable)."
+    },
+    {
+      "source": "proper-tail-calls.asv",
+      "output": "proper-tail-calls.xml",
+      "name": "SnapScript Proper Tail Calls",
+      "notes": "What: A recursive countdown reporter invoked with 50,000 to exercise deep tail recursion.\nWhy: Tests custom reporters, recursion, conditions, local variables, report values, and runtime behavior under deep recursion.\nHow: Generated from Accessible Script View with the SnapScript ASV-to-XML converter. Snap! and UCBLogo runtime behavior may differ and should be observed separately.\nWeb Edition: https://n1ywb-1.github.io/ucblogo-code/snapscript/\nDocs: https://github.com/n1ywb-1/snap-agent/tree/master/docs\nAuthoring support: GitHub Copilot (model and reasoning effort unavailable)."
+    },
+    {
+      "source": "square.asv",
+      "output": "square.xml",
+      "name": "SnapScript Square",
+      "notes": "What: A green-flag script that puts the pen down, repeats four move-and-turn steps, and lifts the pen.\nWhy: Provides the smallest visible proof that Accessible Script View can become a loadable, executable Snap! project.\nHow: Generated from Accessible Script View with the SnapScript ASV-to-XML converter; the output is schema- and semantic-gate validated.\nWeb Edition: https://n1ywb-1.github.io/ucblogo-code/snapscript/\nDocs: https://github.com/n1ywb-1/snap-agent/tree/master/docs\nAuthoring support: GitHub Copilot (model and reasoning effort unavailable)."
+    }
+  ]
+}

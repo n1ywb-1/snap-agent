@@ -667,7 +667,8 @@ function appendDefinition(
 
 export async function compileAccessibleScriptToXml(
   source: string,
-  projectName = "Accessible Script Proof"
+  projectName = "Accessible Script Proof",
+  projectNotes = ""
 ): Promise<string> {
   const program = parseAccessibleScript(source);
   if (program.length === 0) {
@@ -690,6 +691,16 @@ export async function compileAccessibleScriptToXml(
 
   const project = requireElement(doc.documentElement, "project");
   project.setAttribute("name", projectName);
+  const notes = requireElement(
+    project.getElementsByTagName("notes").item(0),
+    "project notes"
+  );
+  while (notes.firstChild) {
+    notes.removeChild(notes.firstChild);
+  }
+  if (projectNotes.length > 0) {
+    notes.appendChild(doc.createTextNode(projectNotes));
+  }
 
   const sprite = requireElement(
     doc.getElementsByTagName("sprite").item(0),
