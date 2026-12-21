@@ -203,7 +203,8 @@ gantt
     title Snap Accessibility Agent Program — Planning Baseline
     dateFormat YYYY-MM-DD
     axisFormat %b %Y
-    excludes weekends
+    tickInterval 3month
+    todayMarker off
 
     section Governance and research
     Charter and master-plan approval           :crit, charter, 2027-01-04, 6w
