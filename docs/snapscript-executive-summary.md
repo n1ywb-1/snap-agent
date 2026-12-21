@@ -34,6 +34,37 @@ These results demonstrate technical feasibility for selected constructs. They
 do not yet demonstrate that SnapScript is the optimal language or prove
 production-safe integration with Snap!.
 
+## Example: Recursive Fractal Tree
+
+The prototype currently accepts and executes the following program in UCBLogo:
+
+```text
+to draw tree of size with depth
+    if depth less than 1
+        stop this script
+    end
+    move size steps
+    left 25 degrees
+    set new size to size times 2 divided by 3
+    set new depth to depth minus 1
+    draw tree of the new size with the new depth
+    right 50 degrees
+    draw tree of the new size with the new depth
+    left 25 degrees
+    move 0 minus size steps
+end
+
+when green flag clicked
+    draw tree of 60 with 4
+end
+```
+
+This example is useful because it exposes the proposed spoken vocabulary,
+custom procedures, local state, recursion, arithmetic, control flow, and turtle
+geometry in a compact script. It is also an important boundary test: UCBLogo
+executes it now, while ASV-to-Snap!-XML lowering does not yet convert its
+custom definition and recursive calls.
+
 ## Problems Identified
 
 The prototype syntax is ahead of the conversion layer. The fractal-tree
