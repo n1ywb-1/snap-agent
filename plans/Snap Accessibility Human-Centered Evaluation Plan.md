@@ -8,6 +8,7 @@
 - [Repository overview](../README.md)
 - [Implementation guide](../README-AGENT.md)
 - [Executive summary](../docs/snapscript-executive-summary.md)
+- [Full Snap! accessibility evidence and architecture decision plan](./Snap%20Accessibility%20Evidence%20and%20Architecture%20Decision%20Plan.md)
 - [Program master plan](./Snap%20Accessibility%20Agent%20Program%20Master%20Plan.md)
 - [Research study](../research/2.%20Research%20Study_%20Accessible%20Script%20View%20%28Logo-Style%29%20for%20Snap%21%20%281%29.md)
 - [Language specification](../docs/6.%20Snap!%20Script%20Language%20Specification_%20Accessible%20Script%20View.md)
@@ -22,11 +23,18 @@
 This plan owns participant recruitment, study design, accessibility evidence,
 consent, compensation, data handling, and usability gates for the Snap!
 accessibility and tutoring-agent program. It is subordinate to the
-[Snap Accessibility Agent Program Master Plan](./Snap%20Accessibility%20Agent%20Program%20Master%20Plan.md).
+[Snap Accessibility Agent Program Master Plan](./Snap%20Accessibility%20Agent%20Program%20Master%20Plan.md)
+and implements the participant-evidence requirements of the broader
+[Snap! Accessibility Evidence and Architecture Decision Plan](./Snap%20Accessibility%20Evidence%20and%20Architecture%20Decision%20Plan.md).
 
 Technical plans may prove parsing, preservation, runtime equivalence, and
 transaction safety. They cannot prove that the language or agent is usable by
 the people it is intended to serve.
+
+The current phase is planning to plan formal studies. No participant
+recruitment, recording, or formal protocol begins before funding,
+compensation, privacy, accessibility, and institutional-review requirements
+are owned and approved.
 
 ## Required participation
 
@@ -74,6 +82,37 @@ feature under test.
 Teachers, tutors, and accessibility staff assess classroom fit, instruction,
 setup, consent, and support burden.
 
+### Lived-experience contributors
+
+The project owner and other authorized contributors may maintain personal
+autoethnographic records of recurring barriers, workarounds, cumulative
+effort, and historical grievances. These records are valuable discovery
+evidence but are not automatically generalizable findings or formal
+participant-study data.
+
+Raw lived-experience material remains private unless its owner explicitly
+authorizes reuse. Structured derivatives must preserve the distinction
+between observation, interpretation, impact, and requested remedy.
+
+## Planning-to-plan prerequisites
+
+Before a formal study protocol is drafted, the program must identify:
+
+- the decision question each study will inform;
+- participant groups, recruitment channels, compensation, and
+  accommodations;
+- accessible consent, assent, withdrawal, recording, and data-governance
+  procedures;
+- candidate tasks, comparison conditions, and outcome measures;
+- remote versus in-person constraints;
+- researcher and moderator qualifications;
+- ethics or institutional-review requirements;
+- funding, staffing, schedule, and participant-burden limits;
+- stop conditions and a plan for reporting non-confirmatory results.
+
+This planning phase is itself a deliverable. It must not be mistaken for
+participant recruitment or approval to begin research.
+
 ## Ethics and participant protections
 
 Before recruitment:
@@ -90,6 +129,10 @@ Before recruitment:
 
 The repository must never publish identifying participant data, health data,
 or raw voice/video recordings.
+
+Participants are compensated partners in the process. They are never unpaid
+QA labor, and their time or data is not a prerequisite for receiving project
+access or support.
 
 ## Study questions
 
@@ -115,6 +158,11 @@ Where ethical and practical, compare:
 - direct Snap! XML;
 - an accessible spoken block-tree or block-navigation approach.
 
+Before architecture-specific comparisons, establish a participant-informed
+baseline of current Snap! behavior. A baseline audit is not an ASV success
+test; it is the shared evidence against which later alternatives can be
+judged.
+
 Do not assume one control applies to every task. Record task order and learning
 effects, and avoid using a participant's prior familiarity with XML, Logo, or
 terminal interfaces as an undisclosed proxy for suitability.
@@ -127,6 +175,10 @@ terminal interfaces as an undisclosed proxy for suitability.
 - observe current Snap! accessibility workarounds;
 - review candidate vocabulary and tasks;
 - identify showstoppers before parser or UI details harden.
+
+Discovery also includes a current-state task audit and may use the project
+owner's authorized lived-experience record to identify overlooked workflows.
+The personal record does not replace other participants.
 
 ### Cycle 2: Formative language prototype
 
@@ -174,6 +226,18 @@ Before production-oriented agent mutation:
   success;
 - findings must be traceable to design revisions;
 - unresolved severe accessibility defects block the next stage.
+
+Before comparing architecture alternatives, the current Snap! audit must
+also establish:
+
+- the distribution of failures among discovery, semantics, operation,
+  feedback, and visual access;
+- the task categories that are possible only through private Morphic
+  keyboard behavior;
+- the workflows where users depend on pointer-only state or coordinate
+  knowledge;
+- the representative hard cases used for canvas-proxy, hybrid-DOM, and
+  model-extraction experiments.
 
 Before field release:
 
@@ -236,4 +300,4 @@ Human-centered evaluation passes when:
 Failure means revise, narrow scope, select a fallback, or stop. It does not
 authorize lowering the lossless or transactional safety requirements.
 
-<!-- Co-authored by GitHub Copilot. Scope: human-centered accessibility evaluation planning. Model and reasoning-effort setting unavailable. Energy (kWh) and CO2: unavailable. -->
+<!-- Co-authored by GitHub Copilot (MAI Code 2; reasoning-effort setting unavailable). Scope: human-centered evaluation planning and lived-experience integration. Elapsed wall-clock time: 4m 30s (measured documentation interval). Energy (kWh) and CO2: unavailable; no measured data or defensible estimation inputs available. -->

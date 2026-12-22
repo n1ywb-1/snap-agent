@@ -8,6 +8,7 @@
 - [Repository overview](../README.md)
 - [Implementation guide](../README-AGENT.md)
 - [Executive summary](../docs/snapscript-executive-summary.md)
+- [Full Snap! accessibility evidence and architecture decision plan](./Snap%20Accessibility%20Evidence%20and%20Architecture%20Decision%20Plan.md)
 - [Research study](../research/2.%20Research%20Study_%20Accessible%20Script%20View%20%28Logo-Style%29%20for%20Snap%21%20%281%29.md)
 - [Language specification](../docs/6.%20Snap!%20Script%20Language%20Specification_%20Accessible%20Script%20View.md)
 - [ASV roadmap](./Accessible%20Script%20View%20Roadmap.md)
@@ -25,6 +26,14 @@ and tutoring-agent program. It connects the research study, language work,
 lossless codec, Snap! integration, tutoring agent, and human-centered
 evaluation. It owns cross-plan dependencies, program gates, team membership,
 and decisions that cannot be resolved within one sub-plan.
+
+The broader
+[Snap! Accessibility Evidence and Architecture Decision Plan](./Snap%20Accessibility%20Evidence%20and%20Architecture%20Decision%20Plan.md)
+owns the current-state baseline and the architecture-neutral decision about
+how to make the complete Snap! IDE accessible. This master plan governs the
+ASV/agent branch of that evidence program. It must not treat ASV, a canvas
+accessibility layer, or a DOM IDE migration as the selected architecture
+before the shared evidence and comparison gates.
 
 The sub-plans remain authoritative for their subjects. This master plan
 determines when a sub-plan may begin, which evidence it depends on, and what
@@ -51,6 +60,7 @@ Success is not a polished demo. Success requires:
 | Area | Authoritative document |
 | --- | --- |
 | Requirements, evidence, and Gate 0 research question | [Research Study: Accessible Script View](../research/2.%20Research%20Study_%20Accessible%20Script%20View%20%28Logo-Style%29%20for%20Snap%21%20%281%29.md) |
+| Full Snap! accessibility evidence and architecture choice | [Snap! Accessibility Evidence and Architecture Decision Plan](./Snap%20Accessibility%20Evidence%20and%20Architecture%20Decision%20Plan.md) |
 | Program sequencing and cross-plan gates | This master plan |
 | ASV syntax and intended language contract | [Snap! Script Language Specification](../docs/6.%20Snap!%20Script%20Language%20Specification_%20Accessible%20Script%20View.md) |
 | Executable grammar development | [PEG Grammar and Accessible Script Syntax Plan](./PEG%20Grammar%20and%20Accessible%20Script%20Syntax%20Plan.md) |
@@ -89,7 +99,8 @@ perspectives include:
 
 Named participants and recruited communities must be recorded in the
 human-centered evaluation plan without exposing private data in public
-artifacts.
+artifacts. External participants are compensated partners in definition and
+evaluation, not unpaid end-stage QA labor.
 
 ## Program workstreams
 
@@ -147,7 +158,7 @@ artifacts.
 
 | Stage | Principal work | Required sub-plans | Exit gate |
 | --- | --- | --- | --- |
-| 0. Program authorization | Approve authority, team, participant model, privacy, and evaluation charter | This plan; Human-Centered Evaluation Plan; Architecture Plan | Mike and Brian approve the research direction, and participant-research ownership exists |
+| 0. Program authorization | Approve authority, team, participant model, privacy, and evaluation charter | This plan; Accessibility Evidence and Architecture Plan; Human-Centered Evaluation Plan; Architecture Plan | Phase 0 evidence ownership exists, disabled participants hold defined decision roles, and participant-research ownership exists |
 | 1. Language and co-design | Refine v0.1 syntax with repeated participant review | Language Specification; Grammar Plan; Research Study | A testable language profile exists; disagreements and unsupported claims are recorded |
 | 2. Lossless infrastructure | XML AST, sidecar, generic graph, diagnostics | ASV Roadmap phases 1–2; Full Script Plan | Every observed executable shape is represented or explicitly reported |
 | 3. Corpus codec | 125 selectors, 94 signatures, canonical ASV, DOM equality | ASV Roadmap phases 3–6; Full Script Plan | All 29 projects pass canonical-text and XML-DOM gates with no exclusions |
@@ -332,10 +343,15 @@ Every approved stage must use:
 Before additional production-oriented agent implementation:
 
 1. approve or revise this master plan;
-2. approve the human-centered evaluation plan;
-3. define the first participant cohorts and research owner;
-4. record the Snap! integration topology and tutor-policy decisions;
-5. freeze the first language-review profile;
-6. begin lossless codec work and early participant co-design in parallel.
+2. approve the broader evidence and architecture decision plan;
+3. conduct Phase 0 standards, prior-art, and Snap! baseline research;
+4. approve the human-centered evaluation plan;
+5. define the first paid participant cohorts and research owner;
+6. record the Snap! integration topology and tutor-policy decisions;
+7. freeze the first language-review profile only after the relevant
+   participant and architecture questions are in view;
+8. begin lossless codec work and early participant co-design in parallel only
+   where they remain compatible with the architecture-neutral evidence
+   program.
 
-<!-- Co-authored by GitHub Copilot. Scope: master program planning. Model and reasoning-effort setting unavailable. Energy (kWh) and CO2: unavailable. -->
+<!-- Co-authored by GitHub Copilot (MAI Code 2; reasoning-effort setting unavailable). Scope: master program planning and evidence-plan integration. Elapsed wall-clock time: 4m 30s (measured documentation interval). Energy (kWh) and CO2: unavailable; no measured data or defensible estimation inputs available. -->

@@ -25,6 +25,12 @@ The current program has four connected parts:
 This is a proof of concept for expert and participant review—not a production
 claim and not yet a full 125-selector or 29-project round trip.
 
+The broader
+[Snap! Accessibility Evidence and Architecture Decision Plan](./plans/Snap%20Accessibility%20Evidence%20and%20Architecture%20Decision%20Plan.md)
+defines the work required to compare ASV, a canvas accessibility layer, a
+hybrid DOM IDE, and any necessary model extraction. ASV remains one
+hypothesis; it is not the presumed solution for the complete Snap! IDE.
+
 ## Visual Overview
 
 ### Proposed accessible-agent interface
@@ -170,6 +176,7 @@ These are shared for direct access but not published in SnapCloud search.
 ### Mike and Brian
 
 - [Executive summary](./docs/snapscript-executive-summary.md)
+- [Full Snap! accessibility evidence and architecture decision plan](./plans/Snap%20Accessibility%20Evidence%20and%20Architecture%20Decision%20Plan.md)
 - [Program master plan](./plans/Snap%20Accessibility%20Agent%20Program%20Master%20Plan.md)
 - [Research study](./research/2.%20Research%20Study_%20Accessible%20Script%20View%20%28Logo-Style%29%20for%20Snap%21%20%281%29.md)
 - [Language specification](./docs/6.%20Snap!%20Script%20Language%20Specification_%20Accessible%20Script%20View.md)
@@ -178,6 +185,7 @@ These are shared for direct access but not published in SnapCloud search.
 
 ### Accessibility and learning researchers
 
+- [Full Snap! accessibility evidence and architecture decision plan](./plans/Snap%20Accessibility%20Evidence%20and%20Architecture%20Decision%20Plan.md)
 - [Human-centered evaluation plan](./plans/Snap%20Accessibility%20Human-Centered%20Evaluation%20Plan.md)
 - [Accessible Script View research study](./research/2.%20Research%20Study_%20Accessible%20Script%20View%20%28Logo-Style%29%20for%20Snap%21%20%281%29.md)
 - [Agent delivery and field-evaluation plan](./plans/Accessible%20Script%20View%20Agent%20Delivery%20Plan.md)
@@ -202,11 +210,16 @@ These are shared for direct access but not published in SnapCloud search.
 
 ## Program Structure
 
-The [master plan](./plans/Snap%20Accessibility%20Agent%20Program%20Master%20Plan.md)
-owns program sequencing and dependencies. Sub-plans own their subjects:
+The
+[evidence and architecture decision plan](./plans/Snap%20Accessibility%20Evidence%20and%20Architecture%20Decision%20Plan.md)
+owns the complete Snap! accessibility question. The
+[master plan](./plans/Snap%20Accessibility%20Agent%20Program%20Master%20Plan.md)
+owns sequencing and dependencies for the ASV/agent branch. Sub-plans own
+their subjects:
 
 | Workstream | Primary plan |
 | --- | --- |
+| Full Snap! evidence and architecture choice | [Accessibility Evidence and Architecture Decision Plan](./plans/Snap%20Accessibility%20Evidence%20and%20Architecture%20Decision%20Plan.md) |
 | Program integration and gates | [Master Plan](./plans/Snap%20Accessibility%20Agent%20Program%20Master%20Plan.md) |
 | Language contract | [Language Specification](./docs/6.%20Snap!%20Script%20Language%20Specification_%20Accessible%20Script%20View.md) |
 | ASV technical sequence | [ASV Roadmap](./plans/Accessible%20Script%20View%20Roadmap.md) |
@@ -217,6 +230,8 @@ owns program sequencing and dependencies. Sub-plans own their subjects:
 
 ## Design Position
 
+- Full Snap! accessibility architecture remains undecided until
+  participant-informed baseline and comparative evidence exists.
 - The live Snap! Morphic block tree is authoritative.
 - ASV is an accessible projection beside the blocks, not an intermediate
   runtime.
@@ -266,4 +281,4 @@ npm run test:ucblogo
 For the full command-line agent, ASV compiler, and UCBLogo workflow, see
 [README-AGENT.md](./README-AGENT.md).
 
-<!-- Co-authored by GitHub Copilot. Scope: repository executive README. Model and reasoning-effort setting unavailable. Energy (kWh) and CO2: unavailable. -->
+<!-- Co-authored by GitHub Copilot (MAI Code 2; reasoning-effort setting unavailable). Scope: repository entry-point update for the full Snap! accessibility evidence program. Elapsed wall-clock time: 4m 30s (measured documentation interval). Energy (kWh) and CO2: unavailable; no measured data or defensible estimation inputs available. -->
